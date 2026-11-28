@@ -1,9 +1,10 @@
 use IO.Std.write_line
 
 // >>>
-// ValueTask[T] and Task.yield() follow the awaiter pattern, so both can
-// be awaited like a Task
-half(n: int) -> Tasks.ValueTask[int] => Tasks.ValueTask[int](n / 2)
+// ValueTask[T] and Future.yield() follow the awaiter pattern, so both can
+// be awaited like a Future
+half(n: int) -> System.Threading.Tasks.ValueTask[int] =>
+    System.Threading.Tasks.ValueTask[int](n / 2)
 
 compute() -> Concurrency.Future[int] is
     await Concurrency.Future.yield()

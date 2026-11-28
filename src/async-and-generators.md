@@ -27,10 +27,9 @@ Inside such a function, `await e` evaluates to the result of the task `e` once i
 `await` is not limited to tasks. Anything that follows .NET's awaiter
 pattern can be awaited: a type with a parameterless `get_awaiter()` whose
 result has a `bool` property `is_completed`, a parameterless
-`get_result()`, and implements
-`System.Runtime.CompilerServices.INotifyCompletion`. `Tasks.ValueTask[T]`
-and `Concurrency.Future.yield()` both qualify, and the `await` takes the type
-`get_result` returns:
+`get_result()`, and implements `Concurrency.NotifyCompletion`.
+`System.Threading.Tasks.ValueTask[T]` and `Concurrency.Future.yield()` both
+qualify, and the `await` takes the type `get_result` returns:
 
 <GhulExample name="async-and-generators-2" />
 
