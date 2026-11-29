@@ -1,0 +1,44 @@
+use default
+use Net
+use Ghul.Result
+
+// >>>
+echo(connection: Tcp.Connection) -> Concurrency.Future is
+    use connection
+
+    while let line = await connection.receive_line()! do
+        await connection.send_line(line)!
+    od
+si
+
+// serves each client while it waits for the next, until the listener closes
+serve(listener: Tcp.Listener) -> Concurrency.Future is
+    do
+        let accepted = await listener.accept()
+
+        if let failed: Result.ERROR[Tcp.Connection, Error] = accepted then
+            if !(failed.error =~ Error.CLOSED) then
+                write_line("accept failed: {failed.error}")
+            fi
+
+            return
+        fi
+
+        Concurrency.detach(echo(accepted!))
+    od
+si
+
+let listener = await Tcp.listen(Endpoint(Address.LOOPBACK, 0))!
+let serving = serve(listener)
+// <<<
+
+for name in ["ann", "bob"] do
+    let client = use await Tcp.connect(listener.endpoint)!
+
+    await client.send_line("hello from {name}")!
+    write_line(await client.receive_line()! ?? "")
+od
+
+listener.close()
+await serving
+write_line("stopped")
