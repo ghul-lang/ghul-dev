@@ -24,7 +24,7 @@ Multiple variables can be defined in the same `let` statement, with each variabl
 
 <GhulExample name="definitions-4" />
 
-The name `_` is a discard placeholder. It can stand in for any variable name, but the value that would be assigned to it is discarded. `_` is accepted in `let` definitions, tuple destructuring, anonymous function parameters, and `for` loop variables:
+The name `_` is a discard placeholder. It can stand in for any variable name, but the value that would be assigned to it is discarded. `_` is accepted in tuple destructuring, anonymous function parameters, and `for` loop variables:
 
 <GhulExample name="definitions-5" />
 

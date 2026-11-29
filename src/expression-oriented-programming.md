@@ -56,7 +56,7 @@ A function or method body takes its last statement's value the way an arm does. 
 
 <GhulExample name="expression-oriented-programming-7" />
 
-A tail of some other non-void type is an error, reported at the tail. To evaluate a statement for its effect and throw its value away, write `let _ = doubled * trimmed`.
+A tail of some other non-void type is an error, reported at the tail: the body has to end in its return value, or in an explicit `return`. A statement before the end is evaluated and its value dropped.
 
 Because the tail is an ordinary statement position, an `if` or a `case` sitting there is the return value too, and no branch needs its own `return`:
 

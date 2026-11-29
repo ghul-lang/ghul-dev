@@ -1,8 +1,5 @@
-side_effect() -> int => 0
-
 let counter mut = 0
 // >>>
-let _ = side_effect()
 let (_, _, third) = (1, 2, 3)
 let only_first = (x: int, _: int) => x
 for _ in 1..10 do
