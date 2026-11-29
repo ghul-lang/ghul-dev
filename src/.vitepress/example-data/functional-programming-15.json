@@ -15,7 +15,7 @@
     { "startLine": 2, "startColumn": 17, "endLine": 2, "endColumn": 25, "text": "an_option: Option[int]\n    ► Option.SOME[int]", "signature": "an_option: Option[int]\n    ► Option.SOME[int]", "kindLabel": "global variable" },
     { "startLine": 2, "startColumn": 27, "endLine": 2, "endColumn": 31, "text": "Option.SOME[int].value: int", "signature": "Option.SOME[int].value: int", "kindLabel": "variant field" },
     { "startLine": 1, "startColumn": 15, "endLine": 1, "endColumn": 18, "text": "Option.SOME[T](value: T)", "signature": "Option.SOME[T](value: T)", "kindLabel": "variant" },
-    { "startLine": 1, "startColumn": 8, "endLine": 1, "endColumn": 13, "text": "union Option[T]", "signature": "union Option[T]", "kindLabel": "union" },
+    { "startLine": 1, "startColumn": 8, "endLine": 1, "endColumn": 13, "text": "union Option[T]\nT: out", "signature": "union Option[T]\nT: out", "kindLabel": "union" },
     { "startLine": 1, "startColumn": 20, "endLine": 1, "endColumn": 28, "text": "an_option: Option[int]", "signature": "an_option: Option[int]", "kindLabel": "global variable" },
     { "startLine": 3, "startColumn": 5, "endLine": 3, "endColumn": 14, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 3, "startColumn": 35, "endLine": 3, "endColumn": 39, "text": "value: int", "signature": "value: int", "kindLabel": "local value" }
