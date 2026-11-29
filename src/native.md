@@ -20,14 +20,14 @@ The first native build fetches the compiler, and `ghul-llvm`{:text}, the linker 
 
 ## hello world
 
-`ghul new`{:sh} creates a project for the native target:
+On Linux, x64 or arm64, `ghul new`{:sh} creates a project that builds for the native target:
 
 ```sh
-ghul new hello --target llvm
+ghul new hello
 cd hello
 ```
 
-The new directory holds a `ghul-project.json`{:text} manifest listing the `llvm`{:text} target and declaring ghul-runtime, a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
+The new directory holds a `ghul-project.json`{:text} manifest listing the `llvm`{:text} and `wasm`{:text} targets, native first, and declaring ghul-runtime, a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
 
 ```ghul
 use IO.Std.write_line
@@ -37,13 +37,13 @@ entry() is
 si
 ```
 
-`ghul run`{:sh} builds the project into `out/llvm/`{:text} and runs the executable it built:
+`ghul run`{:sh} builds for the first target listed, into `out/llvm/`{:text}, and runs the executable it built:
 
 ```sh
 ghul run
 ```
 
-`ghul build`{:sh} builds without running, and `out/llvm/hello`{:text} is then an ordinary executable that can be copied to another Linux machine of the same architecture and run there. A project can list more than one target, as in `ghul new hello --target wasm,llvm`{:sh}; name the one to build with `--target`{:sh}.
+`ghul build`{:sh} builds without running, and `out/llvm/hello`{:text} is then an ordinary executable that can be copied to another Linux machine of the same architecture and run there. To build for another target the project lists, name it with `--target`{:sh}: `ghul run --target wasm`{:sh} builds and runs the same program as WebAssembly. `ghul new hello --target llvm`{:sh} makes a project that lists only the native target.
 
 ## the REPL
 
