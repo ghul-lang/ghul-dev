@@ -24,10 +24,10 @@ dotnet tool install -g ghul.cli
 
 ## hello world
 
-A WebAssembly program is a project: a directory holding a `ghul-project.json`{:text} manifest that names the project, its targets and its sources. `ghul new`{:sh} creates one, and WebAssembly is its default target:
+A WebAssembly program is a project: a directory holding a `ghul-project.json`{:text} manifest that names the project, its targets and its sources. `ghul new`{:sh} creates one. On Linux, x64 or arm64, a new project lists the [native](/native) target first and WebAssembly second, and elsewhere WebAssembly first, so `--target wasm`{:sh} makes a project for WebAssembly alone:
 
 ```sh
-ghul new hello
+ghul new hello --target wasm
 cd hello
 ```
 
@@ -39,14 +39,16 @@ The new directory holds the manifest:
     "kind": "program",
     "targets": ["wasm"],
     "sources": ["src/**/*.ghul"],
-    "tools": { "compiler": ">=66.11.0" },
-    "dependencies": {
-        "ghul-runtime": { "version": ">=34.1.0" }
+    "requires": { "compiler": ">=89.2.2" },
+    "dependencies": { "ghul-runtime": { "version": ">=56.2.0" } },
+    "test": {
+        "sources": ["tests/**/*.ghul"],
+        "dependencies": { "ghul-testing": { "git": "https://github.com/ghul-lang/ghul-testing", "version": ">=0.4.2" } }
     }
 }
 ```
 
-a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
+a `.gitignore`{:text} for the build output in `out/`{:text}, a test in `tests/`{:text} that `ghul test`{:sh} builds and runs, and the program, as `src/main.ghul`{:text}:
 
 ```ghul
 use IO.Std.write_line

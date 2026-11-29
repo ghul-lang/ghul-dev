@@ -4,11 +4,11 @@ use Concurrency
 let ready = AtomicBool(false)
 
 // queued task work, run by this thread when it next waits
-Concurrency.Future.run(() is ready.store(true) si)
+Concurrency.detach(Concurrency.Future.run(() is ready.store(true) si))
 
 let worker = start(() -> string is
     while !ready.load() do
-        Concurrency.sleep(1)
+        Concurrency.sleep(1).wait()
     od
 
     return "the queued work ran during the join"

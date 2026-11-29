@@ -31,7 +31,7 @@ cd hello
 ghul run
 ```
 
-The first build fetches the compiler and ghūl's libraries, and a Node.js to run the program if the machine has none. `ghul new --target llvm`{:sh} makes a project that builds a [native executable](/native) instead of a [WebAssembly](/webassembly) program. On macOS and Windows `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows, so those need the SDK.
+The project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. `ghul new --target wasm`{:sh} makes a project that builds a [WebAssembly](/webassembly) program instead, and its first build also fetches a Node.js to run the program if the machine has none. On macOS and Windows `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows, so those need the SDK.
 
 ### with the .NET SDK
 
