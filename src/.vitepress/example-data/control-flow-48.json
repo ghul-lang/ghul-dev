@@ -24,7 +24,7 @@
     { "startLine": 4, "startColumn": 9, "endLine": 4, "endColumn": 9, "text": "x: int", "signature": "x: int", "kindLabel": "local value" },
     { "startLine": 4, "startColumn": 14, "endLine": 4, "endColumn": 15, "text": "xs: int[]", "signature": "xs: int[]", "kindLabel": "local argument" },
     { "startLine": 5, "startColumn": 13, "endLine": 5, "endColumn": 13, "text": "y: int", "signature": "y: int", "kindLabel": "local value" },
-    { "startLine": 5, "startColumn": 23, "endLine": 5, "endColumn": 33, "text": "fetch_async(x: int) -> Concurrency.Future[int]", "signature": "fetch_async(x: int) -> Concurrency.Future[int]", "kindLabel": "global function" },
+    { "startLine": 5, "startColumn": 23, "endLine": 5, "endColumn": 33, "text": "fetch_async(x: int) -> Concurrency.Future[int]", "signature": "fetch_async(x: int) -> Concurrency.Future[int]", "kindLabel": "pure global function" },
     { "startLine": 5, "startColumn": 35, "endLine": 5, "endColumn": 35, "text": "x: int", "signature": "x: int", "kindLabel": "local value" },
     { "startLine": 14, "startColumn": 1, "endLine": 14, "endColumn": 10, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 14, "startColumn": 31, "endLine": 14, "endColumn": 36, "text": "result: int", "signature": "result: int", "kindLabel": "global variable" },
