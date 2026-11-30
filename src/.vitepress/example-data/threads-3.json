@@ -13,6 +13,7 @@
   "hovers": [
     { "startLine": 2, "startColumn": 5, "endLine": 2, "endColumn": 15, "text": "namespace Concurrency", "signature": "namespace Concurrency", "kindLabel": "" },
     { "startLine": 5, "startColumn": 1, "endLine": 5, "endColumn": 5, "text": "total() -> Concurrency.Future[int]", "signature": "total() -> Concurrency.Future[int]", "kindLabel": "global async" },
+    { "startLine": 5, "startColumn": 31, "endLine": 5, "endColumn": 33, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
     { "startLine": 5, "startColumn": 24, "endLine": 5, "endColumn": 29, "text": "class Concurrency.Future[T]", "signature": "class Concurrency.Future[T]", "kindLabel": "class" },
     { "startLine": 6, "startColumn": 9, "endLine": 6, "endColumn": 14, "text": "halves: ARRAY[Concurrency.Thread[int]]", "signature": "halves: ARRAY[Concurrency.Thread[int]]", "kindLabel": "local value" },
     { "startLine": 6, "startColumn": 19, "endLine": 6, "endColumn": 23, "text": "Concurrency.start[int](\n    body: () -> int\n) -> Concurrency.Thread[int]", "signature": "Concurrency.start[int](\n    body: () -> int\n) -> Concurrency.Thread[int]", "kindLabel": "global function" },
@@ -43,6 +44,7 @@
     { "startLine": 3, "startColumn": 16, "endLine": 3, "endColumn": 18, "tokenType": "function" },
     { "startLine": 5, "startColumn": 1, "endLine": 5, "endColumn": 5, "tokenType": "function" },
     { "startLine": 5, "startColumn": 24, "endLine": 5, "endColumn": 29, "tokenType": "class" },
+    { "startLine": 5, "startColumn": 31, "endLine": 5, "endColumn": 33, "tokenType": "struct" },
     { "startLine": 6, "startColumn": 9, "endLine": 6, "endColumn": 14, "tokenType": "variable", "modifiers": "readonly" },
     { "startLine": 6, "startColumn": 19, "endLine": 6, "endColumn": 23, "tokenType": "function" },
     { "startLine": 6, "startColumn": 33, "endLine": 6, "endColumn": 34, "tokenType": "operator" },
