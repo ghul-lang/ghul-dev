@@ -1,0 +1,87 @@
+use default
+use Net
+use Ghul.Result
+
+// >>>
+class Member(name: string public, connection: Tcp.Connection public)
+
+let members = LIST[Member]()
+
+// to everyone but the sender, dropping a member whose send fails
+broadcast(sender: Member, text: string) -> Concurrency.Future is
+    for member in members |> filter(m => m != sender) |> list() do
+        let sent = await member.connection.send_line(text)
+
+        if !sent? then
+            members.remove(member)
+        fi
+    od
+si
+
+attend(connection: Tcp.Connection) -> Concurrency.Future is
+    use connection
+
+    await connection.send_line("your name?")!
+
+    if let name = await connection.receive_line()! then
+        let member = Member(name, connection)
+
+        members.add(member)
+        await connection.send_line("welcome, {name}")!
+        await broadcast(member, "{name} joined")
+
+        while let line = await connection.receive_line()! do
+            await broadcast(member, "{name}: {line}")
+        od
+
+        members.remove(member)
+        await broadcast(member, "{name} left")
+    fi
+si
+
+serve(listener: Tcp.Listener) -> Concurrency.Future is
+    do
+        let accepted = await listener.accept()
+
+        if let failed: Result.ERROR[Tcp.Connection, Error] = accepted then
+            if !(failed.error =~ Error.CLOSED) then
+                write_line("accept failed: {failed.error}")
+            fi
+
+            return
+        fi
+
+        Concurrency.detach(attend(accepted!))
+    od
+si
+
+let listener = await Tcp.listen(Endpoint(Address.LOOPBACK, 0))!
+let serving = serve(listener)
+// <<<
+
+arrive(name: string) -> Concurrency.Future[Tcp.Connection] is
+    let connection = await Tcp.connect(listener.endpoint)!
+
+    await connection.receive_line()!
+    await connection.send_line(name)!
+    await connection.receive_line()!
+
+    return connection
+si
+
+hear(who: Tcp.Connection) -> Concurrency.Future is
+    write_line("ann hears: {await who.receive_line()!}")
+si
+
+let ann = await arrive("ann")
+let bob = await arrive("bob")
+
+await hear(ann)
+await bob.send_line("hello, everyone")!
+await hear(ann)
+bob.close()
+await hear(ann)
+
+ann.close()
+listener.close()
+await serving

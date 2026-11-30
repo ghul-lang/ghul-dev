@@ -1,0 +1,30 @@
+use default
+use Net
+
+let listener = use await Tcp.listen(Endpoint(Address.LOOPBACK, 0))!
+let port = listener.endpoint.port
+
+echo(connection: Tcp.Connection) -> Concurrency.Future is
+    use connection
+
+    while let line = await connection.receive_line()! do
+        await connection.send_line(line)!
+    od
+si
+
+answer() -> Concurrency.Future is
+    let connection = await listener.accept()!
+
+    await echo(connection)
+si
+
+Concurrency.detach(answer())
+
+// >>>
+let connection = use await Tcp.connect("localhost", port)!
+
+for line in ["hello", "goodbye"] do
+    await connection.send_line(line)!
+    write_line("sent {line}, heard {await connection.receive_line()!}")
+od
+// <<<

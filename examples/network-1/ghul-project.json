@@ -1,0 +1,7 @@
+{
+    "name": "network-1",
+    "kind": "program",
+    "targets": ["llvm"],
+    "sources": ["network-1.ghul"],
+    "dependencies": { "ghul-runtime": { "version": ">=57.0.0" } }
+}
