@@ -8,7 +8,7 @@
 
 <GhulExample name="network-1" />
 
-`Tcp`, `Endpoint`, `Address` and the other names on this page are in `Net`. Every operation that waits returns a `Concurrency.Future`, so it is awaited, of a `Result`, so `!` unwraps what it gives. `receive_line` gives null once the other end has finished sending, which is why the example's `while let` loop ends.
+`Tcp`, `Endpoint`, `Address` and the other names on this page are in `Net`. Every operation that waits returns a `Concurrency.Future` of a `Result`. The program awaits the future, and `!` unwraps the result. `receive_line` gives null once the other end has finished sending, which is why the example's `while let` loop ends.
 
 ## failures
 
