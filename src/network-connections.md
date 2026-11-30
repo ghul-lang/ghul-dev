@@ -1,20 +1,20 @@
 # network connections
 
-::: tip native and .NET only
-`Net` opens connections on the [native target](/native) and on .NET. A program in a browser can't open a network connection, so in WebAssembly every operation answers `Error.UNSUPPORTED`, and the examples on this page can't run in the browser: build them with `ghul build --target llvm`, or read their output beside each one.
+::: tip not in the browser
+`Net` opens connections on the [native target](/native), on .NET, and in WebAssembly under Node. A program in a browser can't open a network connection, so there every operation answers `Error.UNSUPPORTED`, and the examples on this page can't run in the browser: build them with `ghul build --target llvm`, or read their output beside each one.
 :::
 
 `Tcp.connect(host, port)` looks `host` up and connects to the first of its addresses that answers. `send_line` sends a line, and `receive_line` waits for the next one:
 
 <GhulExample name="network-1" />
 
-`Tcp`, `Endpoint`, `Address` and the other names on this page are in `Net`. Every operation that waits returns a `Concurrency.Future` of a `Result`. The program awaits the future, and `!` unwraps the result. `receive_line` gives null once the other end has finished sending, which is why the example's `while let` loop ends.
+`Tcp`, `Endpoint`, `Address` and the other names on this page are in `Net`. Every operation that waits returns a `Concurrency.Future` of a `Result`. The program awaits the future, and `!` unwraps the result. `receive_line` gives null once the other end has finished sending, which is why the example's `while let` loop ends. A line longer than the connection's `max_line_length`, 1 MiB unless the program sets another, answers `Error.LINE_TOO_LONG` instead, so a client that never ends its line can't fill the program's memory.
 
 `use` closes a connection when the block that holds it ends, however it ends. In the example, `let connection = use await Tcp.connect(...)!` keeps the connection open until the program ends. In the servers below, the statement `use connection` closes each client's connection when the function serving it returns. Their listeners are held without `use`, because the program closes them itself, with `close()`.
 
 ## failures
 
-A failure a program is expected to handle is a `Net.Error`: `HOST_NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `RESET`, `CLOSED`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. A bug, such as starting a second receive on a connection while one is waiting, throws.
+A failure a program is expected to handle is a `Net.Error`: `HOST_NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `RESET`, `CLOSED`, `LINE_TOO_LONG`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. A bug, such as starting a second receive on a connection while one is waiting, throws.
 
 ## servers
 
