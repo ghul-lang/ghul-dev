@@ -10,6 +10,8 @@
 
 `Tcp`, `Endpoint`, `Address` and the other names on this page are in `Net`. Every operation that waits returns a `Concurrency.Future` of a `Result`. The program awaits the future, and `!` unwraps the result. `receive_line` gives null once the other end has finished sending, which is why the example's `while let` loop ends.
 
+`use` closes a connection when the block that holds it ends, however it ends. In the example, `let connection = use await Tcp.connect(...)!` keeps the connection open until the program ends. In the servers below, the statement `use connection` closes each client's connection when the function serving it returns. Their listeners are held without `use`, because the program closes them itself, with `close()`.
+
 ## failures
 
 A failure a program is expected to handle is a `Net.Error`: `HOST_NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `RESET`, `CLOSED`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. A bug, such as starting a second receive on a connection while one is waiting, throws.
