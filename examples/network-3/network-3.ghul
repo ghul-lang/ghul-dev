@@ -3,7 +3,7 @@ use Net
 use Ghul.Result
 
 // >>>
-class Member(name: string public, connection: Tcp.Connection public);
+class Member(name: string public, connection: Tcp.Connection public)
 
 let members = LIST[Member]()
 
