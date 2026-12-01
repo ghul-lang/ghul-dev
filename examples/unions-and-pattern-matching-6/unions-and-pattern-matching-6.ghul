@@ -1,0 +1,31 @@
+use IO.Std.write_line
+
+// >>>
+respond(command: string) -> string =>
+    case command
+    when "quit", "exit" then "bye"
+    when "help" then "commands: help, status, quit"
+    when "status" then "all systems go"
+    else "unknown command '{command}'"
+    esac
+
+status_class(status: int) -> string =>
+    case status / 100
+    when 2 then "success"
+    when 3 then "redirect"
+    when 4, 5 then "error"
+    else "unknown"
+    esac
+
+greeting(name: string?) -> string =>
+    case name
+    when null then "hello, stranger"
+    else "hello, {name}"
+    esac
+// <<<
+
+write_line(respond("exit"))
+write_line(respond("dance"))
+write_line(status_class(404))
+write_line(greeting(null))
+write_line(greeting("ada"))

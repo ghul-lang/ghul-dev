@@ -1,0 +1,52 @@
+use IO.Std.write_line
+
+class Customer(name: string public, email: string? public);
+
+class Order(id: int public, customer: Customer? public, total: int public);
+
+enum Role is
+    ADMIN,
+    EDITOR,
+    VIEWER
+si
+
+let orders = [
+    Order(1, Customer("ada", "ada@example.com"), 250),
+    Order(2, Customer("grace", null), 40),
+    Order(3, null, 75)
+]
+
+let current_user = "grace"
+
+// >>>
+for order in orders do
+    // the short form defines customer from order.customer when it is present
+    if let order.customer then
+        write_line("order {order.id} is for {customer.name}")
+    fi
+
+    // several clauses run left to right, and a guard follows /\
+    if let order.customer, email = customer.email /\ order.total > 100 then
+        write_line("emailing a receipt for order {order.id} to {email}")
+    fi
+od
+
+let permissions = [("ada", Role.ADMIN), ("grace", Role.EDITOR), ("linus", Role.VIEWER)]
+
+for entry in permissions do
+    // a tuple destructured, with an enum member leaf tested by equality
+    if let (name, Role.ADMIN) = entry then
+        write_line("{name} is an administrator")
+    fi
+
+    // a ~ leaf tests against a value already in scope
+    if let (~current_user, role) = entry then
+        write_line("you are {role}")
+    fi
+od
+
+// a class with public primary parameters destructures by position
+if let (id, _, 75) = orders[2] then
+    write_line("order {id} came to 75")
+fi
+// <<<

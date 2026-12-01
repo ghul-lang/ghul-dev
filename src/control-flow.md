@@ -192,7 +192,7 @@ A valued break with no consuming loop anywhere around it is a compile error, the
 
 ## case statement
 
-`case` branches on a scrutinee value. Each `when` arm is introduced by `then`, an optional `else` catches the rest, and the construct closes with `esac`. There is no fall-through, and a `when` can list several values matched by equality:
+`case` branches on a scrutinee value. Each `when` arm is introduced by `then`, an optional `else` catches the rest, and the construct closes with `esac`. There is no fall-through, and a `when` can list several values matched by equality. See [unions and pattern matching](/unions-and-pattern-matching) for examples of matching unions, tuples and lists:
 
 <GhulExample name="control-flow-32" />
 

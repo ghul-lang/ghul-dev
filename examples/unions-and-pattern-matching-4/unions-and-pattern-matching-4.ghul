@@ -1,0 +1,20 @@
+// expect: warning
+use IO.Std.write_line
+
+union Payment is
+    CARD(last_digits: string);
+    CASH;
+    VOUCHER(code: string, amount: int);
+si
+
+// >>>
+receipt_line(p: Payment) is
+    case p
+    when c: Payment.CARD then write_line("card ending {c.last_digits}")
+    when Payment.CASH then write_line("cash")
+    esac
+si
+// <<<
+
+receipt_line(Payment.CARD("4242"))
+receipt_line(Payment.VOUCHER("SPRING", 10))
