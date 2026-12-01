@@ -2,9 +2,9 @@
 use IO.Std.write_line
 
 union Payment is
-    CARD(last_digits: string);
-    CASH;
-    VOUCHER(code: string, amount: int);
+    CARD(last_digits: string)
+    CASH
+    VOUCHER(code: string, amount: int)
 si
 
 // >>>

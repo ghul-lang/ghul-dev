@@ -2,10 +2,10 @@ use IO.Std.write_line
 
 // >>>
 union Expr is
-    NUM(value: int);
-    VAR(name: string);
-    ADD(left: Expr, right: Expr);
-    MUL(left: Expr, right: Expr);
+    NUM(value: int)
+    VAR(name: string)
+    ADD(left: Expr, right: Expr)
+    MUL(left: Expr, right: Expr)
 si
 
 show(e: Expr) -> string =>

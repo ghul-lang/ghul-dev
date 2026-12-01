@@ -1,14 +1,14 @@
 use IO.Std.write_line
 
-class Animal(name: string public);
+class Animal(name: string public)
 
 class Cat(name: string): Animal is
     super(name)
 si
 
 union Tree[T] is
-    LEAF(item: T);
-    NODE(left: Tree[T], right: Tree[T]);
+    LEAF(item: T)
+    NODE(left: Tree[T], right: Tree[T])
 si
 
 // >>>

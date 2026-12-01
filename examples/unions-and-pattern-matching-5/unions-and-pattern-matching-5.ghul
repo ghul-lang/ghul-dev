@@ -2,8 +2,8 @@ use IO.Std.write_line
 
 // >>>
 union Parcel is
-    LETTER(grams: int);
-    BOX(kilograms: double, fragile: bool);
+    LETTER(grams: int)
+    BOX(kilograms: double, fragile: bool)
 si
 
 // postage in pence

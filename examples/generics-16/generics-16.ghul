@@ -1,7 +1,7 @@
 use IO.Std.write_line
 use Ghul.Result
 
-class Animal(name: string public);
+class Animal(name: string public)
 
 class Cat(name: string): Animal is
     super(name)
@@ -12,11 +12,11 @@ class Dog(name: string): Animal is
 si
 
 union ParseError: Ghul.Error is
-    EMPTY;
+    EMPTY
 si
 
 union Missing: Ghul.Error is
-    NOT_FOUND;
+    NOT_FOUND
 si
 
 adopt_cat() -> Result[Cat, ParseError] => Result.OK(Cat("tom"))
@@ -34,7 +34,7 @@ lookup(text: string) => if text.length > 0 then parse(text) else find(text) fi
 
 // a function-typed field uses T as an input, so Handler is contravariant
 union Handler[T] is
-    HANDLES(handle: (T) -> string);
+    HANDLES(handle: (T) -> string)
 si
 
 let any_animal: Handler[Animal] = Handler.HANDLES(a => "handled {a.name}")

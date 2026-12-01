@@ -1,8 +1,8 @@
 use IO.Std.write_line
 
-class Customer(name: string public, email: string? public);
+class Customer(name: string public, email: string? public)
 
-class Order(id: int public, customer: Customer? public, total: int public);
+class Order(id: int public, customer: Customer? public, total: int public)
 
 enum Role is
     ADMIN,

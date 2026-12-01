@@ -1,10 +1,10 @@
 use IO.Std.write_line
 
-class Invoice(number: int public, days_late: int public);
+class Invoice(number: int public, days_late: int public)
 
 union Payment is
-    CARD(last_digits: string);
-    TRANSFER(reference: string);
+    CARD(last_digits: string)
+    TRANSFER(reference: string)
 si
 
 let invoices = [Invoice(101, 0), Invoice(102, 45), Invoice(103, 60)]

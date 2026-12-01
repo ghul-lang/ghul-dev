@@ -11,7 +11,7 @@ class Cat(name: string): Animal is
 si
 
 union Failure is
-    LOST;
+    LOST
 si
 
 adopt(name: string) -> Result[Cat, Failure] => Result.OK(Cat(name))

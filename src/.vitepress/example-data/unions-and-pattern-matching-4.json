@@ -4,7 +4,7 @@
   "wasm": true,
   "native": false,
   "code": "receipt_line(p: Payment) is\n    case p\n    when c: Payment.CARD then write_line(\"card ending {c.last_digits}\")\n    when Payment.CASH then write_line(\"cash\")\n    esac\nsi",
-  "fullSource": "// expect: warning\nuse IO.Std.write_line\n\nunion Payment is\n    CARD(last_digits: string);\n    CASH;\n    VOUCHER(code: string, amount: int);\nsi\n\nreceipt_line(p: Payment) is\n    case p\n    when c: Payment.CARD then write_line(\"card ending {c.last_digits}\")\n    when Payment.CASH then write_line(\"cash\")\n    esac\nsi\n\nreceipt_line(Payment.CARD(\"4242\"))\nreceipt_line(Payment.VOUCHER(\"SPRING\", 10))\n",
+  "fullSource": "// expect: warning\nuse IO.Std.write_line\n\nunion Payment is\n    CARD(last_digits: string)\n    CASH\n    VOUCHER(code: string, amount: int)\nsi\n\nreceipt_line(p: Payment) is\n    case p\n    when c: Payment.CARD then write_line(\"card ending {c.last_digits}\")\n    when Payment.CASH then write_line(\"cash\")\n    esac\nsi\n\nreceipt_line(Payment.CARD(\"4242\"))\nreceipt_line(Payment.VOUCHER(\"SPRING\", 10))\n",
   "hiddenBefore": true,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
