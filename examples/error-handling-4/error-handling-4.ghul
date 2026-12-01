@@ -13,15 +13,6 @@ si
 
 to_input_error(reason: string) -> InputError => InputError.BAD_COUNT(reason)
 
-show(r: Result[int, InputError]) -> string =>
-    case r
-    when ok: Result.OK then "{ok.value}"
-    when failed: Result.ERROR then
-        case failed.error
-        when bad: InputError.BAD_COUNT then "(bad count: {bad.reason})"
-        esac
-    esac
-
 // >>>
 // the error is converted, and the value stays a Result:
 counted(text: string) -> Result[int, InputError] => read_count(text) ||> to_input_error()
@@ -34,8 +25,8 @@ total(a: string, b: string) -> Result[int, InputError] is
     return Result.OK(x + y)
 si
 
-write_line(show(counted("7")))
-write_line(show(counted("seven")))
-write_line(show(total("3", "4")))
-write_line(show(total("3", "four")))
+write_line("{counted("7")}")
+write_line("{counted("seven")}")
+write_line("{total("3", "4")}")
+write_line("{total("3", "four")}")
 // <<<
