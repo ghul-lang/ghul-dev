@@ -57,3 +57,11 @@ On a union with two variants, the `else` branch is narrowed to the other variant
 <GhulExample name="functional-programming-17" />
 
 `isa` can test a member path such as `shape.outline`, or `self`, as well as a local variable. See [type narrowing](/type-narrowing.html) for more details.
+
+## variant tests with type arguments
+
+A bare variant in an `isa`, an `if let` or a `when` arm takes its type arguments from the value tested. A variant written with type arguments tests the value at those arguments, as any type test does. A generic union value keeps the type arguments it was built with after it is widened, so a `Tree.LEAF[Animal]` held as a `Tree[Animal]` fails `isa Tree.LEAF[Cat]`:
+
+<GhulExample name="unions-and-pattern-matching-2" />
+
+Written type arguments that are those of the value tested, or wider, match every value of that variant, so an arm written with them counts towards a `case`'s exhaustiveness. An arm written with narrower ones doesn't, and the `case` needs an `else`. See [variance of unions](/generics#variance-of-unions) for more details.

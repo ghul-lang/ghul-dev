@@ -105,7 +105,7 @@ The `init` constraint requires the type argument to expose an accessible paramet
 
 ## variance
 
-Type variance is declared on a *trait*'s type parameters (the CLR permits variance only on interfaces, which is what a ghūl trait compiles to). A `class` or `struct` cannot declare variant type parameters.
+A *trait*'s type parameters can declare their variance (the CLR permits variance only on interfaces, which is what a ghūl trait compiles to). A `class` or `struct` cannot declare variant type parameters.
 
 - `[T: out]`: covariant. `Producer[Cat]` is assignable to `Producer[Animal]` when `Cat` derives from `Animal`. Only legal when `T` appears in *output* positions (return types).
 - `[T: in]`: contravariant. `Consumer[Animal]` is assignable to `Consumer[Cat]`. Only legal when `T` appears in *input* positions (parameter types).
@@ -113,3 +113,19 @@ Type variance is declared on a *trait*'s type parameters (the CLR permits varian
 <GhulExample name="generics-8" />
 
 Variance is also automatic in two places: a function type is contravariant in its parameter types and covariant in its return type; an array of a reference type is covariant.
+
+### variance of unions
+
+A union's type parameters vary as its fields use them. A parameter used only as an output of the variants' fields, the union's shared fields and the traits it implements is covariant. One used only as an input, such as a parameter of a function-typed field, is contravariant. One used both ways, or inside an invariant type such as `LIST[T]`, is invariant. The union's methods don't count, so a method that takes a `T` leaves `T` covariant.
+
+`Ghul.Result[T, E]` is covariant in both parameters, so a `Result[Cat, Failure]` is a `Result[Animal, Failure]`. A variant written without type arguments takes them from where it is used:
+
+<GhulExample name="generics-15" />
+
+A union can declare `[T: out]` or `[T: in]`, as a trait does. The compiler checks the declaration against the fields and reports the field that doesn't keep it. The hover on a union shows each parameter that varies.
+
+Variance also decides where the returns of a function with an inferred return type join. Instantiations of one union join at that union, with their type arguments joined, and two unrelated error unions join at the trait they share. A function-typed field makes a union contravariant:
+
+<GhulExample name="generics-16" />
+
+`Concurrency.Future[T]` is a class, so it doesn't vary: a `Future[Cat]` is not a `Future[Animal]`. Await it, and the result widens as any other value does.

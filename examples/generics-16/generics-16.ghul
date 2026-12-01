@@ -1,0 +1,50 @@
+use IO.Std.write_line
+use Ghul.Result
+
+class Animal(name: string public);
+
+class Cat(name: string): Animal is
+    super(name)
+si
+
+class Dog(name: string): Animal is
+    super(name)
+si
+
+union ParseError: Ghul.Error is
+    EMPTY;
+si
+
+union Missing: Ghul.Error is
+    NOT_FOUND;
+si
+
+adopt_cat() -> Result[Cat, ParseError] => Result.OK(Cat("tom"))
+adopt_dog() -> Result[Dog, ParseError] => Result.OK(Dog("rex"))
+
+parse(text: string) -> Result[int, ParseError] => Result.OK(text.length)
+find(key: string) -> Result[int, Missing] => Result.ERROR(Missing.NOT_FOUND)
+
+// >>>
+// returns Result[Animal, ParseError]
+adopt(want_cat: bool) => if want_cat then adopt_cat() else adopt_dog() fi
+
+// returns Result[int, Ghul.Error]: the two error unions share only that trait
+lookup(text: string) => if text.length > 0 then parse(text) else find(text) fi
+
+// a function-typed field uses T as an input, so Handler is contravariant
+union Handler[T] is
+    HANDLES(handle: (T) -> string);
+si
+
+let any_animal: Handler[Animal] = Handler.HANDLES(a => "handled {a.name}")
+let cats_only: Handler[Cat] = any_animal
+// <<<
+
+write_line(adopt(true)!.name)
+write_line(adopt(false)!.name)
+write_line("{lookup("abc")?} {lookup("")?}")
+
+if let h: Handler.HANDLES = cats_only then
+    write_line(h.handle(Cat("felix")))
+fi
