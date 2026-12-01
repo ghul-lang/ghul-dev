@@ -90,4 +90,4 @@ In a union with exactly one variant that has fields of its own, or with one vari
 
 The `Option` union here is declared only to show the shape. For a value that could be present or absent, use ghūl's optional types, `T?`, which work over reference types, value types and unconstrained type parameters. See [optional types](/optional-types) for more details, including how a union like this one compares with `T?`.
 
-The library's `Ghul.Result` marks `OK` as its `default` variant, so `?` and `!` work on a `Result` in the same way. See [the runtime library](/runtime-library) for more details.
+The library's `Ghul.Result` marks `OK` as its `default` variant, so `?` and `!` work on a `Result` in the same way. See [handling errors](/error-handling) for more details.

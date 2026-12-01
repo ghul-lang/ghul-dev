@@ -118,7 +118,7 @@ Variance is also automatic in two places: a function type is contravariant in it
 
 A union's type parameters vary as its fields use them. A parameter used only as an output of the variants' fields, the union's shared fields and the traits it implements is covariant. One used only as an input, such as a parameter of a function-typed field, is contravariant. One used both ways, or inside an invariant type such as `LIST[T]`, is invariant. The union's methods don't count, so a method that takes a `T` leaves `T` covariant.
 
-`Ghul.Result[T, E]` is covariant in both parameters, so a `Result[Cat, Failure]` is a `Result[Animal, Failure]`. A variant written without type arguments takes them from where it is used:
+[`Ghul.Result[T, E]`](/error-handling#result) is covariant in both parameters, so a `Result[Cat, Failure]` is a `Result[Animal, Failure]`. A variant written without type arguments takes them from where it is used:
 
 <GhulExample name="generics-15" />
 
