@@ -1,4 +1,4 @@
-7
-(bad count: not a number: seven)
-7
-(bad count: not a number: four)
+Result.OK[int, InputError](value = 7)
+Result.ERROR[int, InputError](error = InputError.BAD_COUNT(reason = not a number: seven))
+Result.OK[int, InputError](value = 7)
+Result.ERROR[int, InputError](error = InputError.BAD_COUNT(reason = not a number: four))

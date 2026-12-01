@@ -1,3 +1,3 @@
-21: 21, 42, 42
--4: -4, -8, (not positive: -4)
-many: 0, (not a number: many), (not a number: many)
+21: 21, Result.OK[int, string](value = 42), Result.OK[int, string](value = 42)
+-4: -4, Result.OK[int, string](value = -8), Result.ERROR[int, string](error = not positive: -4)
+many: 0, Result.ERROR[int, string](error = not a number: many), Result.ERROR[int, string](error = not a number: many)

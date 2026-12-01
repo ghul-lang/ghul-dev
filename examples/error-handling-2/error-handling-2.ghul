@@ -9,16 +9,6 @@ lookup(key: string) -> Result[string, ConfigError] =>
     else Result.ERROR(ConfigError.MISSING(key))
     esac
 
-show(r: Result[string, ConfigError]) -> string =>
-    case r
-    when ok: Result.OK then ok.value
-    when failed: Result.ERROR then
-        case failed.error
-        when missing: ConfigError.MISSING then "(no setting {missing.key})"
-        when bad: ConfigError.BAD_PORT then "(not a port: {bad.text})"
-        esac
-    esac
-
 // >>>
 union ConfigError: Ghul.Error is
     MISSING(key: string)
@@ -39,7 +29,7 @@ address(host_key: string, port_key: string) -> Result[string, ConfigError] is
     return Result.OK("{host}:{port}")
 si
 
-write_line(show(address("host", "port")))
-write_line(show(address("host", "timeout")))
-write_line(show(address("server", "port")))
+write_line("{address("host", "port")}")
+write_line("{address("host", "timeout")}")
+write_line("{address("server", "port")}")
 // <<<

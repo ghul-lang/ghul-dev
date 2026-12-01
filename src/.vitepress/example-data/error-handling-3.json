@@ -3,12 +3,12 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "for text in [\"21\", \"-4\", \"many\"] do\n    let count = read_count(text)\n\n    write_line(\"{text}: {count ?? 0}, {show(count &|> twice())}, {show(count &|> checked() &|> twice())}\")\nod",
-  "fullSource": "use IO.Std.write_line\nuse Ghul.Result\n\nread_count(text: string) -> Result[int, string] is\n    let n: int mut\n\n    return if int.try_parse(text, n ref) then Result.OK(n) else Result.ERROR(\"not a number: {text}\") fi\nsi\n\ntwice(n: int) -> int => n * 2\n\nchecked(n: int) -> Result[int, string] =>\n    if n > 0 then Result.OK(n) else Result.ERROR(\"not positive: {n}\") fi\n\nshow(r: Result[int, string]) -> string =>\n    case r\n    when ok: Result.OK then \"{ok.value}\"\n    when failed: Result.ERROR then \"({failed.error})\"\n    esac\n\nfor text in [\"21\", \"-4\", \"many\"] do\n    let count = read_count(text)\n\n    write_line(\"{text}: {count ?? 0}, {show(count &|> twice())}, {show(count &|> checked() &|> twice())}\")\nod\n",
+  "code": "for text in [\"21\", \"-4\", \"many\"] do\n    let count = read_count(text)\n\n    write_line(\"{text}: {count ?? 0}, {count &|> twice()}, {count &|> checked() &|> twice()}\")\nod",
+  "fullSource": "use IO.Std.write_line\nuse Ghul.Result\n\nread_count(text: string) -> Result[int, string] is\n    let n: int mut\n\n    return if int.try_parse(text, n ref) then Result.OK(n) else Result.ERROR(\"not a number: {text}\") fi\nsi\n\ntwice(n: int) -> int => n * 2\n\nchecked(n: int) -> Result[int, string] =>\n    if n > 0 then Result.OK(n) else Result.ERROR(\"not positive: {n}\") fi\n\nfor text in [\"21\", \"-4\", \"many\"] do\n    let count = read_count(text)\n\n    write_line(\"{text}: {count ?? 0}, {count &|> twice()}, {count &|> checked() &|> twice()}\")\nod\n",
   "hiddenBefore": true,
   "hiddenAfter": false,
   "hiddenGapsAfterLine": [],
-  "output": "21: 21, 42, 42\n-4: -4, -8, (not positive: -4)\nmany: 0, (not a number: many), (not a number: many)\n",
+  "output": "21: 21, Result.OK[int, string](value = 42), Result.OK[int, string](value = 42)\n-4: -4, Result.OK[int, string](value = -8), Result.ERROR[int, string](error = not positive: -4)\nmany: 0, Result.ERROR[int, string](error = not a number: many), Result.ERROR[int, string](error = not a number: many)\n",
   "diagnostics": [],
   "hovers": [
     { "startLine": 1, "startColumn": 5, "endLine": 1, "endColumn": 8, "text": "text: string", "signature": "text: string", "kindLabel": "local value" },
@@ -18,13 +18,11 @@
     { "startLine": 4, "startColumn": 5, "endLine": 4, "endColumn": 14, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 4, "startColumn": 18, "endLine": 4, "endColumn": 21, "text": "text: string", "signature": "text: string", "kindLabel": "local value" },
     { "startLine": 4, "startColumn": 26, "endLine": 4, "endColumn": 30, "text": "count: Result[int,string]", "signature": "count: Result[int,string]", "kindLabel": "local value" },
-    { "startLine": 4, "startColumn": 40, "endLine": 4, "endColumn": 43, "text": "show(r: Result[int,string]) -> string", "signature": "show(r: Result[int,string]) -> string", "kindLabel": "pure global function" },
-    { "startLine": 4, "startColumn": 55, "endLine": 4, "endColumn": 59, "text": "twice(n: int) -> int", "signature": "twice(n: int) -> int", "kindLabel": "pure global function" },
-    { "startLine": 4, "startColumn": 45, "endLine": 4, "endColumn": 49, "text": "count: Result[int,string]", "signature": "count: Result[int,string]", "kindLabel": "local value" },
-    { "startLine": 4, "startColumn": 67, "endLine": 4, "endColumn": 70, "text": "show(r: Result[int,string]) -> string", "signature": "show(r: Result[int,string]) -> string", "kindLabel": "pure global function" },
-    { "startLine": 4, "startColumn": 96, "endLine": 4, "endColumn": 100, "text": "twice(n: int) -> int", "signature": "twice(n: int) -> int", "kindLabel": "pure global function" },
-    { "startLine": 4, "startColumn": 82, "endLine": 4, "endColumn": 88, "text": "checked(n: int) -> Result[int,string]", "signature": "checked(n: int) -> Result[int,string]", "kindLabel": "global function" },
-    { "startLine": 4, "startColumn": 72, "endLine": 4, "endColumn": 76, "text": "count: Result[int,string]", "signature": "count: Result[int,string]", "kindLabel": "local value" }
+    { "startLine": 4, "startColumn": 50, "endLine": 4, "endColumn": 54, "text": "twice(n: int) -> int", "signature": "twice(n: int) -> int", "kindLabel": "pure global function" },
+    { "startLine": 4, "startColumn": 40, "endLine": 4, "endColumn": 44, "text": "count: Result[int,string]", "signature": "count: Result[int,string]", "kindLabel": "local value" },
+    { "startLine": 4, "startColumn": 85, "endLine": 4, "endColumn": 89, "text": "twice(n: int) -> int", "signature": "twice(n: int) -> int", "kindLabel": "pure global function" },
+    { "startLine": 4, "startColumn": 71, "endLine": 4, "endColumn": 77, "text": "checked(n: int) -> Result[int,string]", "signature": "checked(n: int) -> Result[int,string]", "kindLabel": "global function" },
+    { "startLine": 4, "startColumn": 61, "endLine": 4, "endColumn": 65, "text": "count: Result[int,string]", "signature": "count: Result[int,string]", "kindLabel": "local value" }
   ],
   "inlayHints": [],
   "semanticTokens": [
@@ -35,12 +33,10 @@
     { "startLine": 4, "startColumn": 5, "endLine": 4, "endColumn": 14, "tokenType": "method", "modifiers": "static" },
     { "startLine": 4, "startColumn": 18, "endLine": 4, "endColumn": 21, "tokenType": "variable", "modifiers": "readonly" },
     { "startLine": 4, "startColumn": 26, "endLine": 4, "endColumn": 30, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 4, "startColumn": 40, "endLine": 4, "endColumn": 43, "tokenType": "function" },
-    { "startLine": 4, "startColumn": 45, "endLine": 4, "endColumn": 49, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 4, "startColumn": 55, "endLine": 4, "endColumn": 59, "tokenType": "function" },
-    { "startLine": 4, "startColumn": 67, "endLine": 4, "endColumn": 70, "tokenType": "function" },
-    { "startLine": 4, "startColumn": 72, "endLine": 4, "endColumn": 76, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 4, "startColumn": 82, "endLine": 4, "endColumn": 88, "tokenType": "function" },
-    { "startLine": 4, "startColumn": 96, "endLine": 4, "endColumn": 100, "tokenType": "function" }
+    { "startLine": 4, "startColumn": 40, "endLine": 4, "endColumn": 44, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 4, "startColumn": 50, "endLine": 4, "endColumn": 54, "tokenType": "function" },
+    { "startLine": 4, "startColumn": 61, "endLine": 4, "endColumn": 65, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 4, "startColumn": 71, "endLine": 4, "endColumn": 77, "tokenType": "function" },
+    { "startLine": 4, "startColumn": 85, "endLine": 4, "endColumn": 89, "tokenType": "function" }
   ]
 }
