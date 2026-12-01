@@ -12,8 +12,8 @@ label(n: int) -> string => "port {n}"
 
 // >>>
 for text in ["8080", "99999", "http"] do
-    // each '~>' stage runs only when the value before it is present
-    let shown = text |> parse_port() ~> in_range() ~> label() ?? "no port"
+    // each '&|>' stage runs only when the value before it is present
+    let shown = text |> parse_port() &|> in_range() &|> label() ?? "no port"
     write_line("{text}: {shown}")
 od
 // <<<

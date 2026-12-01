@@ -80,16 +80,18 @@ unwraps in one step:
 
 Optional types have [their own page](/optional-types.html).
 
-`~>` is the thread-first operator `|>` for a value that may be absent. When
-the value on its left is present, `~>` passes it, unwrapped, to the call on
+`&|>` is the thread-first operator `|>` for a value that may be absent. When
+the value on its left is present, `&|>` passes it, unwrapped, to the call on
 its right. When the value is absent, the call is skipped, its arguments are
 not evaluated, and the result is absent. The result is always optional, so a
-chain of `~>` stages usually ends with `??`:
+chain of `&|>` stages usually ends with `??`:
 
 <GhulExample name="functional-programming-28" />
 
-`|>` and `~>` can be mixed in one chain: a `|>` stage always runs, and a `~>`
-stage runs only when the value before it is present.
+`|>` and `&|>` can be mixed in one chain: a `|>` stage always runs, and a `&|>`
+stage runs only when the value before it is present. On a union with a default
+variant, `&|>` passes the default variant's field: see
+[option-shaped unions](/unions-and-pattern-matching.html#option-shaped-unions).
 
 ## defining functions by cases
 
