@@ -28,7 +28,7 @@ Reading a member through an optional that is not known to be present is an error
 
 A named type of your own can support `?` and `!` without being a `T?`. It keeps its own name and doesn't interconvert with `T?` - what it opts in to is the operators, not the spelling. There are two routes.
 
-A union where exactly one variant has fields, or with one variant marked `default`, is option-shaped: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page builds an `Option[T]` from scratch; the same rule covers the two-variant shape most languages call `Result` - `OK` marked `default`, `ERROR` holding the failure:
+A union where exactly one variant has fields, or with one variant marked `default`, is option-shaped: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page builds an `Option[T]` from scratch. The runtime library's `Result[T, E]` has this shape too: `OK` is marked `default`, and `ERROR` holds the failure. [Handling errors](/error-handling) covers it in full:
 
 <GhulExample name="optional-types-4" />
 

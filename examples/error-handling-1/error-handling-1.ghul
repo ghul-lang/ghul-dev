@@ -1,0 +1,34 @@
+use IO.Std.write_line
+use Ghul.Result
+
+// >>>
+parse_port(text: string) -> Result[int, string] is
+    let port: int mut
+
+    if !int.try_parse(text, port ref) then
+        return Result.ERROR("not a number: {text}")
+    elif port < 1 \/ port > 65535 then
+        return Result.ERROR("out of range: {port}")
+    fi
+
+    return Result.OK(port)
+si
+
+for text in ["8080", "99999", "http"] do
+    let port = parse_port(text)
+
+    // case reads either variant
+    let described =
+        case port
+        when ok: Result.OK then "port {ok.value}"
+        when failed: Result.ERROR then "rejected, {failed.error}"
+        esac
+
+    // ? asks whether it holds OK, ?? gives the value or a fallback, and ?.
+    // reads a member of the value, here its hexadecimal text
+    write_line("{text}: {described}; {port?}, {port ?? 80}, {port?.to_string("X4") ?? "-"}")
+od
+
+// ! gives the value, and throws if the result holds ERROR
+write_line("{parse_port("443")! + 1}")
+// <<<

@@ -1,0 +1,27 @@
+use IO.Std.write_line
+use Ghul.Result
+
+read_count(text: string) -> Result[int, string] is
+    let n: int mut
+
+    return if int.try_parse(text, n ref) then Result.OK(n) else Result.ERROR("not a number: {text}") fi
+si
+
+twice(n: int) -> int => n * 2
+
+checked(n: int) -> Result[int, string] =>
+    if n > 0 then Result.OK(n) else Result.ERROR("not positive: {n}") fi
+
+show(r: Result[int, string]) -> string =>
+    case r
+    when ok: Result.OK then "{ok.value}"
+    when failed: Result.ERROR then "({failed.error})"
+    esac
+
+// >>>
+for text in ["21", "-4", "many"] do
+    let count = read_count(text)
+
+    write_line("{text}: {count ?? 0}, {show(count &|> twice())}, {show(count &|> checked() &|> twice())}")
+od
+// <<<

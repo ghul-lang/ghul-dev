@@ -1,0 +1,41 @@
+use IO.Std.write_line
+use Ghul.Result
+
+read_count(text: string) -> Result[int, string] is
+    let n: int mut
+
+    return if int.try_parse(text, n ref) then Result.OK(n) else Result.ERROR("not a number: {text}") fi
+si
+
+union InputError: Ghul.Error is
+    BAD_COUNT(reason: string)
+si
+
+to_input_error(reason: string) -> InputError => InputError.BAD_COUNT(reason)
+
+show(r: Result[int, InputError]) -> string =>
+    case r
+    when ok: Result.OK then "{ok.value}"
+    when failed: Result.ERROR then
+        case failed.error
+        when bad: InputError.BAD_COUNT then "(bad count: {bad.reason})"
+        esac
+    esac
+
+// >>>
+// the error is converted, and the value stays a Result:
+counted(text: string) -> Result[int, InputError] => read_count(text) ||> to_input_error()
+
+// the error is converted and returned, and the value is unwrapped:
+total(a: string, b: string) -> Result[int, InputError] is
+    let x = read_count(a) ||> to_input_error()!
+    let y = read_count(b) ||> to_input_error()!
+
+    return Result.OK(x + y)
+si
+
+write_line(show(counted("7")))
+write_line(show(counted("seven")))
+write_line(show(total("3", "4")))
+write_line(show(total("3", "four")))
+// <<<

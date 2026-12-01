@@ -28,6 +28,7 @@ export const SECTIONS = [
       { text: 'unions and pattern matching', link: '/unions-and-pattern-matching' },
       { text: 'generics', link: '/generics' },
       { text: 'optional types and narrowing', link: '/optionals-and-narrowing' },
+      { text: 'handling errors', link: '/error-handling' },
       { text: 'async and generators', link: '/async-and-generators' },
       { text: 'threads', link: '/threads' },
       { text: 'network connections', link: '/network-connections' },

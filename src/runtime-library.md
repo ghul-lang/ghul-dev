@@ -4,8 +4,9 @@
 everyday building blocks used throughout this site. The reference below
 covers `Ghul.Pipes`, the sequence-processing library behind
 [filter, map, reduce](/functional-programming#filter-map-reduce) and the
-[thread-first operator](/expressions#thread-first-calls), and then
-[how the runtime displays values](#displaying-values).
+[thread-first operator](/expressions#thread-first-calls), then
+[how the runtime displays values](#displaying-values), and then
+[`Result` and `Error`](#result-and-error), the types a function that can fail returns.
 
 A pipe combinator chain is written with the thread-first operator `|>` over
 free functions, which pass the sequence in as the first argument:
@@ -452,3 +453,25 @@ A `DISPLAY_STATE` can also be created directly, with a mode and a different elem
 <GhulExample name="display-renderable" />
 
 The host chooses which MIME types it shows, and the text `$` writes is always the fallback. A host that shows output in a web page does not insert `text/html` or `image/svg+xml` from a value into its own document, since either can carry script.
+
+## Result and Error
+
+`Ghul.Result[T, E]` is the value a function that can fail returns: `OK` holding what it produced, or `ERROR` holding what it failed with. `OK` is the default variant, so `?`, `!`, `??`, `?.` and `&|>` read the value, and `||>` converts the error:
+
+```ghul
+@MustUse()
+union Result[T, E] is
+    OK(value: T) default
+    ERROR(error: E)
+si
+```
+
+`Ghul.Error` is the trait an error type implements. Its one member, `message`, gives the error's text for a person to read. By default it is the error written into a string by interpolation, and a type can declare its own. Inside a function that returns a `Result`, a failed `!` on a `Result` whose error type implements `Error` returns the error from the function. Elsewhere it throws a `Ghul.ErrorException`, whose `error` is the error and whose message is the error's `message`:
+
+```ghul
+trait Error open is
+    message: string => "{self}"
+si
+```
+
+`@MustUse()` makes discarding a `Result` the warning `discarded-must-use`. [Handling errors](/error-handling) shows each of these with worked examples.
