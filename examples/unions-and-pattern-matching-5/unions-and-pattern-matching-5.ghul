@@ -1,0 +1,21 @@
+use IO.Std.write_line
+
+// >>>
+union Parcel is
+    LETTER(grams: int)
+    BOX(kilograms: double, fragile: bool)
+si
+
+// postage in pence
+postage(p: Parcel) -> int =>
+    case p
+    when l: Parcel.LETTER /\ l.grams <= 100 then 85
+    when _: Parcel.LETTER then 155
+    when b: Parcel.BOX /\ b.fragile then 900 + int(b.kilograms * 150)
+    when b: Parcel.BOX then 400 + int(b.kilograms * 100)
+    esac
+// <<<
+
+for p in [Parcel.LETTER(60), Parcel.LETTER(250), Parcel.BOX(2.0, false), Parcel.BOX(2.0, true)] do
+    write_line("{postage(p)}")
+od

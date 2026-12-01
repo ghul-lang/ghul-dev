@@ -1,0 +1,48 @@
+{
+  "name": "unions-and-pattern-matching-4",
+  "snippet": false,
+  "wasm": true,
+  "native": false,
+  "code": "receipt_line(p: Payment) is\n    case p\n    when c: Payment.CARD then write_line(\"card ending {c.last_digits}\")\n    when Payment.CASH then write_line(\"cash\")\n    esac\nsi",
+  "fullSource": "// expect: warning\nuse IO.Std.write_line\n\nunion Payment is\n    CARD(last_digits: string)\n    CASH\n    VOUCHER(code: string, amount: int)\nsi\n\nreceipt_line(p: Payment) is\n    case p\n    when c: Payment.CARD then write_line(\"card ending {c.last_digits}\")\n    when Payment.CASH then write_line(\"cash\")\n    esac\nsi\n\nreceipt_line(Payment.CARD(\"4242\"))\nreceipt_line(Payment.VOUCHER(\"SPRING\", 10))\n",
+  "hiddenBefore": true,
+  "hiddenAfter": true,
+  "hiddenGapsAfterLine": [],
+  "output": "card ending 4242\n",
+  "diagnostics": [
+    { "startLine": 2, "startColumn": 5, "endLine": 2, "endColumn": 11, "severity": "warning", "message": "[non-exhaustive-case] case is not exhaustive: missing VOUCHER" }
+  ],
+  "hovers": [
+    { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 12, "text": "receipt_line(p: Payment) -> void", "signature": "receipt_line(p: Payment) -> void", "kindLabel": "pure global function" },
+    { "startLine": 1, "startColumn": 14, "endLine": 1, "endColumn": 14, "text": "p: Payment", "signature": "p: Payment", "kindLabel": "local argument" },
+    { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 23, "text": "union Payment", "signature": "union Payment", "kindLabel": "union" },
+    { "startLine": 3, "startColumn": 10, "endLine": 3, "endColumn": 10, "text": "c: Payment.CARD", "signature": "c: Payment.CARD", "kindLabel": "local value" },
+    { "startLine": 3, "startColumn": 21, "endLine": 3, "endColumn": 24, "text": "Payment.CARD(last_digits: string)", "signature": "Payment.CARD(last_digits: string)", "kindLabel": "variant" },
+    { "startLine": 3, "startColumn": 13, "endLine": 3, "endColumn": 19, "text": "union Payment", "signature": "union Payment", "kindLabel": "union" },
+    { "startLine": 3, "startColumn": 31, "endLine": 3, "endColumn": 40, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 3, "startColumn": 56, "endLine": 3, "endColumn": 56, "text": "c: Payment.CARD", "signature": "c: Payment.CARD", "kindLabel": "local value" },
+    { "startLine": 3, "startColumn": 58, "endLine": 3, "endColumn": 68, "text": "Payment.CARD.last_digits: string", "signature": "Payment.CARD.last_digits: string", "kindLabel": "variant field" },
+    { "startLine": 2, "startColumn": 10, "endLine": 2, "endColumn": 10, "text": "p: Payment", "signature": "p: Payment", "kindLabel": "local argument" },
+    { "startLine": 4, "startColumn": 10, "endLine": 4, "endColumn": 16, "text": "union Payment", "signature": "union Payment", "kindLabel": "union" },
+    { "startLine": 4, "startColumn": 18, "endLine": 4, "endColumn": 21, "text": "Payment.CASH.init()", "signature": "Payment.CASH.init()", "kindLabel": "constructor" },
+    { "startLine": 4, "startColumn": 28, "endLine": 4, "endColumn": 37, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" }
+  ],
+  "inlayHints": [
+    { "line": 2, "column": 10, "label": "►", "detail": "► Payment.CARD", "code": "narrowing-if-let" }
+  ],
+  "semanticTokens": [
+    { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 12, "tokenType": "function" },
+    { "startLine": 1, "startColumn": 14, "endLine": 1, "endColumn": 14, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 23, "tokenType": "class" },
+    { "startLine": 2, "startColumn": 10, "endLine": 2, "endColumn": 10, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 3, "startColumn": 10, "endLine": 3, "endColumn": 10, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 3, "startColumn": 13, "endLine": 3, "endColumn": 19, "tokenType": "class" },
+    { "startLine": 3, "startColumn": 21, "endLine": 3, "endColumn": 24, "tokenType": "class" },
+    { "startLine": 3, "startColumn": 31, "endLine": 3, "endColumn": 40, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 3, "startColumn": 56, "endLine": 3, "endColumn": 56, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 3, "startColumn": 58, "endLine": 3, "endColumn": 68, "tokenType": "property" },
+    { "startLine": 4, "startColumn": 10, "endLine": 4, "endColumn": 16, "tokenType": "class" },
+    { "startLine": 4, "startColumn": 18, "endLine": 4, "endColumn": 21, "tokenType": "method" },
+    { "startLine": 4, "startColumn": 28, "endLine": 4, "endColumn": 37, "tokenType": "method", "modifiers": "static" }
+  ]
+}

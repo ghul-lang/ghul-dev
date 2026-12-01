@@ -82,9 +82,7 @@ expressions-30
 expressions-31
 fibonacci-generators
 functional-programming-1
-functional-programming-15
 functional-programming-16
-functional-programming-17
 functional-programming-2
 functional-programming-23
 functional-programming-24
@@ -98,6 +96,8 @@ functional-programming-34
 functional-programming-35
 functional-programming-36
 generics-11
+generics-15
+generics-16
 generics-2
 generics-6
 generics-7
@@ -147,5 +147,13 @@ type-inference-4a
 type-inference-5
 type-inference-6
 type-inference-9
-unions-and-pattern-matching-1
+unions-and-pattern-matching-10
+unions-and-pattern-matching-2
+unions-and-pattern-matching-3
+unions-and-pattern-matching-4
+unions-and-pattern-matching-5
+unions-and-pattern-matching-6
+unions-and-pattern-matching-7
+unions-and-pattern-matching-8
+unions-and-pattern-matching-9
 word-frequency

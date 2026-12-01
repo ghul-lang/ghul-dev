@@ -1,0 +1,33 @@
+use IO.Std.write_line
+
+// >>>
+enum Light is
+    RED,
+    GREEN,
+    AMBER
+si
+
+enum Signal is
+    TIMER,
+    EMERGENCY
+si
+
+next(light: Light, signal: Signal) -> Light =>
+    case (light, signal)
+    when (_, Signal.EMERGENCY) then Light.RED
+    when (Light.RED, Signal.TIMER) then Light.GREEN
+    when (Light.GREEN, Signal.TIMER) then Light.AMBER
+    when (Light.AMBER, Signal.TIMER) then Light.RED
+    esac
+
+discount(is_member: bool, large_order: bool) -> int =>
+    case (is_member, large_order)
+    when (true, true) then 15
+    when (true, false) then 10
+    when (false, true) then 5
+    when (false, false) then 0
+    esac
+// <<<
+
+write_line("{next(Light.RED, Signal.TIMER)} {next(Light.GREEN, Signal.EMERGENCY)}")
+write_line("{discount(true, false)}")

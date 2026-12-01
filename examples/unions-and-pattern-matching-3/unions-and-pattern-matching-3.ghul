@@ -1,0 +1,46 @@
+use IO.Std.write_line
+
+// >>>
+union Expr is
+    NUM(value: int)
+    VAR(name: string)
+    ADD(left: Expr, right: Expr)
+    MUL(left: Expr, right: Expr)
+si
+
+show(e: Expr) -> string =>
+    case e
+    when n: Expr.NUM then "{n.value}"
+    when v: Expr.VAR then v.name
+    when (l, r): Expr.ADD then "({show(l)} + {show(r)})"
+    when (l, r): Expr.MUL then "{show(l)} * {show(r)}"
+    esac
+
+simplify(e: Expr) -> Expr =>
+    case e
+    when (l, r): Expr.ADD then add(simplify(l), simplify(r))
+    when (l, r): Expr.MUL then multiply(simplify(l), simplify(r))
+    else e
+    esac
+
+add(l: Expr, r: Expr) -> Expr =>
+    case (l, r)
+    when (a: Expr.NUM, b: Expr.NUM) then Expr.NUM(a.value + b.value)
+    when (x, (0 = value): Expr.NUM) then x
+    when ((0 = value): Expr.NUM, x) then x
+    else Expr.ADD(l, r)
+    esac
+
+multiply(l: Expr, r: Expr) -> Expr =>
+    case (l, r)
+    when (a: Expr.NUM, b: Expr.NUM) then Expr.NUM(a.value * b.value)
+    when (_, (0 = value): Expr.NUM) then Expr.NUM(0)
+    when ((0 = value): Expr.NUM, _) then Expr.NUM(0)
+    when (x, (1 = value): Expr.NUM) then x
+    when ((1 = value): Expr.NUM, x) then x
+    else Expr.MUL(l, r)
+    esac
+// <<<
+
+let e = Expr.ADD(Expr.MUL(Expr.VAR("x"), Expr.ADD(Expr.NUM(0), Expr.NUM(1))), Expr.MUL(Expr.NUM(2), Expr.NUM(3)))
+write_line("{show(e)} => {show(simplify(e))}")

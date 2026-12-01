@@ -1,0 +1,35 @@
+use IO.Std.write_line
+use Ghul.Result
+
+class Animal(name: string public) is
+    speak() -> string => "{name} makes a sound"
+si
+
+class Cat(name: string): Animal is
+    super(name)
+    speak() -> string => "{name} meows"
+si
+
+union Failure is
+    LOST
+si
+
+adopt(name: string) -> Result[Cat, Failure] => Result.OK(Cat(name))
+
+// >>>
+// a Result[Cat, Failure] is a Result[Animal, Failure]
+let pet: Result[Animal, Failure] = adopt("tom")
+
+// the bare ERROR takes its type arguments from the array's element type
+let pets: Result[Animal, Failure][] = [adopt("felix"), Result.ERROR(Failure.LOST)]
+
+for p in pets do
+    if let ok: Result.OK = p then
+        write_line(ok.value.speak())
+    else
+        write_line("lost")
+    fi
+od
+// <<<
+
+write_line(pet!.speak())

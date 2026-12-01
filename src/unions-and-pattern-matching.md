@@ -6,37 +6,81 @@ Every example on this page can be edited and run here: click the pencil to open 
 The [unions](/examples/unions) and [pattern-matching](/examples/pattern-matching) examples are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
-A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or no fields at all. A `Shape` below is always either a `CIRCLE` or a `SQUARE`:
+A `case` takes a value apart and tests its shape in one step: which variant it holds, what its fields contain, and how it compares with other values. These functions show and simplify arithmetic expressions:
 
-<GhulExample name="functional-programming-14" />
+<GhulExample name="unions-and-pattern-matching-3" />
 
-A variant's own fields can be read only from a value the compiler knows holds that variant. `if let`, `case` and `isa` each test which variant a value holds and narrow it to the variant they find. A union with one field-carrying variant, or with one variant marked `default`, can also use `?` and `!`. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
+`(l, r): Expr.ADD` matches an `ADD` and defines `l` and `r` from its fields. `(0 = value): Expr.NUM` matches a `NUM` whose `value` is 0. `case (l, r)` matches two values at once.
 
-## matching with if let
+## unions
 
-`if let c: CIRCLE = s` tests whether `s` holds a `CIRCLE`. If it does, the branch runs with a new local variable `c` holding the same value at type `CIRCLE`, so `c.radius` can be read directly. If it doesn't, `elif let` makes the next test:
-
-<GhulExample name="functional-programming-18" />
-
-The compiler doesn't check an `if let` chain for exhaustiveness, so `area` needs the final `return`. A `case` expression is checked.
+A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or no fields at all. A variant's own fields can be read only from a value the compiler knows holds that variant: `case`, `if let` and `isa` each test which variant a value holds, and narrow it to the variant they find. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
 
 ## matching with case
 
-A `case` expression tests one value, the scrutinee, against a series of `when` arms and evaluates the first arm that matches. Where the scrutinee's type is a [closed domain](/control-flow.html#exhaustiveness), such as a union, the compiler checks that the arms cover every value. The arms below cover both variants of `Shape`, so `area` doesn't need a fallback `return`, and leaving an arm out is a compile error:
+A `case` tests one value, the scrutinee, against a series of `when` arms, and runs the first arm that matches. Where the scrutinee's type is a [closed domain](/control-flow.html#exhaustiveness), such as a union, an enum or `bool`, the compiler checks that the arms cover every value. The arms of `show` above cover all four variants of `Expr`, so `show` doesn't need an `else`.
 
-<GhulExample name="functional-programming-23" />
+### a missing arm
 
-A `when` arm takes the same patterns as `if let`: a type test with a new local variable (`c: CIRCLE`), or a destructure, whose literal leaves and `~`-marked leaves test values rather than define variables. An arm can end in a `/\` guard. When an arm's pattern or guard fails, the next arm is tried.
+A `case` statement that leaves out a variant is reported with a `non-exhaustive-case` warning naming the variants left out. In a `case` expression it is an error, because the expression would have no value to produce:
 
-A `when` arm can instead list values. The compiler compares the scrutinee with each value the way `=~` does, so a string matches by its characters, and `when null` matches an absent value.
+<GhulExample name="unions-and-pattern-matching-4" />
 
-A unit variant has a single shared instance, so a `when` arm that names one covers that variant, the same as a type test. Arms that name every unit variant of a union cover it without an `else`:
+`when Payment.CASH` names a unit variant as a value. A unit variant has one shared instance, so the arm covers that variant, as a type test would.
 
-<GhulExample name="unions-and-pattern-matching-1" />
+### guards
 
-A value in a `when` arm takes its type from the scrutinee, so a unit variant of a generic union doesn't need type arguments there: `when Option.NONE then` works over an `Option[int]`.
+An arm can end in a `/\` guard, which runs with the arm's variables in scope. When the guard fails, the next arm is tried. An arm with a guard doesn't count towards exhaustiveness, so here the last arm for each variant has no guard:
 
-See [the case statement](/control-flow.html#case-statement) for more details.
+<GhulExample name="unions-and-pattern-matching-5" />
+
+### matching values
+
+A `when` arm can list values instead of a pattern. The compiler compares the scrutinee with each value as `=~` does, so a string matches by its characters, and `when null` matches an absent value:
+
+<GhulExample name="unions-and-pattern-matching-6" />
+
+### tuples
+
+A `case` over a tuple matches several values together. `_` matches any value at its position, and an enum member or a literal matches by equality. Arms that list every combination of enum members or of booleans cover the tuple, so neither function needs an `else`:
+
+<GhulExample name="unions-and-pattern-matching-7" />
+
+Arms are tried in order, so `(_, Signal.EMERGENCY)` takes priority over the arms after it.
+
+### sequences
+
+A pattern in square brackets matches a list by its length. `[x]` matches exactly one element, and `[x, ..rest]` matches one or more, with `rest` a view of the elements after the first. `[]` and `[x, ..rest]` together cover every list, so a recursive function can be defined by its cases:
+
+<GhulExample name="unions-and-pattern-matching-8" />
+
+`merge` matches a tuple of two lists, so each arm looks at the front of both. See [sequence patterns](/control-flow.html#sequence-patterns) for matching lazy sequences and strings.
+
+## matching with if let
+
+`if let` tests one pattern, and runs its branch with the pattern's variables in scope when the pattern matches. It takes the same patterns as a `when` arm, and several clauses separated by commas, each of which must match:
+
+<GhulExample name="unions-and-pattern-matching-9" />
+
+A type on the variable, as in `if let c: Cat = animal`, makes the clause a type test. See [if let](/control-flow.html#if-let) for every form, including destructuring by name.
+
+## loops and narrowing
+
+`case`, `if` and every loop are expressions. A loop's value is the value given to `break`, or null when the loop finishes. `while let` runs a loop for as long as its pattern matches.
+
+A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. A test whose branch leaves the function narrows the code after it. ghūl doesn't have `let ... else`, but such a test takes its place:
+
+<GhulExample name="unions-and-pattern-matching-10" />
+
+`isa` can test a member path such as `shape.outline`, or `self`, as well as a local variable. See [type narrowing](/type-narrowing.html) for more details.
+
+## variant tests with type arguments
+
+A bare variant in an `isa`, an `if let` or a `when` arm takes its type arguments from the value tested. A variant written with type arguments tests the value at those arguments, as any type test does. A generic union value keeps the type arguments it was built with after it is widened, so a `Tree.LEAF[Animal]` held as a `Tree[Animal]` fails `isa Tree.LEAF[Cat]`:
+
+<GhulExample name="unions-and-pattern-matching-2" />
+
+Written type arguments that are those of the value tested, or wider, match every value of that variant, so an arm written with them counts towards a `case`'s exhaustiveness. An arm written with narrower ones doesn't, and the `case` needs an `else`. See [variance of unions](/generics#variance-of-unions) for more details.
 
 ## option-shaped unions
 
@@ -46,14 +90,4 @@ In a union with exactly one variant that has fields of its own, or with one vari
 
 The `Option` union here is declared only to show the shape. For a value that could be present or absent, use ghūl's optional types, `T?`, which work over reference types, value types and unconstrained type parameters. See [optional types](/optional-types) for more details, including how a union like this one compares with `T?`.
 
-## testing a variant with isa
-
-`isa Option.SOME(an_option)` tests whether `an_option` holds a `SOME`, and if it does, narrows `an_option` itself to `SOME` in the then-branch, without defining a new variable:
-
-<GhulExample name="functional-programming-15" />
-
-On a union with two variants, the `else` branch is narrowed to the other variant, so each branch can read its own variant's fields:
-
-<GhulExample name="functional-programming-17" />
-
-`isa` can test a member path such as `shape.outline`, or `self`, as well as a local variable. See [type narrowing](/type-narrowing.html) for more details.
+The library's `Ghul.Result` marks `OK` as its `default` variant, so `?` and `!` work on a `Result` in the same way. See [handling errors](/error-handling) for more details.

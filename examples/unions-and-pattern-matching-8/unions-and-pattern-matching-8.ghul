@@ -1,0 +1,31 @@
+use default
+
+// >>>
+total(prices: int[]) -> int =>
+    case prices
+    when [] then 0
+    when [first, ..rest] then first + total(rest)
+    esac
+
+describe(names: string[]) -> string =>
+    case names
+    when [] then "nobody"
+    when [only] then only
+    when [first, second] then "{first} and {second}"
+    when [first, ..others] then "{first} and {others.count} others"
+    esac
+
+// two sorted lists merged by matching both at once
+merge(xs: int[], ys: int[]) -> int{} =>
+    case (xs, ys)
+    when ([], _) then ys
+    when (_, []) then xs
+    when ([x, ..xr], [y, ..yr]) then
+        if x <= y then [x] ++ merge(xr, ys) else [y] ++ merge(xs, yr) fi
+    esac
+// <<<
+
+write_line("{total([3, 4, 5])}")
+write_line(describe(["ada"]))
+write_line(describe(["ada", "grace", "linus"]))
+write_line(merge([1, 4, 9], [2, 3, 10]) |> join(", "))
