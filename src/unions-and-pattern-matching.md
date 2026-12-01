@@ -46,18 +46,6 @@ In a union with exactly one variant that has fields of its own, or with one vari
 
 The `Option` union here is declared only to show the shape. For a value that could be present or absent, use ghūl's optional types, `T?`, which work over reference types, value types and unconstrained type parameters. See [optional types](/optional-types) for more details, including how a union like this one compares with `T?`.
 
-## ??, ?. and &|> on a default variant
-
-`??`, `?.` and the thread-first operator `&|>` act on a default variant's field, as they act on the value of an optional. `r ?? d` gives the field, or `d` when `r` holds another variant. `r &|> f()` passes the field to `f` and wraps the result in the default variant, at the type `f` returns. A value holding another variant skips the call and is passed on unchanged. When `f` returns the same union, its result is the value, so a chain of `&|>` stages stops at the first call that fails:
-
-<GhulExample name="unions-and-pattern-matching-2" />
-
-## converting an error with ||>
-
-`||>` is the mirror of `&|>`: it passes the field of the union's other variant to the call, and wraps the result in that variant. The union needs exactly one variant besides the default one, holding one field, as `Result` does, so `||>` converts one error type to another. Followed by `!`, it converts the error and returns it from the function:
-
-<GhulExample name="unions-and-pattern-matching-3" />
-
 ## testing a variant with isa
 
 `isa Option.SOME(an_option)` tests whether `an_option` holds a `SOME`, and if it does, narrows `an_option` itself to `SOME` in the then-branch, without defining a new variable:

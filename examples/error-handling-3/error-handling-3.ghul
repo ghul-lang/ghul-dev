@@ -14,8 +14,8 @@ checked(n: int) -> Result[int, string] =>
 
 show(r: Result[int, string]) -> string =>
     case r
-    when ok: Result.OK[int, string] then "{ok.value}"
-    when failed: Result.ERROR[int, string] then "({failed.error})"
+    when ok: Result.OK then "{ok.value}"
+    when failed: Result.ERROR then "({failed.error})"
     esac
 
 // >>>

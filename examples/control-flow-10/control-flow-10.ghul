@@ -1,23 +1,15 @@
 use IO.Std.write_line
+use Ghul.Result
+
+some_call() -> Result[int, string] => Result.OK(42)
 
 // >>>
-union Result[T, E] is
-    OK(value: T)
-    ERR(error: E)
-si
-// <<<
-
-some_call() -> Result[int, string] is
-    return Result.OK[int, string](42)
-si
-
-// >>>
-let r: Result[int, string] = some_call()
+let r = some_call()
 
 if isa Result.OK(r) then
     write_line("ok: {r.value}")
 else
-    // r is narrowed to Result.ERR here
-    write_line("err: {r.error}")
+    // r is narrowed to Result.ERROR here
+    write_line("error: {r.error}")
 fi
 // <<<

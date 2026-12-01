@@ -1,0 +1,45 @@
+use IO.Std.write_line
+use Ghul.Result
+
+lookup(key: string) -> Result[string, ConfigError] =>
+    case key
+    when "host" then Result.OK("example.com")
+    when "port" then Result.OK("8080")
+    when "timeout" then Result.OK("30s")
+    else Result.ERROR(ConfigError.MISSING(key))
+    esac
+
+show(r: Result[string, ConfigError]) -> string =>
+    case r
+    when ok: Result.OK then ok.value
+    when failed: Result.ERROR then
+        case failed.error
+        when missing: ConfigError.MISSING then "(no setting {missing.key})"
+        when bad: ConfigError.BAD_PORT then "(not a port: {bad.text})"
+        esac
+    esac
+
+// >>>
+union ConfigError: Ghul.Error is
+    MISSING(key: string)
+    BAD_PORT(text: string)
+si
+
+port_number(text: string) -> Result[int, ConfigError] is
+    let port: int mut
+
+    return if int.try_parse(text, port ref) then Result.OK(port) else Result.ERROR(ConfigError.BAD_PORT(text)) fi
+si
+
+// each ! gives an OK's value, or returns the ERROR from address at once
+address(host_key: string, port_key: string) -> Result[string, ConfigError] is
+    let host = lookup(host_key)!
+    let port = port_number(lookup(port_key)!)!
+
+    return Result.OK("{host}:{port}")
+si
+
+write_line(show(address("host", "port")))
+write_line(show(address("host", "timeout")))
+write_line(show(address("server", "port")))
+// <<<

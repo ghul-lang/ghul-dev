@@ -15,8 +15,8 @@ to_input_error(reason: string) -> InputError => InputError.BAD_COUNT(reason)
 
 show(r: Result[int, InputError]) -> string =>
     case r
-    when ok: Result.OK[int, InputError] then "{ok.value}"
-    when failed: Result.ERROR[int, InputError] then
+    when ok: Result.OK then "{ok.value}"
+    when failed: Result.ERROR then
         case failed.error
         when bad: InputError.BAD_COUNT then "(bad count: {bad.reason})"
         esac

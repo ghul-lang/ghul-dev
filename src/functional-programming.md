@@ -78,20 +78,30 @@ unwraps in one step:
 
 <GhulExample name="optional-types-1" />
 
-Optional types have [their own page](/optional-types.html).
+Optional types have [their own page](/optional-types.html). A computation that can fail with a reason returns the runtime library's `Result[T, E]` instead: see [handling errors](/error-handling).
 
-`&|>` is the thread-first operator `|>` for a value that may be absent. When
-the value on its left is present, `&|>` passes it, unwrapped, to the call on
-its right. When the value is absent, the call is skipped, its arguments are
-not evaluated, and the result is absent. The result is always optional, so a
-chain of `&|>` stages usually ends with `??`:
+## thread-first operators
+
+Three operators pass the value on their left to the call on their right, as its first argument. `x |> f(a)` is `f(x, a)`, and always makes the call. `&|>` and `||>` look inside the value first, and skip the call when there is nothing for it to take:
+
+| operator | the call takes | the call is skipped when the value is |
+|---|---|---|
+| `x \|> f()` | `x` | never skipped |
+| `x &\|> f()` | the value of an optional, or the field of a union's default variant | absent, or another variant |
+| `r \|\|> f()` | the field of the union's other variant, such as the error in a `Result` | the default variant |
+
+A skipped call's arguments are not evaluated, and the value on the left is passed on unchanged. When the call is made, what `&|>` and `||>` give depends on what `f` returns:
+
+| operator | `f` returns another type | `f` returns the same kind of value |
+|---|---|---|
+| `&\|>` | map: the result wrapped as an optional, or in the default variant | and-then: `f`'s result, so the next stage sees only a success |
+| `\|\|>` | map-error: the result wrapped in the other variant, at the new type | or-else: `f`'s result, so `f` can recover |
+
+On an optional, the result of `&|>` is always optional, so a chain of `&|>` stages usually ends with `??`. `|>` and `&|>` can be mixed in one chain: a `|>` stage always runs, and a `&|>` stage runs only when the value before it is present:
 
 <GhulExample name="functional-programming-28" />
 
-`|>` and `&|>` can be mixed in one chain: a `|>` stage always runs, and a `&|>`
-stage runs only when the value before it is present. On a union with a default
-variant, `&|>` passes the default variant's field: see
-[option-shaped unions](/unions-and-pattern-matching.html#option-shaped-unions).
+`||>` works only on a union with a default variant and one other variant holding one field, as `Result` is. Followed by `!`, it converts the error and returns it from the function: `parse(text) ||> to_app_error()!`. Worked examples with `Result` are in [handling errors](/error-handling).
 
 ## defining functions by cases
 
