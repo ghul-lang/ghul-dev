@@ -1,6 +1,7 @@
 use default
 use Net
 use Ghul.Result
+use IO.Error
 
 // >>>
 class Member(name: string public, connection: Tcp.Connection public)
