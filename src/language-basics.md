@@ -40,7 +40,7 @@ ghūl supports various [control flow constructs](/control-flow.html) like `if`, 
 
 ### types
 
-ghūl is statically typed, with some support for [type inference](/type-inference.html). Types can be explicitly specified using a colon `:` plus a type expression
+ghūl is statically typed, with [type inference](/type-inference.html). Types can be explicitly specified using a colon `:` plus a type expression
 
 <GhulExample name="language-basics-6" />
 [User types](/definitions.html#types) are defined using `class`, `struct`, `trait`, `enum`, and `union` keywords.
@@ -69,7 +69,7 @@ These types are used to represent basic values in ghūl programs.
 
 <GhulExample name="language-basics-31" />
 
-No operand widens to or from a `bigint`: `total * 2` is rejected where `total` is a `bigint`, and `total * 2n` is the way to write it.
+An `int` or `long` operand widens to `bigint` in arithmetic and ordering, so `total * 2` is a `bigint` where `total` is one. `==` doesn't widen: compare with `2n`, not `2`.
 
 `complex` is a complex number with `double` parts. It is .NET's `System.Numerics.Complex` under a built-in name. A literal with an `r` suffix is a real number and one with a `j` suffix an imaginary one, so `3r + 4j` is a `complex`. An `int`, `long`, `single` or `double` operand widens to `complex`, and `complex(x)` makes one from a real number:
 
@@ -155,7 +155,7 @@ To pass a `T?` where a `T` is wanted, make the value present first: narrow it wi
 
 ### type conversions
 
-ghūl converts between scalar types implicitly in one place: an arithmetic or ordering operator whose operands are two of `int`, `long`, `single` and `double` widens the narrower operand and works in the wider type. `int` widens to `long`, `single` and `double`, `long` to `single` and `double`, `single` to `double`, and each of them to `complex`. Where two results are reachable, the narrower one wins, so `long * single` is a `single`. `%` widens between `int` and `long`, and shifts and the bitwise operators never widen:
+A scalar converts implicitly to a wider one: `int` widens to `long`, `single` and `double`, `long` to `single` and `double`, `single` to `double`, `int` and `long` to `bigint`, and each of them to `complex`. It widens at an arithmetic or ordering operator, which works in the wider of its operand types; at a call argument; in a typed slot, such as `let x: double = 1`, an assignment or a `return`; and where the arms of an `if` or a `case`, or the elements of an array literal, meet. `decimal`, the unsigned types and the small integer types never widen. Where two results are reachable, the narrower one wins, so `long * single` is a `single`. `%` widens between `int` and `long`, and shifts and the bitwise operators never widen:
 
 <GhulExample name="language-basics-widening" />
 

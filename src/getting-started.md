@@ -18,7 +18,7 @@ Both repositories are configured as [dev containers](https://containers.dev), so
 
 ## on your own machine
 
-There are two ways to work locally, and they match the targets. The `ghul`{:sh} command builds for WebAssembly and native executables and doesn't need the .NET SDK. The .NET SDK builds for .NET.
+There are two ways to work locally. The `ghul`{:sh} command builds for all three targets, and needs no .NET for WebAssembly and native executables. The .NET SDK builds `.ghulproj`{:text} projects, which can use NuGet packages and other .NET projects.
 
 ### with the ghul command
 
@@ -31,7 +31,7 @@ cd hello
 ghul run
 ```
 
-The project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. `ghul new --target wasm`{:sh} makes a project that builds a [WebAssembly](/webassembly) program instead, and its first build also fetches a Node.js to run the program if the machine has none. On macOS and Windows `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows, so those need the SDK.
+The project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. `ghul new --target wasm`{:sh} makes a project that builds a [WebAssembly](/webassembly) program instead, and its first build also fetches a Node.js to run the program if the machine has none. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On macOS and Windows `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows, so those need the SDK.
 
 ### with the .NET SDK
 
