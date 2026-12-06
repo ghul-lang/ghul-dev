@@ -55,7 +55,7 @@ cd hello
 ghul run
 ```
 
-On Linux the project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows it builds a [WebAssembly](/webassembly) program, and its first build fetches the compiler, ghūl's libraries and a Node.js to run the program if the machine has none. `ghul new --target wasm`{:sh} makes a WebAssembly project on Linux too. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On any other machine, an Intel Mac among them, `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows.
+On Linux the project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows it builds a [WebAssembly](/webassembly) program, and its first build fetches the compiler, ghūl's libraries and a Node.js to run the program if the machine has none. `ghul new --target wasm`{:sh} makes a WebAssembly project on Linux too. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On any other machine, an Intel Mac among them, you can install `ghul`{:sh} as a .NET tool, as the [next section](#with-the-net-sdk) shows.
 
 ### with the .NET SDK
 
