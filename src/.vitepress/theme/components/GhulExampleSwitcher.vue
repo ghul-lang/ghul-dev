@@ -1,26 +1,20 @@
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref } from 'vue'
 import GhulExample from './GhulExample.vue'
-import { editingExample } from '../playground'
 
-// A rotating carousel of <GhulExample> cards. The page-split plugin injects
-// `:examples` (an array of {name, data}); `labels` is a comma-separated list
-// of human labels, paired by index. One card is shown at a time; the deck
-// auto-rotates every few seconds, pausing on hover/focus or when the user
-// takes manual control, and is disabled entirely when the reader has asked
-// their OS for reduced motion.
+// A deck of <GhulExample> cards, one shown at a time. The page-split plugin
+// injects `:examples` (an array of {name, data}); `labels` is a
+// comma-separated list of human labels, paired by index. The reader moves
+// between the cards with the arrows or the dots; nothing changes on its own.
 const props = defineProps({
   examples: { type: Array, required: true },
   labels: { type: String, default: '' },
   startIndex: { type: Number, default: 0 },
 })
 
-const ROTATE_MS = 7000
-const HOLD_MS = 12000
-
-// A label can mark a span as code with backticks ("fibonacci: streams +
-// `|>`"), rendered as alternating text/code parts so operators show in the
-// code font. Odd positions in the split are the code spans.
+// A label can mark a span as code with backticks ("optionals: `T?` +
+// narrowing"), rendered as alternating text/code parts so operators show in
+// the code font. Odd positions in the split are the code spans.
 function labelParts(label) {
   return label.split('`').map((text, i) => ({ text, code: i % 2 === 1 }))
 }
@@ -42,92 +36,14 @@ const items = computed(() => {
 const index = ref(props.startIndex)
 const current = computed(() => items.value[index.value] ?? items.value[0])
 
-function go(i) {
+function jump(i) {
   const n = items.value.length
   if (n) index.value = ((i % n) + n) % n
 }
-const next = () => go(index.value + 1)
-const prev = () => go(index.value - 1)
-
-// true while one of this deck's own examples is open in the editor. Rotating
-// then would swap the card out from under someone who is typing in it.
-const editingHere = computed(() =>
-  editingExample.value !== null
-  && items.value.some(item => item.name === editingExample.value))
-
-// Auto-rotation state. A single interval ticks; it advances only when
-// nothing is asking it to hold still (reduced motion, hidden tab, pointer
-// over the card, a recent manual selection, or an open editor).
-const reduced = ref(false)
-const hovering = ref(false)
-const holding = ref(false)
-// False once the top of the deck has been scrolled past. The examples differ
-// in height by several hundred pixels, so a rotation a reader cannot see only
-// shifts the rest of the page under them.
-const anchored = ref(true)
-const root = ref(null)
-let timer = null
-let holdTimer = null
-let mq = null
-let mqListener = null
-let observer = null
-
-function clearHold() {
-  holding.value = false
-  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null }
-}
-// a manual control: jump and hold auto-rotation for a while so the
-// reader can study the example they picked
-function jump(i) {
-  go(i)
-  clearHold()
-  holding.value = true
-  holdTimer = setTimeout(clearHold, HOLD_MS)
-}
-
-onMounted(() => {
-  mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-  reduced.value = mq.matches
-  mqListener = e => { reduced.value = e.matches }
-  mq?.addEventListener?.('change', mqListener)
-
-  // Watch a zero-height strip at the top of the deck: once it leaves the
-  // viewport the reader is below the examples and rotation should stop.
-  if (root.value && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(
-      entries => { anchored.value = entries[0].isIntersecting },
-      { threshold: 0 },
-    )
-    observer.observe(root.value)
-  }
-
-  timer = setInterval(() => {
-    if (reduced.value || hovering.value || holding.value) return
-    if (editingHere.value) return
-    if (!anchored.value) return
-    // no point rotating a tab nobody is looking at
-    if (document.hidden) return
-    next()
-  }, ROTATE_MS)
-})
-
-onBeforeUnmount(() => {
-  if (timer) clearInterval(timer)
-  if (holdTimer) clearTimeout(holdTimer)
-  mq?.removeEventListener?.('change', mqListener)
-  observer?.disconnect()
-})
 </script>
 
 <template>
-  <div
-    class="ghul-switcher"
-    @mouseenter="hovering = true"
-    @mouseleave="hovering = false"
-    @focusin="hovering = true"
-    @focusout="hovering = false"
-  >
-    <div ref="root" class="ghul-switcher-anchor" aria-hidden="true" />
+  <div class="ghul-switcher">
     <div class="ghul-switcher-bar">
       <span class="ghul-switcher-label"><template v-for="(part, i) in current?.labelParts" :key="i"><code v-if="part.code">{{ part.text }}</code><template v-else>{{ part.text }}</template></template></span>
       <div class="ghul-switcher-controls">
@@ -180,7 +96,7 @@ onBeforeUnmount(() => {
   padding: 0.35rem 0.25rem 0.6rem;
 }
 
-/* Match the .vp-doc h3 styling ("hello world!" above), so the rotating
+/* Match the .vp-doc h3 styling ("hello world!" above), so the
    label reads as this card's section heading. */
 .ghul-switcher-label {
   font-size: 20px;
@@ -275,11 +191,7 @@ onBeforeUnmount(() => {
 
 /* Each switch remounts the card, so a plain entry animation gives the
    change a soft edge without needing a <Transition>. */
-/* A zero-height marker for the top of the deck; the rotation stops once it
-   scrolls out of view. */
-.ghul-switcher-anchor {
-  height: 0;
-}
+
 
 .ghul-switcher-card {
   animation: ghul-switcher-in 0.2s ease;
@@ -293,6 +205,20 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .ghul-switcher-card {
     animation: none;
+  }
+}
+/* On a phone the label and the controls don't fit on one line: the label
+   takes its own line and the controls sit under it. */
+@media (max-width: 639px) {
+  .ghul-switcher-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ghul-switcher-label {
+    flex-basis: 100%;
+    font-size: 18px;
+    line-height: 24px;
   }
 }
 </style>
