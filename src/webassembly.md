@@ -4,13 +4,19 @@ A ghūl program can be compiled to WebAssembly as well as to .NET. The compiler 
 
 ## installing
 
-The `ghul`{:sh} command builds WebAssembly programs. On Linux, x64 or arm64, it installs without .NET:
+The `ghul`{:sh} command builds WebAssembly programs. It installs without .NET, as a native executable. On Linux, x64 or arm64, and on macOS on Apple silicon:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
 ```
 
-Where the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed, `ghul`{:sh} is also available as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool, which is the install route on macOS and Windows:
+On Windows, x64 or arm64, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.ps1 | iex
+```
+
+Where the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed, `ghul`{:sh} is also available as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool, which is the install route on any other machine:
 
 ```sh
 dotnet tool install -g ghul.cli

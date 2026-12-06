@@ -37,7 +37,7 @@ There are two ways to work locally. The `ghul`{:sh} command builds for all three
 
 ### with the ghul command
 
-On Linux, x64 or arm64, one command installs `ghul`{:sh} as a native executable:
+One command installs `ghul`{:sh} as a native executable, with no .NET. On Linux, x64 or arm64, and on macOS on Apple silicon:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
@@ -46,7 +46,16 @@ cd hello
 ghul run
 ```
 
-The project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. `ghul new --target wasm`{:sh} makes a project that builds a [WebAssembly](/webassembly) program instead, and its first build also fetches a Node.js to run the program if the machine has none. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On macOS and Windows `ghul`{:sh} is installed as a .NET tool, as the [next section](#with-the-net-sdk) shows, so those need the SDK.
+On Windows, x64 or arm64, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.ps1 | iex
+ghul new hello
+cd hello
+ghul run
+```
+
+On Linux the project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows it builds a [WebAssembly](/webassembly) program, and its first build fetches the compiler, ghūl's libraries and a Node.js to run the program if the machine has none. `ghul new --target wasm`{:sh} makes a WebAssembly project on Linux too. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On any other machine, an Intel Mac among them, you can install `ghul`{:sh} as a .NET tool, as the [next section](#with-the-net-sdk) shows.
 
 ### with the .NET SDK
 

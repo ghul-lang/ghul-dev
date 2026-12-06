@@ -14,10 +14,16 @@ ghūl repl. :help for commands.
 
 ## installing
 
-On Linux, x64 or arm64, `ghul`{:sh} installs without .NET, as a native executable:
+`ghul`{:sh} installs without .NET, as a native executable. On Linux, x64 or arm64, and on macOS on Apple silicon:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
+```
+
+On Windows, x64 or arm64, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.ps1 | iex
 ```
 
 Elsewhere, or alongside the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), it installs as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool:
