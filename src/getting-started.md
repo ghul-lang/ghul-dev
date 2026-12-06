@@ -18,14 +18,14 @@ Both repositories are configured as [dev containers](https://containers.dev), so
 
 ## which target a program needs
 
-The target a program is built for follows from where it has to run and what it has to use:
+Where a program has to run, and what it has to use, determine its target:
 
-| the program has to | target | built with |
+| the program has to | target | command |
 | --- | --- | --- |
 | run on Linux, x64 or arm64, as one executable with nothing else installed | [native](/native) | `ghul build`{:sh} |
 | run in a browser, or under Node.js | [WebAssembly](/webassembly) | `ghul build`{:sh} |
 | run on macOS or Windows | .NET, or WebAssembly under Node.js | `dotnet build`{:sh} or `ghul build`{:sh} |
-| use .NET libraries or NuGet packages, or be called from other .NET languages | [.NET](/dotnet-integration) | `dotnet build`{:sh} or `ghul build`{:sh} |
+| use .NET libraries or NuGet packages, or be a library that C# and other .NET languages can call | [.NET](/dotnet-integration) | `dotnet build`{:sh} or `ghul build`{:sh} |
 
 A program that has to run in more than one of these places can be built for each of them. A project the `ghul`{:sh} command builds lists its targets, and `ghul run --target wasm`{:sh} builds and runs the same program for another one.
 
