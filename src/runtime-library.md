@@ -8,36 +8,36 @@ covers `Ghul.Pipes`, the sequence-processing library behind
 [how the runtime displays values](#displaying-values), and then
 [`Result` and `Error`](#result-and-error), the types a function that can fail returns.
 
-A pipe combinator chain is written with the thread-first operator `|>` over
-free functions, which pass the sequence in as the first argument:
+A pipeline is written with the `|>` operator over these free functions, each
+of which takes the sequence as its first argument:
 
 <GhulExample name="pipes-intro-thread-first" />
 
-## how a pipe runs
+## how a pipeline runs
 
-The combinators come in two kinds. A **stage** returns a new sequence, a `T{}`,
-which is what lets stages chain: `map` returns a sequence that maps, `filter`
-returns one that filters. A **terminal** returns something else - a value, a list, a count -
-so it is where a pipe ends.
+The sequence functions come in two kinds. A **stage** returns a lazy sequence, a
+`T{}`: nothing is computed until something reads it. Returning a sequence is
+what lets stages chain: `map` returns a lazy sequence that maps, `filter` one
+that filters. A **terminal** returns something else - a value, a list, a count -
+so it is where a pipeline ends.
 
-Elements travel through a pipe one at a time, and the terminal is what pulls
-them through. It asks the pipe it was called on for an element, that pipe asks
-the one it was built from, and so on back to the iterable at the start; the
-element then makes its way down the pipe, each stage working on it before
+Elements travel through a pipeline one at a time, and the terminal is what pulls
+them through. It asks the lazy sequence it was called on for an element, that
+sequence asks the one it was built from, and so on back to the iterable at the
+start; the element then makes its way down the pipeline, each stage working on it before
 passing it on to the next stage. No stage buffers the whole sequence - typical
 stages hold only one element at a time - so a `map` over a million elements
 doesn't construct a million-element list.
 
-Pipes are lazy: until something - a terminal - asks a pipe for elements, no
-stage runs. An inert pipe can be held or passed around until it's needed. And if
-the consumer stops pulling elements from the pipe, the pipe will stop pulling
-elements from its source iterator. Every read of a pipe starts from the
-beginning, pulling elements through its chain of stages from the source again,
+Until something - a terminal - asks a lazy sequence for elements, no stage runs,
+so a lazy sequence can be held or passed around until it's needed. When the
+consumer stops pulling elements from it, it stops pulling elements from its
+source iterator. Every read of a lazy sequence starts from the beginning, pulling elements through its chain of stages from the source again,
 and two reads in progress at once are independent of each other.
 
 <GhulExample name="pipes-lazy-chain" />
 
-Because pipes are lazy, a source can have an infinite number of elements, such
+Because stages are lazy, a source can have an infinite number of elements, such
 as a [generator](/async-and-generators.html#generators) that yields
 indefinitely. Something downstream decides when to stop reading it: `take(n)`
 stops pulling after `n` elements have passed through it, and a terminal such as
@@ -49,7 +49,7 @@ whole source first. They are listed separately below.
 
 A source that holds a resource has to be disposed: the lines of a file, a
 directory listing, a database reader. Take its iterator with `use`, and build
-the pipe over that iterator with `cursor`. Here `open_lines` stands in for
+the pipeline over that iterator with `cursor`. Here `open_lines` stands in for
 `IO.File.read_lines(path).iterator`, and prints a line when it is disposed:
 
 <GhulExample name="pipes-held-iterator" />
@@ -69,17 +69,16 @@ function you pass only reads, and doesn't write to the heap. Most anonymous
 functions satisfy it without any thought; see [type narrowing](/type-narrowing.html#calls-purity-and-stable)
 for what the compiler does with the guarantee.
 
-A combinator that might not find anything returns `T?`, an [optional type](/optional-types.html#unconstrained-generic-types):
+A function that might not find anything returns `T?`, an [optional type](/optional-types.html#unconstrained-generic-types):
 it holds a `T` or doesn't hold one, and `??`, `!` and `if let` read the value out.
 
-## making a pipe
+## starting a pipeline
 
 ### pipe
 
-Turns any `Iterable[T]` - an array, a `LIST[T]`, a `MAP[K, V]`'s values,
-anything with an `.iterator` - into a `Pipe[T]`. A chain rarely needs it: the
-free functions all take an `Iterable[T]`, so a chain can start from the source
-itself.
+Turns any iterable - an array, a `LIST[T]`, a `MAP[K, V]`'s values, anything
+with an `.iterator` - into a `Pipe[T]`. A pipeline rarely needs it: the free
+functions all take a `T{}`, so a pipeline can start from the source itself.
 
 <GhulExample name="pipes-ref-pipe-function" signature />
 
@@ -133,13 +132,13 @@ Removes duplicates, keeping the first occurrence of each element. The set operat
 
 ### intersect
 
-The function form of `&`, for use in a pipe.
+The function form of `&`, for use in a pipeline.
 
 <GhulExample name="pipes-ref-intersect-function" signature />
 
 ### except
 
-The function form of `--`, for use in a pipe.
+The function form of `--`, for use in a pipeline.
 
 <GhulExample name="pipes-ref-except-function" signature />
 
@@ -247,12 +246,12 @@ Every ordering of the source's elements, each a read-only list. The orderings co
 
 ## terminals
 
-A terminal returns something other than a pipe, so it is where a pipe ends. They
+A terminal returns something other than a lazy sequence, so it is where a pipeline ends. They
 fall into three loose groups:
 finding a single element, collecting the elements into a container, and folding
 or consuming the sequence as a whole.
 
-The searching combinators fall into two families. `find`-style ones take a
+The searching terminals fall into two families. `find`-style ones take a
 predicate or a mapper and scan; `first`-style ones look only at the leading
 element. Each returns `T?`, absent when there is nothing to return:
 
@@ -346,7 +345,7 @@ The smallest element, absent when the source is empty.
 
 <GhulExample name="pipes-ref-max_by-function" signature />
 
-The collection constructors and the collecting combinators differ in what they hand back:
+The collection constructors and the collecting terminals differ in what they hand back:
 
 <GhulExample name="pipes-collecting" />
 
@@ -414,7 +413,7 @@ Joins the elements into one string, separated by `separator`, or by `", "` when 
 
 ### render_elements
 
-Writes the elements in brackets, as `[1, 2, 3]`, whatever `to_string` the source's own type declares. It stops at 100 elements with `...`, so an unbounded pipe is written too. This is the text a pipe gives as its own `to_string` and in string interpolation.
+Writes the elements in brackets, as `[1, 2, 3]`, whatever `to_string` the source's own type declares. It stops at 100 elements with `...`, so an unbounded sequence is written too. This is the text the runtime's lazy sequences give as their own `to_string` and in string interpolation.
 
 <GhulExample name="pipes-ref-render_elements-function" signature />
 
@@ -431,12 +430,12 @@ At the top, a string or character is the whole answer, so both functions write i
 - They write an absent value as `null`, and a `bool` as `true` or `false`.
 - They let a type that implements `Displayable` write itself, as described below.
 - They write a tuple as its parts in parentheses, and a map entry as `(key, value)`.
-- They write a value whose type declares its own `to_string` with that `to_string`, even when the value is also a sequence. The runtime's own pipes, and generators, are the exception: their `to_string` writes their elements.
-- They write a sequence, such as an array, a list or a pipe, as its elements in brackets.
+- They write a value whose type declares its own `to_string` with that `to_string`, even when the value is also a sequence. The runtime's own lazy sequences, and generators, are the exception: their `to_string` writes their elements.
+- They write a sequence, such as an array, a list or a lazy sequence, as its elements in brackets.
 - They write a class, struct or union variant with no `to_string` of its own as its type and members, such as `Point(x = 3, y = 4)`.
 - They write a value of a type from another language with no `to_string` of its own as its .NET type name. They do not read its properties, because a property getter can run any code: reading a task's result waits for the task.
 
-They stop a sequence after 100 elements and end it with `, ...]`, so they can write an unbounded pipe. Stopping there leaves nothing behind for the next read of the pipe. Where a value contains itself, they write `<cycle>` at the point it recurs. The same value appearing in two places is not a cycle, and they write it in full both times.
+They stop a sequence after 100 elements and end it with `, ...]`, so they can write an unbounded sequence. Stopping there leaves nothing behind for the next read of the sequence. Where a value contains itself, they write `<cycle>` at the point it recurs. The same value appearing in two places is not a cycle, and they write it in full both times.
 
 A type chooses how it is displayed by implementing `Displayable`. Its one method writes the value through a `DISPLAY_STATE`. Write each child value with `state.render(child)` rather than `$(child)`: the state carries the element limit and the values already being written, and a fresh call to `$` starts without them. `state.mode` says whether the text is for `$`, `DisplayMode.CLEAN`, or for `inspect`, `DisplayMode.DETAILED`:
 

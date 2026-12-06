@@ -3,8 +3,8 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "collect_mutable[T](source: Iterable[T]) -> LIST[T] pure",
-  "fullSource": "use Collections.Iterable\nuse Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\ncollect_mutable[T](source: Iterable[T]) -> LIST[T] pure\n\nentry() is si\n",
+  "code": "collect_mutable[T](source: T{}) -> LIST[T] pure",
+  "fullSource": "use Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\ncollect_mutable[T](source: T{}) -> LIST[T] pure\n\nentry() is si\n",
   "hiddenBefore": true,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
@@ -14,10 +14,9 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 15, "text": "collect_mutable[T](source: T{}) -> LIST[T]", "signature": "collect_mutable[T](source: T{}) -> LIST[T]", "kindLabel": "pure global function" },
     { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 17, "text": "T", "signature": "T", "kindLabel": "type variable" },
     { "startLine": 1, "startColumn": 20, "endLine": 1, "endColumn": 25, "text": "source: T{}", "signature": "source: T{}", "kindLabel": "local argument" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 37, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 35, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 49, "endLine": 1, "endColumn": 49, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 44, "endLine": 1, "endColumn": 47, "text": "class LIST[T]", "signature": "class LIST[T]", "kindLabel": "class" }
+    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 41, "endLine": 1, "endColumn": 41, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 39, "text": "class LIST[T]", "signature": "class LIST[T]", "kindLabel": "class" }
   ],
   "inlayHints": [
     { "line": 1, "column": 1, "label": "◆", "detail": "collect_mutable\n\n- ◆ abstract", "code": "definition-virtuality" }
@@ -26,9 +25,8 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 15, "tokenType": "function" },
     { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 17, "tokenType": "typeParameter" },
     { "startLine": 1, "startColumn": 20, "endLine": 1, "endColumn": 25, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 35, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 37, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 44, "endLine": 1, "endColumn": 47, "tokenType": "class" },
-    { "startLine": 1, "startColumn": 49, "endLine": 1, "endColumn": 49, "tokenType": "typeParameter" }
+    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 39, "tokenType": "class" },
+    { "startLine": 1, "startColumn": 41, "endLine": 1, "endColumn": 41, "tokenType": "typeParameter" }
   ]
 }

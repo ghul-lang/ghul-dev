@@ -3,8 +3,8 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "each[T..](source: Iterable[T], action: T.. -> void) -> void",
-  "fullSource": "use Collections.Iterable\nuse Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\neach[T..](source: Iterable[T], action: T.. -> void) -> void\n\nentry() is si\n",
+  "code": "each[T..](source: T{}, action: T.. -> void) -> void",
+  "fullSource": "use Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\neach[T..](source: T{}, action: T.. -> void) -> void\n\nentry() is si\n",
   "hiddenBefore": true,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
@@ -14,12 +14,11 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 4, "text": "each[T..](source: T{}, action: T.. -> void) -> void", "signature": "each[T..](source: T{}, action: T.. -> void) -> void", "kindLabel": "pure global function" },
     { "startLine": 1, "startColumn": 6, "endLine": 1, "endColumn": 6, "text": "T", "signature": "T", "kindLabel": "type variable" },
     { "startLine": 1, "startColumn": 11, "endLine": 1, "endColumn": 16, "text": "source: T{}", "signature": "source: T{}", "kindLabel": "local argument" },
-    { "startLine": 1, "startColumn": 32, "endLine": 1, "endColumn": 37, "text": "action: T -> void", "signature": "action: T -> void", "kindLabel": "local argument" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 19, "endLine": 1, "endColumn": 26, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 47, "endLine": 1, "endColumn": 50, "text": "struct void", "signature": "struct void", "kindLabel": "struct" },
-    { "startLine": 1, "startColumn": 40, "endLine": 1, "endColumn": 40, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 56, "endLine": 1, "endColumn": 59, "text": "struct void", "signature": "struct void", "kindLabel": "struct" }
+    { "startLine": 1, "startColumn": 24, "endLine": 1, "endColumn": 29, "text": "action: T -> void", "signature": "action: T -> void", "kindLabel": "local argument" },
+    { "startLine": 1, "startColumn": 19, "endLine": 1, "endColumn": 19, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 39, "endLine": 1, "endColumn": 42, "text": "struct void", "signature": "struct void", "kindLabel": "struct" },
+    { "startLine": 1, "startColumn": 32, "endLine": 1, "endColumn": 32, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 51, "text": "struct void", "signature": "struct void", "kindLabel": "struct" }
   ],
   "inlayHints": [
     { "line": 1, "column": 1, "label": "◆", "detail": "each\n\n- ◆ abstract", "code": "definition-virtuality" }
@@ -28,11 +27,10 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 4, "tokenType": "function" },
     { "startLine": 1, "startColumn": 6, "endLine": 1, "endColumn": 6, "tokenType": "typeParameter" },
     { "startLine": 1, "startColumn": 11, "endLine": 1, "endColumn": 16, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 19, "endLine": 1, "endColumn": 26, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 32, "endLine": 1, "endColumn": 37, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 40, "endLine": 1, "endColumn": 40, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 47, "endLine": 1, "endColumn": 50, "tokenType": "struct" },
-    { "startLine": 1, "startColumn": 56, "endLine": 1, "endColumn": 59, "tokenType": "struct" }
+    { "startLine": 1, "startColumn": 19, "endLine": 1, "endColumn": 19, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 24, "endLine": 1, "endColumn": 29, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 1, "startColumn": 32, "endLine": 1, "endColumn": 32, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 39, "endLine": 1, "endColumn": 42, "tokenType": "struct" },
+    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 51, "tokenType": "struct" }
   ]
 }

@@ -62,7 +62,7 @@ The manifest declares the library a WebAssembly build compiles in. It takes a ve
 ghul run      # runs out/wasm/hello.mjs under Node.js
 ```
 
-The first build installs the compiler if there isn't one, and fetches the library. Later builds reuse it. Each file in a project imports what it calls with `use`{:text}, or starts with `use default`{:text} for `write_line`, the pipes, the collections and the maths functions.
+The first build installs the compiler if there isn't one, and fetches the library. Later builds reuse it. Each file in a project imports what it calls with `use`{:text}, or starts with `use default`{:text} for `write_line`, the sequence functions, the collections and the maths functions.
 
 `ghul build`{:sh} builds without running. The [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) covers the manifest in full.
 
@@ -78,7 +78,7 @@ An exception nothing catches ends the program with `Unhandled exception.`, its t
 
 ## the same program on .NET
 
-The program above is ordinary ghūl, and the .NET target builds it into an ordinary .NET executable, with the .NET SDK and a `.ghulproj`{:text} project rather than `ghul`{:sh}. WebAssembly has no .NET base class library. One library compiled into the module from source takes its place: [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), which gives the built-in types their members, declares the collections, and supplies the pipes and the rest of `Ghul`{:text}. A program that calls .NET APIs directly builds only for .NET, unless it keeps those calls to the .NET build.
+The program above is ordinary ghūl, and the .NET target builds it into an ordinary .NET executable, with the .NET SDK and a `.ghulproj`{:text} project rather than `ghul`{:sh}. WebAssembly has no .NET base class library. One library compiled into the module from source takes its place: [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), which gives the built-in types their members, declares the collections, and supplies the sequence functions and the rest of `Ghul`{:text}. A program that calls .NET APIs directly builds only for .NET, unless it keeps those calls to the .NET build.
 
 Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. A .NET program gets the same behavior by setting `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
 

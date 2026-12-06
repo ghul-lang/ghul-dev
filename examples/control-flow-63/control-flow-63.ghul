@@ -1,7 +1,7 @@
 use default
 
 // >>>
-// a pipe that never ends: the pattern reads only the elements it needs
+// a lazy sequence that never ends: the pattern reads only the elements it needs
 let squares = from(1) |> map(n => n * n)
 
 if let [a, b, ..rest] = squares then

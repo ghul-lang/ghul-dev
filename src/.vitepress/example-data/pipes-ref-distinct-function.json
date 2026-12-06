@@ -3,8 +3,8 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "distinct[T](source: Iterable[T]) -> Iterable[T] pure",
-  "fullSource": "use Collections.Iterable\nuse Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\ndistinct[T](source: Iterable[T]) -> Iterable[T] pure\n\nentry() is si\n",
+  "code": "distinct[T](source: T{}) -> T{} pure",
+  "fullSource": "use Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\ndistinct[T](source: T{}) -> T{} pure\n\nentry() is si\n",
   "hiddenBefore": true,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
@@ -14,10 +14,8 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 8, "text": "distinct[T](source: T{}) -> T{}", "signature": "distinct[T](source: T{}) -> T{}", "kindLabel": "pure global function" },
     { "startLine": 1, "startColumn": 10, "endLine": 1, "endColumn": 10, "text": "T", "signature": "T", "kindLabel": "type variable" },
     { "startLine": 1, "startColumn": 13, "endLine": 1, "endColumn": 18, "text": "source: T{}", "signature": "source: T{}", "kindLabel": "local argument" },
-    { "startLine": 1, "startColumn": 30, "endLine": 1, "endColumn": 30, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 21, "endLine": 1, "endColumn": 28, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 46, "endLine": 1, "endColumn": 46, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 44, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" }
+    { "startLine": 1, "startColumn": 21, "endLine": 1, "endColumn": 21, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 29, "endLine": 1, "endColumn": 29, "text": "T", "signature": "T", "kindLabel": "type variable" }
   ],
   "inlayHints": [
     { "line": 1, "column": 1, "label": "◆", "detail": "distinct\n\n- ◆ abstract", "code": "definition-virtuality" }
@@ -26,9 +24,7 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 8, "tokenType": "function" },
     { "startLine": 1, "startColumn": 10, "endLine": 1, "endColumn": 10, "tokenType": "typeParameter" },
     { "startLine": 1, "startColumn": 13, "endLine": 1, "endColumn": 18, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 21, "endLine": 1, "endColumn": 28, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 30, "endLine": 1, "endColumn": 30, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 44, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 46, "endLine": 1, "endColumn": 46, "tokenType": "typeParameter" }
+    { "startLine": 1, "startColumn": 21, "endLine": 1, "endColumn": 21, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 29, "endLine": 1, "endColumn": 29, "tokenType": "typeParameter" }
   ]
 }

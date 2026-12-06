@@ -62,7 +62,7 @@ hello, ada
 your shell is /bin/bash
 ```
 
-A script has the compiler's default imports, as the REPL does, so `write_line`, the pipes and the collections don't need a `use`. A script that declares its own `namespace` chooses its own imports instead. A script's top-level statements can `await`, and the script ends when the last of them finishes. A file with an `entry` function instead of top-level statements runs too, and an `entry` returning an `int` sets the exit status.
+A script has the compiler's default imports, as the REPL does, so `write_line`, the sequence functions and the collections don't need a `use`. A script that declares its own `namespace` chooses its own imports instead. A script's top-level statements can `await`, and the script ends when the last of them finishes. A file with an `entry` function instead of top-level statements runs too, and an `entry` returning an `int` sets the exit status.
 
 On Linux, a script whose first line is `#!/usr/bin/env ghul`{:text} runs like any other executable once it is marked as one:
 

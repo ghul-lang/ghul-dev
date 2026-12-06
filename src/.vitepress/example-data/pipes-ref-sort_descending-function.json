@@ -3,8 +3,8 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "sort_descending[T: Ghul.Comparable[T]](source: Iterable[T]) -> Iterable[T] pure",
-  "fullSource": "use Collections.Iterable\nuse Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\nsort_descending[T: Ghul.Comparable[T]](source: Iterable[T]) -> Iterable[T] pure\n\nentry() is si\n",
+  "code": "sort_descending[T: Ghul.Comparable[T]](source: T{}) -> T{} pure",
+  "fullSource": "use Collections.LIST\nuse Collections.List\nuse Collections.MAP\nuse Collections.Map\nuse Collections.SET\nuse Ghul.Pipes.IndexedValue\nuse Ghul.Pipes.Pipe\n\nsort_descending[T: Ghul.Comparable[T]](source: T{}) -> T{} pure\n\nentry() is si\n",
   "hiddenBefore": true,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
@@ -16,10 +16,8 @@
     { "startLine": 1, "startColumn": 40, "endLine": 1, "endColumn": 45, "text": "source: T{}", "signature": "source: T{}", "kindLabel": "local argument" },
     { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 36, "text": "T", "signature": "T", "kindLabel": "type variable" },
     { "startLine": 1, "startColumn": 25, "endLine": 1, "endColumn": 34, "text": "trait Ghul.Comparable[T]", "signature": "trait Ghul.Comparable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 57, "endLine": 1, "endColumn": 57, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 55, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 73, "endLine": 1, "endColumn": 73, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 64, "endLine": 1, "endColumn": 71, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" }
+    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 48, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 56, "endLine": 1, "endColumn": 56, "text": "T", "signature": "T", "kindLabel": "type variable" }
   ],
   "inlayHints": [
     { "line": 1, "column": 1, "label": "◆", "detail": "sort_descending\n\n- ◆ abstract", "code": "definition-virtuality" }
@@ -30,9 +28,7 @@
     { "startLine": 1, "startColumn": 25, "endLine": 1, "endColumn": 34, "tokenType": "interface" },
     { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 36, "tokenType": "typeParameter" },
     { "startLine": 1, "startColumn": 40, "endLine": 1, "endColumn": 45, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 55, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 57, "endLine": 1, "endColumn": 57, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 64, "endLine": 1, "endColumn": 71, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 73, "endLine": 1, "endColumn": 73, "tokenType": "typeParameter" }
+    { "startLine": 1, "startColumn": 48, "endLine": 1, "endColumn": 48, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 56, "endLine": 1, "endColumn": 56, "tokenType": "typeParameter" }
   ]
 }

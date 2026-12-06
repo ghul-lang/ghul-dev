@@ -6,7 +6,7 @@ Every example on this page can be edited and run here: click the pencil to open 
 The [async-await](/examples/async-await) and [generators](/examples/generators) examples are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
-Two kinds of ghūl function can return control to their caller partway through and later carry on from the same point: an asynchronous function does so at an `await` whose task hasn't completed, so the thread isn't blocked while it waits, and a generator does so at each `yield`, producing its sequence one element per request. An asynchronous function is marked by its return type, `Concurrency.Future[T]`, and a generator by returning `Pipe[T]` and containing `yield`; the body reads top to bottom either way.
+Two kinds of ghūl function can return control to their caller partway through and later carry on from the same point: an asynchronous function does so at an `await` whose task hasn't completed, so the thread isn't blocked while it waits, and a generator does so at each `yield`, producing its sequence one element per request. An asynchronous function is marked by its return type, `Concurrency.Future[T]`, and a generator by returning `T{}` and containing `yield`; the body reads top to bottom either way.
 
 ## asynchronous code
 
@@ -59,11 +59,11 @@ resumes it on its own thread when the task completes.
 
 ## generators
 
-A function is a generator when its declared return type is `T{}`, the sequence type `Iterable[T]`, and its body contains `yield E;`. `Iterator[T]` and `Ghul.Pipes.Pipe[T]` are accepted as well. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
+A function is a generator when its declared return type is `T{}`, an iterable of `T`, and its body contains `yield E;`. `Iterator[T]` and `Ghul.Pipes.Pipe[T]` are accepted as well. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
 
 <GhulExample name="control-flow-49" />
 
-A generator returning `T{}` or `Pipe[T]` is a sequence, so it can be looped over directly and composed with `map` / `filter` / `take` and the other [pipe stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent. One returning `Iterator[T]` is read once: the iterator it returns is the one read.
+A generator returning `T{}` or `Pipe[T]` is a sequence, so it can be looped over directly and composed with `map` / `filter` / `take` and the other [stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent. One returning `Iterator[T]` is read once: the iterator it returns is the one read.
 
 <GhulExample name="control-flow-50" />
 

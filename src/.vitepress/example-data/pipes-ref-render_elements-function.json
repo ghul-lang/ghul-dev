@@ -3,9 +3,9 @@
   "snippet": false,
   "wasm": false,
   "native": false,
-  "code": "render_elements[T](source: Iterable[T]) -> string pure",
-  "fullSource": "use Collections.Iterable\n\nrender_elements[T](source: Iterable[T]) -> string pure\n\nentry() is si\n",
-  "hiddenBefore": true,
+  "code": "render_elements[T](source: T{}) -> string pure",
+  "fullSource": "\nrender_elements[T](source: T{}) -> string pure\n\nentry() is si\n",
+  "hiddenBefore": false,
   "hiddenAfter": true,
   "hiddenGapsAfterLine": [],
   "output": "",
@@ -14,9 +14,8 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 15, "text": "render_elements[T](source: T{}) -> string", "signature": "render_elements[T](source: T{}) -> string", "kindLabel": "pure global function" },
     { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 17, "text": "T", "signature": "T", "kindLabel": "type variable" },
     { "startLine": 1, "startColumn": 20, "endLine": 1, "endColumn": 25, "text": "source: T{}", "signature": "source: T{}", "kindLabel": "local argument" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 37, "text": "T", "signature": "T", "kindLabel": "type variable" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 35, "text": "trait Iterable[T]", "signature": "trait Iterable[T]", "kindLabel": "trait" },
-    { "startLine": 1, "startColumn": 44, "endLine": 1, "endColumn": 49, "text": "class string", "signature": "class string", "kindLabel": "class" }
+    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "text": "T", "signature": "T", "kindLabel": "type variable" },
+    { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 41, "text": "class string", "signature": "class string", "kindLabel": "class" }
   ],
   "inlayHints": [
     { "line": 1, "column": 1, "label": "◆", "detail": "render_elements\n\n- ◆ abstract", "code": "definition-virtuality" }
@@ -25,8 +24,7 @@
     { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 15, "tokenType": "function" },
     { "startLine": 1, "startColumn": 17, "endLine": 1, "endColumn": 17, "tokenType": "typeParameter" },
     { "startLine": 1, "startColumn": 20, "endLine": 1, "endColumn": 25, "tokenType": "variable", "modifiers": "readonly" },
-    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 35, "tokenType": "interface" },
-    { "startLine": 1, "startColumn": 37, "endLine": 1, "endColumn": 37, "tokenType": "typeParameter" },
-    { "startLine": 1, "startColumn": 44, "endLine": 1, "endColumn": 49, "tokenType": "class" }
+    { "startLine": 1, "startColumn": 28, "endLine": 1, "endColumn": 28, "tokenType": "typeParameter" },
+    { "startLine": 1, "startColumn": 36, "endLine": 1, "endColumn": 41, "tokenType": "class" }
   ]
 }

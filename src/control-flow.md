@@ -135,7 +135,7 @@ A `while` condition also narrows its body the same way an `if` condition narrows
 ## for statement
 
 ### for-in-do-od
-The for loop in ghūl steps through an iterable object executing the loop body once for every value the iterator produces. An iterable object is something that implements either `Collections.Iterable[T]` or `Collections.Iterator[T]`, and the loop variable's type is inferred to be `T`.
+The for loop in ghūl steps through an iterable object executing the loop body once for every value the iterator produces. An iterable object is something that implements either `Collections.Iterable[T]`, written `T{}`, or `Collections.Iterator[T]`, and the loop variable's type is inferred to be `T`.
 
 <GhulExample name="control-flow-22" />
 
@@ -222,7 +222,7 @@ A pattern in square brackets matches a list or an array by its length, and defin
 
 `[]` and `[x, ..rest]` together cover every list, so the `case` doesn't need an `else`. Where the pattern can't fail to match, as in a `let`, a list of the wrong length throws `Ghul.AssertFailedException`.
 
-A sequence pattern also matches a lazy sequence, such as a pipe, a generator's result or a string. The match reads only the elements the pattern needs, so a sequence that never ends can be matched, and the rest is a lazy sequence of the elements that follow:
+A sequence pattern also matches a lazy sequence, such as a pipeline's result, a generator's result or a string. The match reads only the elements the pattern needs, so a sequence that never ends can be matched, and the rest is a lazy sequence of the elements that follow:
 
 <GhulExample name="control-flow-63" />
 
