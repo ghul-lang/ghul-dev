@@ -143,4 +143,4 @@ dotnet tool install --global ghul.compiler
 
 ### runtime dependencies for ghūl applications
 
-A .NET build needs the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) to run. A native executable needs nothing installed, and a WebAssembly program needs Node.js or a browser that supports WasmGC.
+A .NET build needs the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) to run. A native executable doesn't need anything installed, and a WebAssembly program needs Node.js or a browser that supports WasmGC.

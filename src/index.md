@@ -27,7 +27,7 @@ Every example on this site is a whole program. Press **edit & run**, change it, 
 
 The .NET target is the broadest. A ghūl project is an ordinary .NET SDK project, ghūl code can use any .NET library and NuGet package, and other .NET languages can call it.
 
-The `ghul`{:sh} command builds all three targets, and needs no .NET for WebAssembly and native programs. It installs without .NET on Linux, x64 and arm64. A WebAssembly program runs under Node.js, or in a browser that supports WasmGC, which is how the examples on this site run. A native program is a single statically linked executable for Linux on x64 or arm64.
+The `ghul`{:sh} command builds all three targets, and doesn't need .NET for WebAssembly and native programs. It installs without .NET on Linux, x64 and arm64. A WebAssembly program runs under Node.js, or in a browser that supports WasmGC, which is how the examples on this site run. A native program is a single statically linked executable for Linux on x64 or arm64.
 
 | | .NET | WebAssembly | native |
 | --- | --- | --- | --- |

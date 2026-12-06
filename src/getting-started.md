@@ -18,7 +18,7 @@ Both repositories are configured as [dev containers](https://containers.dev), so
 
 ## on your own machine
 
-There are two ways to work locally. The `ghul`{:sh} command builds for all three targets, and needs no .NET for WebAssembly and native executables. The .NET SDK builds `.ghulproj`{:text} projects, which can use NuGet packages and other .NET projects.
+There are two ways to work locally. The `ghul`{:sh} command builds for all three targets, and doesn't need .NET for WebAssembly and native executables. The .NET SDK builds `.ghulproj`{:text} projects, which can use NuGet packages and other .NET projects.
 
 ### with the ghul command
 

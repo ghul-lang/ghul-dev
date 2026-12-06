@@ -68,7 +68,7 @@ The first build installs the compiler if there isn't one, and fetches the librar
 
 ## differences from .NET
 
-A WebAssembly build compiles the whole language except `decimal` and pointer types, and a mutable local that a closure captures can't be passed by `ref` or, if it is a struct, have a method that can change it called on it. An interpolated number takes only the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X`, or a custom pattern of `0`, `#`, `.` and `,`, and an interpolated enum takes no format.
+A WebAssembly build compiles the whole language except `decimal` and pointer types, and a mutable local that a closure captures can't be passed by `ref` or, if it is a struct, have a method that can change it called on it. An interpolated number takes only the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X`, or a custom pattern of `0`, `#`, `.` and `,`, and an interpolated enum can't take a format.
 
 Reflection covers a subset of .NET's, in a build with `--rtti`{:sh}. Without it, reflection throws `NotSupportedException`.
 
