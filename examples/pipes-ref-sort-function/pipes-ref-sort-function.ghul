@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -8,17 +7,17 @@ use Ghul.Pipes.IndexedValue
 use Ghul.Pipes.Pipe
 
 // >>>
-sort[T: Ghul.Comparable[T]](source: Iterable[T]) -> Iterable[T] pure
+sort[T: Ghul.Comparable[T]](source: T{}) -> T{} pure
 
 sort[T](
-    source: Iterable[T],
+    source: T{},
     comparer: Collections.Comparer[T]
-) -> Iterable[T] pure
+) -> T{} pure
 
 sort[T](
-    source: Iterable[T],
+    source: T{},
     compare: (T, T) -> int pure
-) -> Iterable[T] pure
+) -> T{} pure
 // <<<
 
 entry() is si

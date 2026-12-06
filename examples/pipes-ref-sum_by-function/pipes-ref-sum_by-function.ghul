@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -10,7 +9,7 @@ use Ghul.Math.Number
 
 // >>>
 sum_by[T..,N: Number[N]](
-    source: Iterable[T],
+    source: T{},
     selector: T.. -> N pure
 ) -> N pure
 // <<<

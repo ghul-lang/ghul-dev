@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,9 +8,9 @@ use Ghul.Pipes.Pipe
 
 // >>>
 except[T](
-    source: Iterable[T],
-    right: Iterable[T]
-) -> Iterable[T] pure
+    source: T{},
+    right: T{}
+) -> T{} pure
 // <<<
 
 entry() is si

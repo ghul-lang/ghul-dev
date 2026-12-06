@@ -10,7 +10,7 @@ ghūl supports a functional style of programming. Functions are values, and
 they capture the variables around them. Local variables are immutable
 unless declared `mut`, arrays and tuples can't be changed, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
-by cases. Pipes, generators and list comprehensions process sequences
+by cases. Pipelines, generators and list comprehensions process sequences
 without changing them. The compiler proves most functions store-free, and
 takes a `pure` declaration on trust where the proof falls short.
 
@@ -181,10 +181,11 @@ produces, make functions without assignments easier to write; see
 
 ### filter, map, reduce
 
-The pipe combinators are global functions in `Ghul.Pipes`. Each takes the
+The sequence functions are declared in `Ghul.Pipes`. Each takes the
 sequence as its first argument, so the
-[thread-first operator](/expressions#thread-first-calls) `|>` chains them.
-They produce new sequences and leave their source as it was:
+[thread-first operator](/expressions#thread-first-calls) `|>` chains them into a
+pipeline. Most produce lazy sequences, where nothing is computed until something
+reads them, and all leave their source as it was:
 
 <GhulExample name="functional-programming-2" />
 
@@ -208,17 +209,17 @@ The result is an array. Its element type is the type of the element expression, 
 
 A comprehension's loops are its own. You can't `break` or `continue` out of one, and it can't contain a `yield`, an `await` or a `try`. A function literal inside a comprehension is a separate function body, so these restrictions don't apply inside it.
 
-The same clauses written in braces make a lazy comprehension. Its result is a `Pipe[T]` rather than an array, and it produces its elements one at a time as the pipe is read, so its source can be a sequence that never ends, and nothing is computed for elements that are never read:
+The same clauses written in braces make a lazy comprehension. Its result is a `Pipe[T]` rather than an array, and it produces its elements one at a time as the sequence is read, so its source can be a sequence that never ends, and nothing is computed for elements that are never read:
 
 <GhulExample name="functional-programming-34" />
 
-A lazy comprehension is a [generator](#generators) literal. It captures the variables it reads as any function literal does, and reading the pipe again runs its clauses again.
+A lazy comprehension is a [generator](#generators) literal. It captures the variables it reads as any function literal does, and reading the sequence again runs its clauses again.
 
 Don't write an array comprehension over a sequence that never ends: it makes its whole array before you can use any of it, so it would never finish. Use the lazy form instead. The compiler warns with `unbounded-comprehension-source` when an array comprehension's source is one of the runtime's sequences that never ends, such as `from(1)`.
 
 ### generators
 
-A function that returns `T{}` - a sequence, `Iterable[T]` - and contains `yield`
+A function that returns `T{}`, an iterable of `T`, and contains `yield`
 is a generator. It
 produces its elements one at a time, as the consumer asks for them, so it can
 describe a sequence that never ends. `yield in` produces every element of
@@ -226,7 +227,7 @@ another sequence, which suits a recursive generator:
 
 <GhulExample name="functional-programming-36" />
 
-A generator's result is an ordinary sequence, so the pipe combinators chain
+A generator's result is an ordinary sequence, so the sequence functions chain
 onto it, and each read of it runs the body from the start. A function literal that contains `yield` is a generator too, and captures
 the variables around it as any function literal does. [Generators](/async-and-generators.html) have more detail.
 
@@ -271,10 +272,10 @@ A sequence that never ends needs a stage that stops reading it, such as
 
 <GhulExample name="functional-programming-29" />
 
-A pipe computes its elements again each time it is read. `memo` reads its
+A lazy sequence computes its elements again each time it is read. `memo` reads its
 source once, keeps the elements, and replays them on every later read. Its
 result is a list that reads from the source only as far as it is indexed, so
-it can stand for an unbounded pipe:
+it can stand for an unbounded sequence:
 
 <GhulExample name="functional-programming-30" />
 
@@ -338,4 +339,4 @@ A pack holds at most seven arguments, the size of the largest tuple. Declare
 the `T..` formal last, since it takes every argument after it. A caller that
 already holds the tuple can pass it in place of the separate arguments. The
 runtime's `apply`, `memo` and `retry` take their functions this way, and
-so do the pipe stages that take a function.
+so do the stages in `Ghul.Pipes` that take a function.

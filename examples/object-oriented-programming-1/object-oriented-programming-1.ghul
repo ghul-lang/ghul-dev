@@ -59,9 +59,7 @@ class Calculator[T] is
     memory: T
 
     init(
-        operations: Iterable[
-            (name: string, operation: Operation[T])
-        ]
+        operations: (name: string, operation: Operation[T]){}
     ) is
         _operations = MAP(operations)
     si

@@ -81,6 +81,8 @@ A list of `E` is written `E[]`: anything with a `count` and a read-only indexer.
 
 <GhulExample name="language-basics-8" />
 
+An iterable of `E` is written `E{}`: anything a `for` loop can step through, producing its elements as a sequence. Lists, arrays, sets and maps are iterables, and so is the lazy sequence that `map` or `filter` returns, which computes nothing until something reads it. Write `E{}` where a value is only looped over or passed through a [pipeline](/runtime-library#how-a-pipeline-runs).
+
 An [array literal](/expressions.html#array) builds an array:
 
 <GhulExample name="language-basics-9" />
@@ -106,7 +108,7 @@ An `E[,]` is a list of its rows. Iterating it gives each row, and indexing it wi
 
 <GhulExample name="language-basics-39" />
 
-`E[,]` and `E[,,]` are read-only. `MATRIX` builds a mutable one, which `m[i, j] = v` assigns to. `MATRIX` takes the rows (or planes) to copy, or it can be the end of a pipe with the extents as its arguments. It fills the array row by row, reading only as many elements as it needs:
+`E[,]` and `E[,,]` are read-only. `MATRIX` builds a mutable one, which `m[i, j] = v` assigns to. `MATRIX` takes the rows (or planes) to copy, or it can be the end of a pipeline with the extents as its arguments. It fills the array row by row, reading only as many elements as it needs:
 
 <GhulExample name="language-basics-40" />
 

@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -8,9 +7,9 @@ use Ghul.Pipes.IndexedValue
 use Ghul.Pipes.Pipe
 
 // >>>
-join[T](source: Iterable[T], separator: string) -> string pure
+join[T](source: T{}, separator: string) -> string pure
 
-join[T](source: Iterable[T]) -> string pure
+join[T](source: T{}) -> string pure
 // <<<
 
 entry() is si

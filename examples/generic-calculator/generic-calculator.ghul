@@ -11,7 +11,7 @@ si
 class Calculator[T] is
     _operations: MAP[string, Operation[T]]
 
-    init(operations: Collections.Iterable[(name: string, operation: Operation[T])]) is
+    init(operations: (name: string, operation: Operation[T]){}) is
         _operations = MAP[string, Operation[T]]()
         for (name, operation) in operations do
             _operations.add(name, operation)

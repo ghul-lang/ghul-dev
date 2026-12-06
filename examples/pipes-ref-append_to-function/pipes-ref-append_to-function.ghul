@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,13 +8,13 @@ use Ghul.Pipes.Pipe
 
 // >>>
 append_to[T](
-    source: Iterable[T],
+    source: T{},
     into: Text.StringBuilder,
     separator: string
 ) -> Text.StringBuilder
 
 append_to[T](
-    source: Iterable[T],
+    source: T{},
     into: Text.StringBuilder
 ) -> Text.StringBuilder
 // <<<

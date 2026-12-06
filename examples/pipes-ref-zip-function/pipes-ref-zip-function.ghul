@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,15 +8,15 @@ use Ghul.Pipes.Pipe
 
 // >>>
 zip[T,U](
-    source: Iterable[T],
-    other: Iterable[U]
-) -> Iterable[(T,U)] pure
+    source: T{},
+    other: U{}
+) -> (T,U){} pure
 
 zip[T,U,TOut](
-    source: Iterable[T],
-    other: Iterable[U],
+    source: T{},
+    other: U{},
     mapper: (T,U) -> TOut pure
-) -> Iterable[TOut] pure
+) -> TOut{} pure
 // <<<
 
 entry() is si

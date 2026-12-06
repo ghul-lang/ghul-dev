@@ -3,7 +3,7 @@ use Ghul
 
 // >>>
 class Greeting(name: string): Renderable is
-    representations() -> Collections.Iterable[(mime: string, content: ARRAY[ubyte])] pure =>
+    representations() -> (mime: string, content: ARRAY[ubyte]){} pure =>
         [
             (mime = "text/markdown", content = Text.Encoding.utf8.get_bytes("**hello** {name}")),
             (mime = "text/plain", content = Text.Encoding.utf8.get_bytes("hello {name}"))

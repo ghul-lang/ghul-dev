@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,7 +8,7 @@ use Ghul.Pipes.Pipe
 
 // >>>
 min_by[T..,K: Ghul.Comparable[K]](
-    source: Iterable[T],
+    source: T{},
     key_selector: T.. -> K pure
 ) -> T? pure
 // <<<

@@ -87,11 +87,11 @@ An ordinary pragma applies to the one definition written after it. A pragma writ
 
 ## imports
 
-A file sees the built-in types, such as `int` and `string`, and the operators on them without any `use`: they are declared in the namespace `Ghul.Intrinsics`, which every file imports implicitly. Everything else the runtime library provides is imported like any other library, with `use Ghul.Functional` for the function combinators and `use Ghul.Pipes` for the pipe functions. The rest of `use` is covered under [definitions](/definitions.html#importing-symbols-with-use).
+A file sees the built-in types, such as `int` and `string`, and the operators on them without any `use`: they are declared in the namespace `Ghul.Intrinsics`, which every file imports implicitly. Everything else the runtime library provides is imported like any other library, with `use Ghul.Functional` for the function combinators and `use Ghul.Pipes` for the sequence functions. The rest of `use` is covered under [definitions](/definitions.html#importing-symbols-with-use).
 
 ### `use default`
 
-`use default` imports the names most programs want before they want anything else: `IO.Std.write_line`, the pipe functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
+`use default` imports the names most programs want before they want anything else: `IO.Std.write_line`, the sequence functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
 
 <GhulExample name="syntax-5" />
 

@@ -25,7 +25,7 @@ factorial() -> int{} is
     od
 si
 
-// a generator is a Pipe, so the pipe operations compose
+// a generator's result is a sequence, so the sequence functions compose
 // onto it directly
 write_line("first 10 fibonacci numbers: {fibonacci() |> take(10)}")
 write_line("first 10 factorial numbers: {factorial() |> take(10)}")

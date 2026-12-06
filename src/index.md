@@ -20,7 +20,7 @@ Every example on this site is a whole program. Press **edit & run**, change it, 
 
 <GhulExampleSwitcher
   names="fractal-tree,optionals-narrowing,expression-functional,fibonacci-generators,word-frequency"
-  labels="drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: union + pattern matching,fibonacci: generators + pipes,word frequency: maps + pipes"
+  labels="drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: union + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
 />
 
 ## choosing a target

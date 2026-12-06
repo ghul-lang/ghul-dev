@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,12 +8,12 @@ use Ghul.Pipes.Pipe
 
 // >>>
 collect_map[T..,K,V](
-    source: Iterable[T],
+    source: T{},
     key_selector: T.. -> K pure,
     value_selector: T.. -> V pure
 ) -> Map[K,V] pure
 
-collect_map[K,V](source: Iterable[(K, V)]) -> Map[K,V] pure
+collect_map[K,V](source: (K, V){}) -> Map[K,V] pure
 // <<<
 
 entry() is si

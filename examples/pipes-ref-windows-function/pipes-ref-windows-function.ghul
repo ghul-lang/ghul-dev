@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,9 +8,9 @@ use Ghul.Pipes.Pipe
 
 // >>>
 windows[T](
-    source: Iterable[T],
+    source: T{},
     size: int
-) -> Iterable[List[T]] pure
+) -> List[T]{} pure
 // <<<
 
 entry() is si

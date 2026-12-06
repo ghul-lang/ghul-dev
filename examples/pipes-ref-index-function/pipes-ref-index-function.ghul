@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -8,12 +7,12 @@ use Ghul.Pipes.IndexedValue
 use Ghul.Pipes.Pipe
 
 // >>>
-index[T](source: Iterable[T]) -> Iterable[IndexedValue[T]] pure
+index[T](source: T{}) -> IndexedValue[T]{} pure
 
 index[T](
-    source: Iterable[T],
+    source: T{},
     index: int
-) -> Iterable[IndexedValue[T]] pure
+) -> IndexedValue[T]{} pure
 // <<<
 
 entry() is si

@@ -5,7 +5,7 @@ is_prime(n: int) -> bool =>
     n > 1 /\ !(2::n - 1 |> any(d => d * d <= n /\ n % d == 0))
 
 // >>>
-// braces make a pipe, so the source can be one that never ends
+// braces make a lazy sequence, so the source can be one that never ends
 let primes = {n for n in from(2) if is_prime(n)}
 
 write_line("first ten primes: {primes |> take(10)}")

@@ -52,7 +52,7 @@ Nested functions can be written in any order: a body can call a nested function 
 
 A nested function that uses a local the body declares further down exists only from just after that local.
 
-A function declared at namespace scope can be overloaded on its argument types, and each call goes to the overload whose parameters fit its arguments best. Where a generic and a non-generic overload fit equally well, the compiler chooses the non-generic one if each of its parameters is at least as specific as the generic's, once the generic's type arguments are known: `f(items: List[string])` is chosen over `f[T](items: Iterable[T])` for a `string[]`, and `f(items: object)` is not.
+A function declared at namespace scope can be overloaded on its argument types, and each call goes to the overload whose parameters fit its arguments best. Where a generic and a non-generic overload fit equally well, the compiler chooses the non-generic one if each of its parameters is at least as specific as the generic's, once the generic's type arguments are known: `f(items: List[string])` is chosen over `f[T](items: T{})` for a `string[]`, and `f(items: object)` is not.
 
 Functions can be generic, which will be covered later. Function names should be in `snake_case`.
 

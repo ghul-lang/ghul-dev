@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,9 +8,9 @@ use Ghul.Pipes.Pipe
 
 // >>>
 sort_by_descending[T..,K: Ghul.Comparable[K]](
-    source: Iterable[T],
+    source: T{},
     key_selector: T.. -> K pure
-) -> Iterable[T] pure
+) -> T{} pure
 // <<<
 
 entry() is si

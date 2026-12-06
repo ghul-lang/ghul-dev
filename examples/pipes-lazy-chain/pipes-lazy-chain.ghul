@@ -5,16 +5,16 @@ use Collections
 // >>>
 let numbers = [1, 2, 3, 4, 5, 6]
 
-// nothing has asked this pipe for elements yet, so peek's
+// nothing has asked this lazy sequence for elements yet, so peek's
 // action has not run
 let stages = numbers
     |> peek(x => write_line("  pulled {x}"))
     |> filter(x => x % 2 == 0)
     |> map(x => x * 10)
 
-write_line("pipe built - nothing has run yet")
+write_line("pipeline built - nothing has run yet")
 
-// LIST builds a list from the pipe, so it asks for the elements
+// LIST builds a list from the lazy sequence, so it asks for the elements
 let result = stages |> LIST()
 
 write_line("result: {result |> join(", ")}")
