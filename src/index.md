@@ -1,50 +1,56 @@
-#  ghūl programming language
+---
+layout: home
+title: ghūl programming language
+titleTemplate: false
+description: ghūl is a general-purpose, statically typed programming language that targets native executables, WebAssembly and .NET. Every example on this site runs in your browser.
 
-<img class="ghul-logo" src="/ghul-logo-draft.png" alt="ghūl programming language logo" />
+hero:
+  name: ghūl
+  tagline: a general-purpose, statically typed language that targets native executables, WebAssembly and .NET. The same program can be built for all three.
+  image:
+    src: /ghul-logo-draft.png
+    alt: ghūl programming language logo
+  actions:
+    - theme: brand
+      text: try it in your browser
+      link: https://ghul.dev/playground/
+      target: _self
+    - theme: alt
+      text: get started
+      link: /getting-started
+---
 
-ghūl (pronounced 'ghoul') is a statically typed programming language with three targets: .NET, [WebAssembly](/webassembly) and [native executables](/native) through LLVM. The [compiler](https://github.com/ghul-lang/ghul) is about 200,000 lines of ghūl, compiles itself, and runs on all three targets.
+The language has classes and traits, unions with pattern matching, type inference, pipelines over lazy sequences, async and generators. The compiler is written in ghūl and builds itself on all three targets.
 
-## what is distinctive
+<GhulExample name="shapes-area" />
 
-- **[type narrowing](/type-narrowing)** - a value's type follows control flow. A null test, an `isa`, a union variant test or an `if let` narrows whatever was tested - a local, a field, or a whole member-access path - and the compiler keeps the narrowed type across any call it can show leaves the tested value unchanged.
+Press **edit & run** to change the program and run it here.
 
-- **[everything is an expression](/expression-oriented-programming)** - `if`, `case`, loops and blocks all yield values. A `for` loop that finds something evaluates to what it found.
+## in brief
 
-- **[unions and pattern matching](/unions-and-pattern-matching)** - refutable patterns match by type and by value, and a `case` over a closed domain - a union, an enum, `bool`, a closed class hierarchy, a tuple of those - is checked for coverage.
+- **one program, three targets** - with the `ghul`{:sh} command, the same project can be built as a native executable, a WebAssembly module or a .NET assembly. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
 
-- **keywords, not braces** - blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `fi`, `do` ... `od`. No semicolons, except to put [two statements on one line](/grammar.html#statement-terminators).
+- **everything runs in your browser** - every example on this site, and nearly all the [Rosetta Code solutions](/rosetta/), opens in an editor where you can change it and run it, with nothing to install. The [REPL](https://ghul.dev/repl/) runs ghūl a line at a time.
 
-The rest is what you would expect of a statically typed language: classes, structs, traits and generics, first-class functions and closures, generators and `async`/`await`.
+- **[unions and pattern matching](/unions-and-pattern-matching), type inference, [pipelines over lazy sequences](/functional-programming#sequences)** - the program above uses all three. The `case` is checked to cover every variant, and each arm sees its variant's fields. The list's type and the pipeline's types are inferred, and the pipeline computes nothing until something reads it.
 
-Every example on this site is a whole program. Press **edit & run**, change it, and run it in your browser.
+- **[built with ghūl](#built-with-ghul)** - the compiler is about 200,000 lines of ghūl and builds itself on all three targets, and about 1,700 Rosetta Code solutions are each tested against every compiler release.
 
-<GhulExampleSwitcher
-  names="fractal-tree,optionals-narrowing,expression-functional,fibonacci-generators,word-frequency"
-  labels="drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: union + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
-/>
+Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `fi`, `do` ... `od`. On .NET a program can use any .NET library. On the native and WebAssembly targets it uses ghūl's own library, which is smaller: it has collections, regular expressions, files, processes and TCP networking, but no HTTP client.
 
-## choosing a target
+## built with ghūl
 
-The .NET target is the broadest. A ghūl project is an ordinary .NET SDK project, ghūl code can use any .NET library and NuGet package, and other .NET languages can call it.
-
-The `ghul`{:sh} command builds all three targets, and doesn't need .NET for WebAssembly and native programs. It installs without .NET on Linux, x64 and arm64. A WebAssembly program runs under Node.js, or in a browser that supports WasmGC, which is how the examples on this site run. A native program is a single statically linked executable for Linux on x64 or arm64.
-
-| | .NET | WebAssembly | native |
-| --- | --- | --- | --- |
-| build with | `dotnet build`{:sh} or `ghul build`{:sh} | `ghul build`{:sh} | `ghul build`{:sh} |
-| runs on | the .NET 10 runtime | Node.js, or a browser | Linux x64 and arm64 |
-| libraries | all of .NET and NuGet | ghūl's own library | ghūl's own library |
-| calls into | any .NET API | functions the loading script supplies, with `@extern`{:text} | C, with `@extern`{:text} |
-
-WebAssembly and native programs use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. It builds the compiler and runs nearly all the [Rosetta Code](/rosetta/) solutions on this site. It has no HTTP, XML or culture-aware formatting, and neither target compiles `decimal`{:text}. A native program calls C, and a WebAssembly program calls JavaScript, through `@extern`{:text} declarations; the JavaScript functions available are the ones the script that loads the program supplies. [WebAssembly](/webassembly) and [native executables](/native) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
+- [the compiler](https://github.com/ghul-lang/ghul) - about 200,000 lines, built by itself on all three targets
+- [the runtime library](https://github.com/ghul-lang/ghul-runtime) - the library every program uses, which on the native and WebAssembly targets stands in for .NET's
+- [the `ghul`{:sh} command](https://github.com/ghul-lang/ghul-cli) - builds and runs projects and scripts, and runs the REPL and the Jupyter kernel
+- [the test runner](https://github.com/ghul-lang/ghul-test) and an [MCP server](https://github.com/ghul-lang/ghul-mcp)
+- [about 1,700 Rosetta Code solutions](/rosetta/) - each one tested against every compiler release, and nearly all runnable here
 
 ## where to go next
 
-- [Rosetta Code](/rosetta/) - about 1,700 tasks solved in ghūl, from one-liners to graphics and games, searchable and nearly all runnable here. The page opens on one picked at random.
+- [overview](/overview) - the language on one page, and how to choose a target.
 - [the tour](/expression-oriented-programming) - the language a topic at a time, every example editable.
+- [Rosetta Code](/rosetta/) - from one-liners to graphics and games, searchable. The page opens on a task picked at random.
 - [the online REPL](https://ghul.dev/repl/) - type ghūl a submission at a time and see each result, in your browser.
-- [scripts, the REPL and notebooks](/scripts-and-repl) - run a `.ghul`{:text} file directly, or type ghūl into an interactive session or a notebook. No project needed.
-- [the source](https://github.com/ghul-lang) - real ghūl to read: the compiler, the runtime libraries, and the tools and smaller libraries around them, about twenty repositories.
-- [getting started](/getting-started) - ghūl on your own machine, with the .NET SDK or with the `ghul`{:sh} command alone.
-
-The language is under active development: whatever the compiler accepts is the definitive reference.
+- [scripts, the REPL and notebooks](/scripts-and-repl) - run a `.ghul`{:text} file directly with `ghul hello.ghul`{:sh}, with no project and no entry function.
+- [getting started](/getting-started) - ghūl on your own machine, with the `ghul`{:sh} command alone or with the .NET SDK.

@@ -115,8 +115,13 @@ function renderContainers(markdown: string) {
 export function renderPage(markdown: string, dataDir: string) {
   let text = markdown
 
-  // frontmatter is site metadata, not content
-  text = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+  // frontmatter is site metadata, not content, except a home page's hero,
+  // which is the page's heading and opening sentence
+  text = text.replace(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/, (_all, frontmatter: string) => {
+    const name = /^ {2}name: *(.+)$/m.exec(frontmatter)?.[1]
+    const tagline = /^ {2}tagline: *(.+)$/m.exec(frontmatter)?.[1]
+    return name ? `# ${name}\n\n${tagline ? `${tagline}\n\n` : ''}` : ''
+  })
 
   // A switcher is one card at a time on the page; in a linear rendering each
   // card is shown in turn under the label the reader would click.

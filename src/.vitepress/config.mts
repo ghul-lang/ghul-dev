@@ -324,6 +324,14 @@ export default defineConfig({
 
     outline: { level: [2, 3], label: 'on this page' },
 
+    nav: [
+      { text: 'tour', link: '/expression-oriented-programming' },
+      { text: 'playground', link: 'https://ghul.dev/playground/', target: '_self' },
+      { text: 'Rosetta Code', link: '/rosetta/' },
+      { text: 'getting started', link: '/getting-started' },
+      { text: 'reference', link: '/language-basics' },
+    ],
+
     socialLinks: [
       { icon: 'github', link: 'https://github.com/ghul-lang/ghul' },
     ],
