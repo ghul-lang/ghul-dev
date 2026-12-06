@@ -15,7 +15,8 @@ export const SECTIONS = [
   {
     text: 'ghūl',
     items: [
-      { text: 'overview', link: '/' },
+      { text: 'home', link: '/' },
+      { text: 'overview', link: '/overview' },
       { text: 'getting started', link: '/getting-started' },
     ],
   },

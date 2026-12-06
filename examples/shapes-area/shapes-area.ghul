@@ -1,0 +1,14 @@
+use default
+
+union Shape is
+    CIRCLE(radius: double)
+    SQUARE(side: double)
+si
+
+area(s: Shape) -> double =>
+    case s
+    when c: Shape.CIRCLE then pi * c.radius ** 2.0
+    when q: Shape.SQUARE then q.side ** 2.0
+    esac
+
+[Shape.CIRCLE(1.0), Shape.SQUARE(2.0)] |> map(area) |> sum() |> write_line()
