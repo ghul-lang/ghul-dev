@@ -22,9 +22,12 @@ hero:
 
 The language has classes and traits, unions with pattern matching, type inference, pipelines over lazy sequences, async and generators. The compiler is written in ghūl and builds itself on all three targets.
 
-<GhulExample name="shapes-area" />
+<GhulExampleSwitcher
+  names="shapes-area,fractal-tree,optionals-narrowing,expression-functional,fibonacci-generators,word-frequency"
+  labels="areas of shapes: unions + a pipeline,drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: unions + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
+/>
 
-Press **edit & run** to change the program and run it here.
+The arrows and dots show five more programs. Press **edit & run** to change one and run it here.
 
 ## in brief
 
@@ -32,7 +35,7 @@ Press **edit & run** to change the program and run it here.
 
 - **everything runs in your browser** - every example on this site, and nearly all the [Rosetta Code solutions](/rosetta/), opens in an editor where you can change it and run it, with nothing to install. The [REPL](https://ghul.dev/repl/) runs ghūl a line at a time.
 
-- **[unions and pattern matching](/unions-and-pattern-matching), type inference, [pipelines over lazy sequences](/functional-programming#sequences)** - the program above uses all three. The compiler checks that the `case` covers every variant, and each arm sees its variant's fields. The compiler infers the list's type and the pipeline's types, and the pipeline computes nothing until something reads it.
+- **[unions and pattern matching](/unions-and-pattern-matching), type inference, [pipelines over lazy sequences](/functional-programming#sequences)** - the first program above, areas of shapes, uses all three. The compiler checks that the `case` covers every variant, and each arm sees its variant's fields. The compiler infers the list's type and the pipeline's types, and the pipeline computes nothing until something reads it.
 
 - **[built with ghūl](#built-with-ghul)** - the compiler is about 200,000 lines of ghūl and builds itself on all three targets, and about 1,700 Rosetta Code solutions each have a test that runs against every compiler release.
 
