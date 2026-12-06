@@ -2,7 +2,7 @@
 // the signature is explicit: the parameter type
 // and the return type are written out
 totals(
-    values: Collections.Iterable[int]
+    values: int{}
 ) -> (sum: int, count: int) is
     let sum mut = 0
     let count mut = 0

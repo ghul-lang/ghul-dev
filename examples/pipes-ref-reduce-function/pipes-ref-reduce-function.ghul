@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,13 +8,13 @@ use Ghul.Pipes.Pipe
 
 // >>>
 reduce[T..,TRunning](
-    source: Iterable[T],
+    source: T{},
     seed: TRunning,
     accumulator: (TRunning,T..) -> TRunning pure
 ) -> TRunning pure
 
 reduce[T..,TRunning,TOut](
-    source: Iterable[T],
+    source: T{},
     seed: TRunning,
     accumulator: (TRunning,T..) -> TRunning pure,
     mapper: (TRunning) -> TOut pure

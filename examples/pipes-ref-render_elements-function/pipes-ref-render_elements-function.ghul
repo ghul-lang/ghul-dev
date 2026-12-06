@@ -1,7 +1,6 @@
-use Collections.Iterable
 
 // >>>
-render_elements[T](source: Iterable[T]) -> string pure
+render_elements[T](source: T{}) -> string pure
 // <<<
 
 entry() is si

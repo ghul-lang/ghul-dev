@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -8,7 +7,7 @@ use Ghul.Pipes.IndexedValue
 use Ghul.Pipes.Pipe
 
 // >>>
-peek[T..](source: Iterable[T], action: T.. -> void) -> Iterable[T] pure
+peek[T..](source: T{}, action: T.. -> void) -> T{} pure
 // <<<
 
 entry() is si

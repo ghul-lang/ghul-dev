@@ -1,4 +1,3 @@
-use Collections.Iterable
 use Collections.LIST
 use Collections.List
 use Collections.MAP
@@ -9,9 +8,9 @@ use Ghul.Pipes.Pipe
 
 // >>>
 flat_map[T..,U](
-    source: Iterable[T],
-    mapper: T.. -> Iterable[U] pure
-) -> Iterable[U] pure
+    source: T{},
+    mapper: T.. -> U{} pure
+) -> U{} pure
 // <<<
 
 entry() is si
