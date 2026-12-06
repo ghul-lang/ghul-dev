@@ -2,10 +2,6 @@
 
 A ghūl program can be compiled to WebAssembly as well as to .NET. The compiler writes a WasmGC module and a small JavaScript loader beside it. The program runs under [Node.js](https://nodejs.org) 22.19 or later on the 22 line, 24.15 or later on the 24 line, or 25 or later, or in a browser that supports WasmGC. Node 23 can't run it. The same source builds for the [native target](/native) as well.
 
-::: warning work in progress
-The WebAssembly target doesn't yet compile the whole language, and it has ghūl's own library in place of .NET's. [What works today](#what-works-today) lists what is missing. The [WebAssembly epic](https://github.com/ghul-lang/ghul/issues/3177) tracks it.
-:::
-
 ## installing
 
 The `ghul`{:sh} command builds WebAssembly programs. On Linux, x64 or arm64, it installs without .NET:
@@ -70,19 +66,13 @@ The first build installs the compiler if there isn't one, and fetches the librar
 
 `ghul build`{:sh} builds without running. The [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) covers the manifest in full.
 
-## what works today
+## differences from .NET
 
-With the latest compiler, a WebAssembly build compiles classes, structs, traits and unions, with virtual and trait calls, `case` over a union, generics, arrays, tuples, function values and closures, strings and string interpolation with alignment and formats, `bigint`, the scalar conversions such as `double(n)`, list comprehensions, slicing, `throw`, `try`, `catch` and `finally`, generators, asynchronous functions and `await`, reading standard input, and `for` loops over ranges.
+A WebAssembly build compiles the whole language except `decimal` and pointer types, and a mutable local that a closure captures can't be passed by `ref` or, if it is a struct, have a method that can change it called on it. An interpolated number takes only the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X`, or a custom pattern of `0`, `#`, `.` and `,`, and an interpolated enum can't take a format.
 
-Not yet:
+Reflection covers a subset of .NET's, in a build with `--rtti`{:sh}. Without it, reflection throws `NotSupportedException`.
 
-- `decimal`
-- an interpolated number formatted other than by the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X` or a custom pattern of `0`, `#`, `.` and `,`, and an interpolated enum given any format
-- reflection beyond a subset: a program that reflects on its types is built with `--rtti`{:sh}, and without it reflection throws `NotSupportedException`
-
-A WebAssembly program uses ghūl's own library, and the .NET libraries aren't available: there are no regular expressions, HTTP, sockets or culture-aware formatting, and a program can't call a library that already exists. A program run by Node reads and writes the real file system. In a browser there is no file system to reach, so `File` and `Directory` work on one held in memory, which starts empty. A program can call JavaScript only through `@extern`{:text}: each function it declares is looked up in the `externs`{:text} object the script that loads the module passes to the loader's `run`{:text}, and a program that declares one the script doesn't supply fails to start.
-
-The [WebAssembly epic](https://github.com/ghul-lang/ghul/issues/3177) tracks what is still to come. Run `ghul update`{:sh} to pick up each release as it adds to the list.
+A WebAssembly program uses ghūl's own library, ghul-runtime, in place of .NET's. It has no HTTP, XML, Unicode normalization or culture-aware formatting, nor any other .NET API that ghul-runtime doesn't declare, and a program runs one [thread](/threads). The ghūl libraries a project depends on are compiled in from source. A program run by Node reads and writes the real file system. In a browser there is no file system to reach, so `File` and `Directory` work on one held in memory, which starts empty. A program can call JavaScript only through `@extern`{:text}: each function it declares is looked up in the `externs`{:text} object the script that loads the module passes to the loader's `run`{:text}, and a program that declares one the script doesn't supply fails to start.
 
 An exception nothing catches ends the program with `Unhandled exception.`, its type and its message. A build with `--debug` also lists the functions the exception was thrown through, innermost first, one per line: `ghul run --target wasm --debug`{:sh}. A build without `--debug` throws more cheaply, and its report lists no frames. An error the WebAssembly engine raises itself, such as dividing an integer by zero, lists its frames either way.
 

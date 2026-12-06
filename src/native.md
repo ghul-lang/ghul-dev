@@ -2,10 +2,6 @@
 
 A ghūl program can be compiled to a native executable for Linux on x64 or arm64, as well as to .NET and WebAssembly. The compiler writes an LLVM module and links it into a single statically linked file, which runs on its own.
 
-::: warning work in progress
-The native target doesn't yet compile the whole language, and it has ghūl's own library in place of .NET's. [What works today](#what-works-today) lists what is missing. The [native target epic](https://github.com/ghul-lang/ghul/issues/3454) tracks it.
-:::
-
 ## installing
 
 The `ghul`{:sh} command builds native programs. On Linux, x64 or arm64, it installs without .NET:
@@ -74,20 +70,17 @@ gdb out/llvm-debug/hello
 
 `--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. A build at another level goes into a directory of its own, such as `out/llvm-O3/`{:text}, or `out/llvm-debug-O2/`{:text} for an optimized build with debug information. The manifest's `options`{:text} can name a default level, as `"optimise": 3`{:text}.
 
-## what works today
+## differences from .NET
 
-With the latest compiler, a native build compiles classes, structs, traits and unions, with virtual and trait calls, type tests and casts, generics, arrays, tuples, optional value types, function values and closures, strings and string interpolation, `bigint`, generators, asynchronous functions and `await`, exceptions with `try`, `catch` and `finally`, loops, writing to the console, reading and writing files, calls into C with `@extern`{:text}, and an `entry` taking the command-line arguments.
+A native build compiles the whole language except `decimal`.
 
 A native program fails the way a .NET one does: reading through a null reference throws `NullReferenceException`, a failed cast throws `InvalidCastException`, an array index out of range throws `IndexOutOfRangeException`, and an integer division by zero throws `DivideByZeroException`, each of which a `try` can catch.
 
 Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. A .NET program gets the same behavior by setting `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
 
-Not yet:
+A native program uses ghūl's own library, ghul-runtime, in place of .NET's. It has no HTTP, XML, Unicode normalization or culture-aware formatting, nor any other .NET API that ghul-runtime doesn't declare, and a native build can't reference a .NET assembly or a NuGet package. The ghūl libraries a project depends on are compiled in from source, and a C library is called with `@extern`{:text}.
 
-- `decimal`
-- reflection beyond a subset, and the .NET libraries: a native program has no regular expressions, HTTP, sockets or culture-aware formatting, and can't call a library written in ghūl or C# that already exists. It can call C with `@extern`{:text}
-
-The [native target epic](https://github.com/ghul-lang/ghul/issues/3454) tracks what is still to come. Run `ghul update`{:sh} to pick up each release as it adds to the list.
+Reflection covers a subset of .NET's, in a build with `--rtti`{:sh}. Without it, reflection throws `NotSupportedException`.
 
 ## code for one target
 

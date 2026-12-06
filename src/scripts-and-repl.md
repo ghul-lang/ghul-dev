@@ -14,19 +14,19 @@ ghūl repl. :help for commands.
 
 ## installing
 
-`ghul`{:sh} installs as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool, which needs the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0):
+On Linux, x64 or arm64, `ghul`{:sh} installs without .NET, as a native executable:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
+```
+
+Elsewhere, or alongside the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), it installs as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool:
 
 ```sh
 dotnet tool install -g ghul.cli
 ```
 
 .NET installs global tools in `~/.dotnet/tools`{:text}, which has to be on your `PATH`{:text}; the first `dotnet tool install -g`{:sh} says how to add it if it isn't.
-
-On Linux, x64 or arm64, `ghul`{:sh} also installs without .NET, as a native executable:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
-```
 
 Scripts and projects work with either install. The .NET REPL and the Jupyter kernel need the .NET SDK, and `ghul repl --target llvm`{:sh} is the [native REPL](/native#the-repl).
 

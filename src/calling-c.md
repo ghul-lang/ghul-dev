@@ -130,4 +130,4 @@ To link a C library statically, so that the program runs on any Linux, build the
 
 ## what doesn't cross
 
-A class, a tuple, an array of anything but `ubyte`, a function value and a struct by value are all errors at the parameter. C can't call back into ghūl yet, so an API that takes a callback, such as `qsort`, can't be called. A callback arriving from C on another thread isn't supported either: a native ghūl program has one thread.
+A class, a tuple, an array of anything but `ubyte`, a function value and a struct by value are all errors at the parameter. C can't call back into ghūl yet, so an API that takes a callback, such as `qsort`, can't be called.
