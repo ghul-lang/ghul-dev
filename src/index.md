@@ -48,9 +48,8 @@ Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `f
 
 ## where to go next
 
-- [overview](/overview) - the language on one page, and how to choose a target.
 - [the tour](/expression-oriented-programming) - the language a topic at a time, every example editable.
 - [Rosetta Code](/rosetta/) - from one-liners to graphics and games, searchable. The page opens on a task picked at random.
 - [the online REPL](https://ghul.dev/repl/) - type ghūl a submission at a time and see each result, in your browser.
 - [scripts, the REPL and notebooks](/scripts-and-repl) - run a `.ghul`{:text} file directly with `ghul hello.ghul`{:sh}, with no project and no entry function.
-- [getting started](/getting-started) - ghūl on your own machine, with the `ghul`{:sh} command alone or with the .NET SDK.
+- [getting started](/getting-started) - which target a program needs, and ghūl on your own machine, with the `ghul`{:sh} command alone or with the .NET SDK.
