@@ -28,7 +28,7 @@ Press **edit & run** to change the program and run it here.
 
 ## in brief
 
-- **one program, three targets** - the `ghul`{:sh} command builds the same project as a native executable, a WebAssembly module or a .NET assembly. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
+- **one program, three targets** - with the `ghul`{:sh} command, the same project can be built as a native executable, a WebAssembly module or a .NET assembly. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
 
 - **everything runs in your browser** - every example on this site, and nearly all the [Rosetta Code solutions](/rosetta/), opens in an editor where you can change it and run it, with nothing to install. The [REPL](https://ghul.dev/repl/) runs ghūl a line at a time.
 
