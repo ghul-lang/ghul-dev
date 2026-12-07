@@ -1,0 +1,17 @@
+use IO.Std.write_line
+use Collections
+
+let m: int[,] = [[1, 2, 3], [4, 5, 6]]
+
+// >>>
+write_line("{m.columns[2]}")                // [3, 6]
+write_line("{m.transpose}")                 // [[1, 4], [2, 5], [3, 6]]
+write_line("{m.transpose[2, 1] == m[1, 2]}")
+
+let g = MATRIX([[1, 2], [3, 4]])
+let t = g.transpose
+let copy = ARRAY_2(t)
+
+g[0, 1] = 9
+write_line("{t} {copy}")                    // the view shows the change; the copy doesn't
+// <<<

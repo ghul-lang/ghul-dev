@@ -116,6 +116,10 @@ Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`)
 
 <GhulExample name="language-basics-41" />
 
+`columns` is the list of an `E[,]`'s columns, and `transpose` is the `E[,]` with its rows and columns swapped, so `m.transpose[j, i]` is `m[i, j]`. Both read the array where it is rather than copying it, so they show later changes to a `MATRIX`. `ARRAY_2(m.transpose)` makes a copy.
+
+<GhulExample name="language-basics-columns" />
+
 A .NET multidimensional array is a different type. A .NET member whose signature has one, such as a method taking a C# `int[,]`, can't be used from ghūl.
 
 ### tuples
