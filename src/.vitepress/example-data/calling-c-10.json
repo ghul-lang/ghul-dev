@@ -11,6 +11,7 @@
   "output": "zlib 1.x: true\ncrc32 of hello: 3610A686\n",
   "diagnostics": [],
   "hovers": [
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 9, "startColumn": 5, "endLine": 9, "endColumn": 8, "text": "data: ARRAY[ubyte]", "signature": "data: ARRAY[ubyte]", "kindLabel": "global variable" },
     { "startLine": 9, "startColumn": 12, "endLine": 9, "endColumn": 15, "text": "namespace Text", "signature": "namespace Text", "kindLabel": "" },
     { "startLine": 9, "startColumn": 17, "endLine": 9, "endColumn": 24, "text": "class Text.Encoding", "signature": "class Text.Encoding", "kindLabel": "class" },
@@ -27,7 +28,6 @@
     { "startLine": 7, "startColumn": 27, "endLine": 7, "endColumn": 31, "text": "class ARRAY[E]", "signature": "class ARRAY[E]", "kindLabel": "class" },
     { "startLine": 7, "startColumn": 49, "endLine": 7, "endColumn": 52, "text": "struct uint", "signature": "struct uint", "kindLabel": "struct" },
     { "startLine": 7, "startColumn": 58, "endLine": 7, "endColumn": 62, "text": "struct ulong", "signature": "struct ulong", "kindLabel": "struct" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 13, "startColumn": 1, "endLine": 13, "endColumn": 10, "text": "IO.Std.write_line(text: string?) -> void", "signature": "IO.Std.write_line(text: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 13, "startColumn": 25, "endLine": 13, "endColumn": 36, "text": "zlib_version() -> string?", "signature": "zlib_version() -> string?", "kindLabel": "pure global function" },
     { "startLine": 13, "startColumn": 47, "endLine": 13, "endColumn": 57, "text": "string.starts_with(value: string) -> bool", "signature": "string.starts_with(value: string) -> bool", "kindLabel": "pure method" },

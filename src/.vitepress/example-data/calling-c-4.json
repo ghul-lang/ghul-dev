@@ -11,6 +11,7 @@
   "output": "0003.142\n",
   "diagnostics": [],
   "hovers": [
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 8, "startColumn": 5, "endLine": 8, "endColumn": 10, "text": "buffer: ARRAY[ubyte]", "signature": "buffer: ARRAY[ubyte]", "kindLabel": "global variable" },
     { "startLine": 8, "startColumn": 44, "endLine": 8, "endColumn": 48, "text": "class ARRAY[E]", "signature": "class ARRAY[E]", "kindLabel": "class" },
     { "startLine": 8, "startColumn": 14, "endLine": 8, "endColumn": 17, "text": "namespace Ghul", "signature": "namespace Ghul", "kindLabel": "" },
@@ -33,7 +34,6 @@
     { "startLine": 6, "startColumn": 55, "endLine": 6, "endColumn": 60, "text": "class string", "signature": "class string", "kindLabel": "class" },
     { "startLine": 6, "startColumn": 70, "endLine": 6, "endColumn": 75, "text": "struct double", "signature": "struct double", "kindLabel": "struct" },
     { "startLine": 6, "startColumn": 81, "endLine": 6, "endColumn": 83, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 11, "startColumn": 1, "endLine": 11, "endColumn": 10, "text": "IO.Std.write_line(text: string?) -> void", "signature": "IO.Std.write_line(text: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 11, "startColumn": 12, "endLine": 11, "endColumn": 15, "text": "namespace Text", "signature": "namespace Text", "kindLabel": "" },
     { "startLine": 11, "startColumn": 17, "endLine": 11, "endColumn": 24, "text": "class Text.Encoding", "signature": "class Text.Encoding", "kindLabel": "class" },

@@ -15,13 +15,13 @@
   "hovers": [
     { "startLine": 1, "startColumn": 11, "endLine": 1, "endColumn": 17, "text": "namespace Example", "signature": "namespace Example", "kindLabel": "" },
     { "startLine": 2, "startColumn": 5, "endLine": 2, "endColumn": 9, "text": "Example.entry() -> void", "signature": "Example.entry() -> void", "kindLabel": "pure global function" },
-    { "startLine": 6, "startColumn": 1, "endLine": 6, "endColumn": 5, "text": "greet() -> Ghul.Intrinsics.void", "signature": "greet() -> Ghul.Intrinsics.void", "kindLabel": "pure global function" },
+    { "startLine": 6, "startColumn": 1, "endLine": 6, "endColumn": 5, "text": "greet() -> void", "signature": "greet() -> void", "kindLabel": "pure global function" },
     { "startLine": 3, "startColumn": 9, "endLine": 3, "endColumn": 10, "text": "namespace IO", "signature": "namespace IO", "kindLabel": "" },
     { "startLine": 3, "startColumn": 12, "endLine": 3, "endColumn": 14, "text": "class IO.Std", "signature": "class IO.Std", "kindLabel": "class" },
     { "startLine": 3, "startColumn": 16, "endLine": 3, "endColumn": 25, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 7, "startColumn": 5, "endLine": 7, "endColumn": 6, "text": "namespace IO", "signature": "namespace IO", "kindLabel": "" },
     { "startLine": 7, "startColumn": 8, "endLine": 7, "endColumn": 10, "text": "class IO.Std", "signature": "class IO.Std", "kindLabel": "class" },
-    { "startLine": 7, "startColumn": 12, "endLine": 7, "endColumn": 21, "text": "IO.Std.write_line(\n    value: Ghul.Intrinsics.string?\n) -> Ghul.Intrinsics.void", "signature": "IO.Std.write_line(\n    value: Ghul.Intrinsics.string?\n) -> Ghul.Intrinsics.void", "kindLabel": "pure class method" }
+    { "startLine": 7, "startColumn": 12, "endLine": 7, "endColumn": 21, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" }
   ],
   "inlayHints": [],
   "semanticTokens": [

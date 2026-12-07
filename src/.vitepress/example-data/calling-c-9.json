@@ -13,6 +13,7 @@
   "hovers": [
     { "startLine": 21, "startColumn": 7, "endLine": 21, "endColumn": 11, "text": "class CFile", "signature": "class CFile", "kindLabel": "class" },
     { "startLine": 21, "startColumn": 14, "endLine": 21, "endColumn": 19, "text": "class HANDLE", "signature": "class HANDLE", "kindLabel": "class" },
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 3, "startColumn": 18, "endLine": 3, "endColumn": 23, "text": "class HANDLE", "signature": "class HANDLE", "kindLabel": "class" },
     { "startLine": 39, "startColumn": 9, "endLine": 39, "endColumn": 12, "text": "file: CFile", "signature": "file: CFile", "kindLabel": "global variable" },
     { "startLine": 39, "startColumn": 16, "endLine": 39, "endColumn": 20, "text": "CFile.init()", "signature": "CFile.init()", "kindLabel": "constructor" },
@@ -67,7 +68,6 @@
     { "startLine": 34, "startColumn": 34, "endLine": 34, "endColumn": 37, "text": "Text.Encoding.utf8: Text.Encoding", "signature": "Text.Encoding.utf8: Text.Encoding", "kindLabel": "pure class property" },
     { "startLine": 34, "startColumn": 39, "endLine": 34, "endColumn": 48, "text": "Text.Encoding.get_string(bytes: ARRAY[ubyte]) -> string", "signature": "Text.Encoding.get_string(bytes: ARRAY[ubyte]) -> string", "kindLabel": "abstract method" },
     { "startLine": 34, "startColumn": 50, "endLine": 34, "endColumn": 55, "text": "buffer: ARRAY[ubyte]", "signature": "buffer: ARRAY[ubyte]", "kindLabel": "local value" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 41, "startColumn": 1, "endLine": 41, "endColumn": 4, "text": "file: CFile", "signature": "file: CFile", "kindLabel": "global variable" },
     { "startLine": 41, "startColumn": 6, "endLine": 41, "endColumn": 10, "text": "CFile.write(text: string) -> void", "signature": "CFile.write(text: string) -> void", "kindLabel": "method" },
     { "startLine": 42, "startColumn": 1, "endLine": 42, "endColumn": 10, "text": "IO.Std.write_line(text: string?) -> void", "signature": "IO.Std.write_line(text: string?) -> void", "kindLabel": "pure class method" },
