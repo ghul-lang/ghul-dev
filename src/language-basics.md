@@ -108,10 +108,6 @@ An `E[,]` is a list of its rows. Iterating it gives each row, and indexing it wi
 
 <GhulExample name="language-basics-39" />
 
-`columns` is the list of an `E[,]`'s columns, and `transpose` is the `E[,]` with its rows and columns swapped, so `m.transpose[j, i]` is `m[i, j]`. Both read the array where it is rather than copying it, so they show later changes to a `MATRIX`. `ARRAY_2(m.transpose)` makes a copy.
-
-<GhulExample name="language-basics-columns" />
-
 `E[,]` and `E[,,]` are read-only. `MATRIX` builds a mutable one, which `m[i, j] = v` assigns to. `MATRIX` takes the rows (or planes) to copy, or it can be the end of a pipeline with the extents as its arguments. It fills the array row by row, reading only as many elements as it needs:
 
 <GhulExample name="language-basics-40" />
@@ -119,6 +115,10 @@ An `E[,]` is a list of its rows. Iterating it gives each row, and indexing it wi
 Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`) for one that is assigned through. A `MATRIX_2[E]` can be passed where an `E[,]` is expected. `ARRAY_2` and `ARRAY_3` build read-only arrays and take the same arguments as `MATRIX`:
 
 <GhulExample name="language-basics-41" />
+
+`columns` is the list of an `E[,]`'s columns, and `transpose` is the `E[,]` with its rows and columns swapped, so `m.transpose[j, i]` is `m[i, j]`. Both read the array where it is rather than copying it, so they show later changes to a `MATRIX`. `ARRAY_2(m.transpose)` makes a copy.
+
+<GhulExample name="language-basics-columns" />
 
 A .NET multidimensional array is a different type. A .NET member whose signature has one, such as a method taking a C# `int[,]`, can't be used from ghūl.
 
