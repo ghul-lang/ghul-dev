@@ -417,6 +417,31 @@ Writes the elements in brackets, as `[1, 2, 3]`, whatever `to_string` the source
 
 <GhulExample name="pipes-ref-render_elements-function" signature />
 
+## linear algebra
+
+`Ghul.LinearAlgebra` treats an `E[]` as a vector and an `E[,]` as a matrix, for any numeric element type `E`. It is not part of `use default`, so a file that uses it writes `use Ghul.LinearAlgebra`.
+
+The operators are:
+
+- `+` and `-` between two vectors or two matrices of the same shape, and unary `-`.
+- `⊙`, the element-by-element product, between two vectors or two matrices of the same shape.
+- `*` and `/` by a scalar of the element type. `*` takes the scalar on either side. `/` divides as the element type does, so an integer matrix's elements are truncated.
+- `*` between two matrices, which is the matrix product. Between a matrix and a vector, `m * v` treats the vector as a column and `v * m` treats it as a row.
+- `⋅`, the dot product of two vectors, and `⊗`, the outer product of two vectors or the Kronecker product of two matrices.
+- `**`, which raises a square matrix to an `int` power. `m ** 0` is the identity.
+
+<GhulExample name="linear-algebra-operators" />
+
+The functions are `identity`, `trace`, `determinant`, `inverse` and `solve`:
+
+- `identity(n)` is the `n` by `n` identity matrix. It takes its element type from the context, as `let i: double[,] = identity(3)` does, or from a type argument: `identity[int](3)`.
+- `trace` and `determinant` work for any numeric element type. `determinant` is exact for the integer types.
+- `inverse(m)` and `solve(m, v)` work over `double` and `single` matrices, and on .NET over `decimal` and `complex` too. `solve(m, v)` gives the `x` for which `m * x` is `v`. `solve(m, b)` with a matrix `b` solves for each column of `b`.
+
+<GhulExample name="linear-algebra-functions" />
+
+Every operation returns a new array or two-dimensional array, and never changes its operands. An operation whose operands don't fit together throws an `ArgumentException` whose message gives both shapes. So does a function given a matrix that isn't square where it needs one, and `inverse` or `solve` given a singular matrix. The order in which `⋅` and the matrix products add up their terms isn't specified, so a floating-point result can differ in its last digits from one target to another.
+
 ## displaying values
 
 The runtime formats any value as text in two ways. `$(value)` gives the text a program shows its user: string interpolation uses it for any value whose type gives no text of its own, as [string interpolation](/language-basics#string-interpolation) describes. `inspect(value)` gives the detailed form a REPL or a debugging session wants: the same structure, with each string and character quoted wherever it appears inside a value. `$` doesn't need a `use`, and `inspect` is in `Ghul`:

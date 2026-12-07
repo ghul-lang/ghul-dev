@@ -1,0 +1,18 @@
+use IO.Std.write_line
+use Ghul.LinearAlgebra
+
+// >>>
+let u = [1.0, 2.0, 3.0]
+let v = [4.0, 5.0, 6.0]
+
+write_line("{u + v} {u * 2.0} {u ⋅ v}")
+
+let a: int[,] = [[1, 2], [3, 4]]
+let b: int[,] = [[0, 1], [1, 0]]
+
+write_line("{a * b}")           // the matrix product
+write_line("{a ⊙ b}")           // element by element
+write_line("{a * [1, 1]}")      // a matrix times a column vector
+write_line("{a.transpose * a}")
+write_line("{a ** 3}")
+// <<<

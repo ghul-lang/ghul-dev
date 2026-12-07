@@ -1,0 +1,17 @@
+use IO.Std.write_line
+use Ghul.LinearAlgebra
+
+// >>>
+let m: long[,] = [[2L, 0L, 1L], [1L, 3L, 2L], [1L, 1L, 4L]]
+
+write_line("trace {trace(m)}, determinant {determinant(m)}")
+
+let s: double[,] = [[4.0, 2.0], [2.0, 2.0]]
+let x = solve(s, [8.0, 6.0])
+
+write_line("x = {x}, s * x = {s * x}")
+write_line("{inverse(s)} {inverse(s) * s}")
+
+let i: double[,] = identity(2)
+write_line("{i}")
+// <<<
