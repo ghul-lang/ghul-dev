@@ -11,6 +11,7 @@
   "output": "close failed: Bad file descriptor\n",
   "diagnostics": [],
   "hovers": [
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 2, "startColumn": 10, "endLine": 2, "endColumn": 15, "text": "union Result[T,E]\nT: out, E: out", "signature": "union Result[T,E]\nT: out, E: out", "kindLabel": "union" },
     { "startLine": 8, "startColumn": 6, "endLine": 8, "endColumn": 7, "text": "ok: Result.OK[int,int]", "signature": "ok: Result.OK[int,int]", "kindLabel": "local value" },
     { "startLine": 8, "startColumn": 17, "endLine": 8, "endColumn": 18, "text": "Result.OK[T,E](value: T)", "signature": "Result.OK[T,E](value: T)", "kindLabel": "variant" },
@@ -31,7 +32,6 @@
     { "startLine": 5, "startColumn": 26, "endLine": 5, "endColumn": 28, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
     { "startLine": 5, "startColumn": 31, "endLine": 5, "endColumn": 33, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
     { "startLine": 5, "startColumn": 19, "endLine": 5, "endColumn": 24, "text": "union Result[T,E]\nT: out, E: out", "signature": "union Result[T,E]\nT: out, E: out", "kindLabel": "union" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 7, "startColumn": 6, "endLine": 7, "endColumn": 10, "text": "close(fd: int) -> Result[int,int]", "signature": "close(fd: int) -> Result[int,int]", "kindLabel": "pure global function" },
     { "startLine": 7, "startColumn": 12, "endLine": 7, "endColumn": 12, "text": "int.-(a: int) -> int", "signature": "int.-(a: int) -> int", "kindLabel": "innate function arithmetic.neg" },
     { "startLine": 4, "startColumn": 34, "endLine": 4, "endColumn": 34, "text": "int.-(a: int) -> int", "signature": "int.-(a: int) -> int", "kindLabel": "innate function arithmetic.neg" }

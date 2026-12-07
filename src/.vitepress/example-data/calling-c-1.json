@@ -11,6 +11,7 @@
   "output": "42 6\n",
   "diagnostics": [],
   "hovers": [
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 4, "startColumn": 1, "endLine": 4, "endColumn": 8, "text": "absolute(value: int) -> int", "signature": "absolute(value: int) -> int", "kindLabel": "pure global function" },
     { "startLine": 4, "startColumn": 10, "endLine": 4, "endColumn": 14, "text": "value: int", "signature": "value: int", "kindLabel": "local argument" },
     { "startLine": 4, "startColumn": 17, "endLine": 4, "endColumn": 19, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
@@ -19,7 +20,6 @@
     { "startLine": 7, "startColumn": 11, "endLine": 7, "endColumn": 14, "text": "text: string", "signature": "text: string", "kindLabel": "local argument" },
     { "startLine": 7, "startColumn": 17, "endLine": 7, "endColumn": 22, "text": "class string", "signature": "class string", "kindLabel": "class" },
     { "startLine": 7, "startColumn": 28, "endLine": 7, "endColumn": 31, "text": "struct word", "signature": "struct word", "kindLabel": "struct" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 9, "startColumn": 1, "endLine": 9, "endColumn": 10, "text": "IO.Std.write_line(text: string?) -> void", "signature": "IO.Std.write_line(text: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 9, "startColumn": 14, "endLine": 9, "endColumn": 21, "text": "absolute(value: int) -> int", "signature": "absolute(value: int) -> int", "kindLabel": "pure global function" },
     { "startLine": 9, "startColumn": 23, "endLine": 9, "endColumn": 23, "text": "int.-(a: int) -> int", "signature": "int.-(a: int) -> int", "kindLabel": "innate function arithmetic.neg" },

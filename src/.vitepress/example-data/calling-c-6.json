@@ -12,6 +12,7 @@
   "diagnostics": [],
   "hovers": [
     { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 16, "text": "struct TimeParts", "signature": "struct TimeParts", "kindLabel": "struct" },
+    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 24, "startColumn": 5, "endLine": 24, "endColumn": 11, "text": "seconds: long", "signature": "seconds: long", "kindLabel": "global variable" },
     { "startLine": 25, "startColumn": 5, "endLine": 25, "endColumn": 9, "text": "parts: TimeParts", "signature": "parts: TimeParts", "kindLabel": "global variable" },
     { "startLine": 25, "startColumn": 17, "endLine": 25, "endColumn": 25, "text": "TimeParts.init()", "signature": "TimeParts.init()", "kindLabel": "constructor" },
@@ -55,7 +56,6 @@
     { "startLine": 22, "startColumn": 14, "endLine": 22, "endColumn": 17, "text": "struct long", "signature": "struct long", "kindLabel": "struct" },
     { "startLine": 22, "startColumn": 32, "endLine": 22, "endColumn": 40, "text": "struct TimeParts", "signature": "struct TimeParts", "kindLabel": "struct" },
     { "startLine": 22, "startColumn": 50, "endLine": 22, "endColumn": 53, "text": "struct word", "signature": "struct word", "kindLabel": "struct" },
-    { "startLine": 1, "startColumn": 12, "endLine": 1, "endColumn": 21, "text": "IO.Std.write_line(...)", "signature": "IO.Std.write_line(...)", "kindLabel": "function group" },
     { "startLine": 30, "startColumn": 48, "endLine": 30, "endColumn": 56, "text": "struct TimeParts", "signature": "struct TimeParts", "kindLabel": "struct" },
     { "startLine": 30, "startColumn": 1, "endLine": 30, "endColumn": 10, "text": "IO.Std.write_line(text: string?) -> void", "signature": "IO.Std.write_line(text: string?) -> void", "kindLabel": "pure class method" },
     { "startLine": 30, "startColumn": 27, "endLine": 30, "endColumn": 30, "text": "namespace Ghul", "signature": "namespace Ghul", "kindLabel": "" },
