@@ -1,0 +1,18 @@
+use IO.Std.write_line
+use Ghul.Pipes.repeat
+use Ghul.Pipes.join
+use Collections.VECTOR
+
+// >>>
+let counts = repeat(0) |> VECTOR(5)
+
+for roll in [1, 3, 3, 4, 1, 3] do
+    counts[roll] = counts[roll] + 1
+od
+
+write_line(counts |> join(" "))
+
+let squares = VECTOR([1, 4, 9])
+squares[0] = 0
+write_line("{squares} {squares.count}")
+// <<<
