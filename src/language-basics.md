@@ -96,6 +96,10 @@ Indexing with a range takes a slice rather than a single element. `..` excludes 
 
 A slice is a view onto the source, not a copy. Arrays, strings and lists can all be sliced; slicing a string gives back a string.
 
+An array can't be assigned to. Where a table of fixed length is assigned by index, `VECTOR` builds one that can be, from a sequence to copy or at the end of a pipeline with its length as the argument, reading only that many elements. A `VECTOR[E]` is an `E[]`, so it can be passed where a list is expected. Use it only for a table of fixed length assigned by index, and a `LIST` otherwise:
+
+<GhulExample name="language-basics-vector" />
+
 ### multidimensional arrays
 
 A two-dimensional array of `E` is written `E[,]`, and a three-dimensional one `E[,,]`. An array literal of rows builds an `E[,]` where the context expects one, such as from a type annotation, a parameter or a return type. Every row must have the same length. An element is read with one index per dimension:
