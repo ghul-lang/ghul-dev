@@ -10,7 +10,7 @@ Two kinds of ghūl function can return control to their caller partway through a
 
 ## asynchronous code
 
-A function that contains `await` is asynchronous, and must return `Concurrency.Future[T]`, or `Concurrency.Future` if it doesn't produce a value. A function that returns a `Concurrency.Future` but doesn't contain `await` is an ordinary function that returns a task. [Top-level statements](/syntax.html#top-level-statements) can `await` as well, and so can an [`entry` function](/definitions.html#the-entry-point) that returns a `Concurrency.Future`: the program keeps running until their task completes.
+A function that contains `await` is asynchronous, and must return `Concurrency.Future[T]`, or `Concurrency.Future` if it doesn't produce a value. The compiler turns only an asynchronous function into a state machine that can suspend and resume. A function that returns a `Concurrency.Future` without containing `await` is an ordinary function, and its callers can still `await` the task it returns. [Top-level statements](/syntax.html#top-level-statements) can `await` as well, and so can an [`entry` function](/definitions.html#the-entry-point) that returns a `Concurrency.Future`: the program keeps running until their task completes.
 
 Inside such a function, `await e` evaluates to the result of the task `e` once it completes. `let x = await e;` defines a local variable holding the result, and the rest of the function continues:
 
