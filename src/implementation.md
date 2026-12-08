@@ -361,7 +361,7 @@ body and:
 - applies flow-sensitive type narrowing through `isa` checks, `if let`,
   null tests, variant tests, and divergent guards (where an early `return`
   / `throw` / `break` / `continue` leaves the code below the guard narrowed
-  to the stronger type), recording each call that could store to the heap
+  to the more specific type), recording each call that could store to the heap
   against the facts live across it - whether a later use of a narrowed
   value is still safe is judged in `infer-effects`{:text} below;
 - produces *IR values* that describe, for each expression, the sequence
