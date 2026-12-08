@@ -1,0 +1,40 @@
+{
+  "name": "language-basics-matrix-literal",
+  "snippet": false,
+  "wasm": false,
+  "native": false,
+  "code": "let grid = [1, 2, 3; 4, 5, 6]   // two rows of three: an int[,]\n\nlet rotation = [\n    0, -1;\n    1, 0\n]\n\nwrite_line(grid[1, 2])\nwrite_line(grid.lengths)\nwrite_line(rotation)",
+  "fullSource": "use IO.Std.write_line\n\nlet grid = [1, 2, 3; 4, 5, 6]   // two rows of three: an int[,]\n\nlet rotation = [\n    0, -1;\n    1, 0\n]\n\nwrite_line(grid[1, 2])\nwrite_line(grid.lengths)\nwrite_line(rotation)\n",
+  "hiddenBefore": true,
+  "hiddenAfter": false,
+  "hiddenGapsAfterLine": [],
+  "output": "6\n(2, 3)\n[[0, -1], [1, 0]]\n",
+  "diagnostics": [],
+  "hovers": [
+    { "startLine": 1, "startColumn": 5, "endLine": 1, "endColumn": 8, "text": "grid: Collections.ARRAY_2[int]", "signature": "grid: Collections.ARRAY_2[int]", "kindLabel": "global variable" },
+    { "startLine": 3, "startColumn": 5, "endLine": 3, "endColumn": 12, "text": "rotation: Collections.ARRAY_2[int]", "signature": "rotation: Collections.ARRAY_2[int]", "kindLabel": "global variable" },
+    { "startLine": 4, "startColumn": 8, "endLine": 4, "endColumn": 8, "text": "int.-(a: int) -> int", "signature": "int.-(a: int) -> int", "kindLabel": "innate function arithmetic.neg" },
+    { "startLine": 8, "startColumn": 1, "endLine": 8, "endColumn": 10, "text": "IO.Std.write_line(value: int) -> void", "signature": "IO.Std.write_line(value: int) -> void", "kindLabel": "pure class method" },
+    { "startLine": 8, "startColumn": 12, "endLine": 8, "endColumn": 15, "text": "grid: Collections.ARRAY_2[int]", "signature": "grid: Collections.ARRAY_2[int]", "kindLabel": "global variable" },
+    { "startLine": 8, "startColumn": 16, "endLine": 8, "endColumn": 21, "text": "Collections.ARRAY_2[int].get_Item(\n    row: int,\n    column: int\n) -> int", "signature": "Collections.ARRAY_2[int].get_Item(\n    row: int,\n    column: int\n) -> int", "kindLabel": "pure method" },
+    { "startLine": 9, "startColumn": 1, "endLine": 9, "endColumn": 10, "text": "IO.Std.write_line(value: object?) -> void", "signature": "IO.Std.write_line(value: object?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 9, "startColumn": 12, "endLine": 9, "endColumn": 15, "text": "grid: Collections.ARRAY_2[int]", "signature": "grid: Collections.ARRAY_2[int]", "kindLabel": "global variable" },
+    { "startLine": 9, "startColumn": 17, "endLine": 9, "endColumn": 23, "text": "Collections.ARRAY_2[int].lengths: (rows: int, columns: int)", "signature": "Collections.ARRAY_2[int].lengths: (rows: int, columns: int)", "kindLabel": "pure instance property" },
+    { "startLine": 10, "startColumn": 1, "endLine": 10, "endColumn": 10, "text": "IO.Std.write_line(value: object?) -> void", "signature": "IO.Std.write_line(value: object?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 10, "startColumn": 12, "endLine": 10, "endColumn": 19, "text": "rotation: Collections.ARRAY_2[int]", "signature": "rotation: Collections.ARRAY_2[int]", "kindLabel": "global variable" }
+  ],
+  "inlayHints": [],
+  "semanticTokens": [
+    { "startLine": 1, "startColumn": 5, "endLine": 1, "endColumn": 8, "tokenType": "property" },
+    { "startLine": 3, "startColumn": 5, "endLine": 3, "endColumn": 12, "tokenType": "property" },
+    { "startLine": 4, "startColumn": 8, "endLine": 4, "endColumn": 8, "tokenType": "operator" },
+    { "startLine": 8, "startColumn": 1, "endLine": 8, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 8, "startColumn": 12, "endLine": 8, "endColumn": 15, "tokenType": "property" },
+    { "startLine": 8, "startColumn": 16, "endLine": 8, "endColumn": 21, "tokenType": "method" },
+    { "startLine": 9, "startColumn": 1, "endLine": 9, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 9, "startColumn": 12, "endLine": 9, "endColumn": 15, "tokenType": "property" },
+    { "startLine": 9, "startColumn": 17, "endLine": 9, "endColumn": 23, "tokenType": "property" },
+    { "startLine": 10, "startColumn": 1, "endLine": 10, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 10, "startColumn": 12, "endLine": 10, "endColumn": 19, "tokenType": "property" }
+  ]
+}

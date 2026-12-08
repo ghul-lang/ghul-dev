@@ -102,7 +102,11 @@ An array can't be assigned to. Where a table of fixed length is assigned by inde
 
 ### multidimensional arrays
 
-A two-dimensional array of `E` is written `E[,]`, and a three-dimensional one `E[,,]`. An array literal of rows builds an `E[,]` where the context expects one, such as from a type annotation, a parameter or a return type. Every row must have the same length. An element is read with one index per dimension:
+A two-dimensional array of `E` is written `E[,]`, and a three-dimensional one `E[,,]`. A matrix literal writes an `E[,]` directly: inside one pair of brackets, `;` ends a row. Every row must have the same length, and the element type comes from the elements, as it does for a list literal. Over several lines, write one row on each line:
+
+<GhulExample name="language-basics-matrix-literal" />
+
+An array literal of rows also builds an `E[,]` where the context expects one, such as from a type annotation, a parameter or a return type. Again, every row must have the same length. An element is read with one index per dimension:
 
 <GhulExample name="language-basics-38" />
 

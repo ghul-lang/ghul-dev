@@ -65,10 +65,21 @@ jobs:
     # The examples are what the site teaches, so they are written in the
     # terminator-free style the compiler infers. A `;` a line break would
     # infer anyway is the compiler's own redundant-semicolon warning, but
-    # nothing compiles an example through a project file to enable it.
+    # nothing compiles an example through a project file to enable it. A `;`
+    # ending a line inside square brackets ends a matrix literal's row, so the
+    # check counts brackets, outside strings and comments, and skips those.
     - name: Check no example writes a terminator the compiler infers
       run: |
-        if grep -rn ';$' examples snippets --include='*.ghul' ; then
+        if ! find examples snippets -name '*.ghul' -exec awk '
+            FNR == 1 { depth = 0 }
+            {
+                line = $0
+                gsub(/"([^"\\]|\\.)*"/, "", line)
+                sub(/\/\/.*$/, "", line)
+                depth += gsub(/\[/, "", line) - gsub(/\]/, "", line)
+                if ($0 ~ /;$/ && depth <= 0) { print FILENAME ":" FNR ":" $0; bad = 1 }
+            }
+            END { exit bad }' {} + ; then
             echo "the lines above end with a statement terminator the compiler infers" >&2
             exit 1
         fi

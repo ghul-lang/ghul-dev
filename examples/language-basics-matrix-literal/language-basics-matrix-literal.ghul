@@ -1,0 +1,14 @@
+use IO.Std.write_line
+
+// >>>
+let grid = [1, 2, 3; 4, 5, 6]   // two rows of three: an int[,]
+
+let rotation = [
+    0, -1;
+    1, 0
+]
+
+write_line(grid[1, 2])
+write_line(grid.lengths)
+write_line(rotation)
+// <<<
