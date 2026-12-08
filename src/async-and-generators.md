@@ -66,11 +66,11 @@ the task.
 
 ## generators
 
-A function that contains `yield` is a generator, and must return `T{}`, an iterable of `T`. The return type can also be `Iterator[T]` or `Ghul.Pipes.Pipe[T]`. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
+A function that contains `yield` is a generator, and must return `T{}`, an iterable of `T`. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
 
 <GhulExample name="control-flow-49" />
 
-A generator returning `T{}` or `Pipe[T]` is a sequence, so you can loop over it directly and compose it with `map` / `filter` / `take` and the other [stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent. A generator returning `Iterator[T]` can be read only once, through the iterator the call returns.
+A generator's result is a sequence, so you can loop over it directly and compose it with `map` / `filter` / `take` and the other [stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent.
 
 <GhulExample name="control-flow-50" />
 
