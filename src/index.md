@@ -16,6 +16,9 @@ hero:
       link: https://ghul.dev/playground/
       target: _self
     - theme: alt
+      text: install
+      link: /getting-started#install
+    - theme: alt
       text: get started
       link: /getting-started
 ---

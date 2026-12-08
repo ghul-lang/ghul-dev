@@ -1,6 +1,48 @@
 # getting started
 
-There are three ways to start writing ghūl: in the browser, in a GitHub Codespace, or on your own machine.
+You can write ghūl on your own machine, in the browser, or in a GitHub Codespace. To work on your own machine, install the `ghul`{:sh} command.
+
+## install
+
+On Linux (x64 or arm64) or macOS (Apple silicon), run this command in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
+```
+
+On Windows (x64 or arm64), run this command in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.ps1 | iex
+```
+
+If you have the .NET 10 SDK, you can install `ghul`{:sh} as a .NET tool instead. This works on any machine .NET runs on, including an Intel Mac:
+
+```sh
+dotnet tool install -g ghul.cli
+```
+
+### your first program
+
+When `ghul`{:sh} is installed, create a project called `hello`{:text}. This command makes a new directory with a small program in it:
+
+```sh
+ghul new hello
+```
+
+Change into the new directory:
+
+```sh
+cd hello
+```
+
+Build the program and run it. It prints `hello`{:text}:
+
+```sh
+ghul run
+```
+
+[with the ghul command](#with-the-ghul-command) says what the first build fetches, and which target the project builds for.
 
 ## in the browser
 
@@ -37,23 +79,7 @@ There are two ways to work locally. The `ghul`{:sh} command builds for all three
 
 ### with the ghul command
 
-One command installs `ghul`{:sh} as a native executable, with no .NET. On Linux, x64 or arm64, and on macOS on Apple silicon:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
-ghul new hello
-cd hello
-ghul run
-```
-
-On Windows, x64 or arm64, in PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.ps1 | iex
-ghul new hello
-cd hello
-ghul run
-```
+[install](#install) gives the command that installs `ghul`{:sh} on each platform, and the commands that create and run a first project.
 
 On Linux the project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows it builds a [WebAssembly](/webassembly) program, and its first build fetches the compiler, ghūl's libraries and a Node.js to run the program if the machine has none. `ghul new --target wasm`{:sh} makes a WebAssembly project on Linux too. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On any other machine, an Intel Mac among them, you can install `ghul`{:sh} as a .NET tool, as the [next section](#with-the-net-sdk) shows.
 
