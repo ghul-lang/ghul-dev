@@ -30,7 +30,7 @@ Tuple literals are constructed from a comma separated list of elements enclosed 
 
 <GhulExample name="expressions-6" />
 
-If you don't name the tuple elements, the compiler names each one with a back-tick followed by its index
+If you don't name the tuple elements, the compiler assigns each one a name starting with a back-tick followed by its index.
 
 <GhulExample name="expressions-7" />
 

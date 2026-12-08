@@ -116,7 +116,7 @@ The full pass list, in the order `COMPILER` runs them:
 | `compile-expressions`{:text}          | The largest pass. Walks every expression in every function body, working out its type, resolving operator and method overloads, running type inference, applying flow-sensitive narrowing, and producing IR values that describe what the IL should look like. |
 | `infer-effects`{:text}                | Re-walks every body with resolved types, solves which members each function can read and write, and judges every use of a flow-narrowed value against the calls recorded across its narrowing. |
 | `verify-compile-state`{:text}        | Checks that the state `compile-expressions`{:text} left is complete before `generate-il`{:text} reads it: every type settled, and every function literal's argument and return types known. A gap is reported as an internal error. |
-| `select-entry-point`{:text}          | Chooses the program's entry point from the candidates - an `@entry` function, the function named by `--entry`, a function named `entry`, or a file's top-level statements - and reports an entry function of the wrong shape. |
+| `select-entry-point`{:text}          | Chooses the program's entry point from the candidates - an `@entry` function, the function given by `--entry`, a function named `entry`, or a file's top-level statements - and reports an entry function of the wrong shape. |
 | `generate-il`{:text}                  | Walks the syntax tree one last time and writes the assembly, encoding the IR values produced by `compile-expressions`{:text}. |
 
 Whether each pass actually runs depends on the build flags. A plain syntax

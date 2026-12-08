@@ -71,7 +71,7 @@ A file that declares any `namespace` must place all of its definitions inside na
 
 ### a `#!` first line
 
-A file can begin with a `#!` line naming an interpreter, as a shell script does. The compiler recognizes it only as the very first line, and skips it:
+A file can begin with a `#!` line that specifies an interpreter, as a shell script does. The compiler recognizes it only as the very first line, and skips it:
 
 <GhulExample name="syntax-4" />
 
@@ -103,7 +103,7 @@ Like any `use`, it applies only to the file or namespace block it is written in.
 
 <GhulExample name="syntax-6" />
 
-Each name is imported exactly as if it had been named in a `use` of its own, so if a name clashes with one already in scope, the compiler reports the usual duplicate-use error.
+Each name is imported exactly as if it had appeared in a `use` of its own, so if a name clashes with one already in scope, the compiler reports the usual duplicate-use error.
 
 ### type aliases
 
@@ -111,7 +111,7 @@ A `use` whose right-hand side is a type gives that type a second name. An alias 
 
 <GhulExample name="syntax-7" />
 
-An alias is another spelling of the type it names rather than a new type, so you can use a value of either type wherever the other is expected.
+An alias is another name for a type rather than a new type, so you can use a value of either type wherever the other is expected.
 
 ## top-level statements
 

@@ -42,15 +42,15 @@ Naming it without them is an error:
 
 An open generic is a generic type before any type argument is supplied.
 Only reflection can hold one, so it can only be named as the operand of a
-`typeof`. `Box[_]` names the open generic, with one `_` for each type
+`typeof`. `Box[_]` refers to the open generic, with one `_` for each type
 argument the type takes, and it is the type `get_generic_type_definition()`
 returns for any `Box[T]`:
 
 <GhulExample name="generics-13" />
 
-A name can be declared at more than one generic arity, `Box` and `Box[T]`,
-in which case a bare `Box` in a `typeof` names the one that takes no type
-arguments. `Box[_]` names the generic one whatever other declarations
+The same name can stand for more than one generic arity, `Box` and `Box[T]`,
+in which case a bare `Box` in a `typeof` refers to the one that takes no type
+arguments. `Box[_]` refers to the generic one whatever other declarations
 there are.
 
 ## type-parameter constraints

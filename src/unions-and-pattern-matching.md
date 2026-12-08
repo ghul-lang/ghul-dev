@@ -22,11 +22,11 @@ A `case` tests one value, the scrutinee, against a series of `when` arms, and ru
 
 ### a missing arm
 
-A `case` statement that leaves out a variant is reported with a `non-exhaustive-case` warning naming the variants left out. In a `case` expression it is an error, because the expression would have no value to produce:
+A `case` statement that leaves out a variant is reported with a `non-exhaustive-case` warning that lists the variants left out. In a `case` expression it is an error, because the expression would have no value to produce:
 
 <GhulExample name="unions-and-pattern-matching-4" />
 
-`when Payment.CASH` names a unit variant as a value. A unit variant has one shared instance, so the arm covers that variant, as a type test would.
+`when Payment.CASH` matches a unit variant by its value. A unit variant has one shared instance, so the arm covers that variant, as a type test would.
 
 ### guards
 

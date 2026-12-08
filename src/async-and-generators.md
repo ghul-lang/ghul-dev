@@ -34,7 +34,7 @@ qualify, and the `await` expression has the type that `get_result` returns:
 <GhulExample name="async-and-generators-2" />
 
 If you `await` a value that doesn't follow the pattern, the compiler
-reports an error naming the first member the value lacks.
+reports an error for the first member the value lacks.
 
 A `try` / `catch` / `finally` around awaiting code works as expected, including a `return` from inside the `try`. The compiler doesn't yet support an `await` inside a `catch` or `finally` handler. You can also handle a faulted task at the call site: reading `.result` on a returned task throws the fault as a `Ghul.AggregateException`.
 
@@ -60,7 +60,7 @@ thread, and `Mutex` and `Semaphore` to guard what those futures share.
 
 An asynchronous function can return a task type other than
 `Concurrency.Future`, such as `System.Threading.Tasks.ValueTask[T]`. Any
-type with .NET's `AsyncMethodBuilderAttribute` works: the attribute names
+type with .NET's `AsyncMethodBuilderAttribute` works: the attribute specifies
 a builder type, and the compiler uses that builder to create and complete
 the task.
 

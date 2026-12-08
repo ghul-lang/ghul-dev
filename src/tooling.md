@@ -1,6 +1,6 @@
 # tooling
 
-ghūl has tooling for each of its three targets. The `ghul`{:sh} command builds, runs and updates projects for all three, from a `ghul-project.json`{:text} manifest, and runs scripts and the REPL. A `.ghulproj`{:text} project is an ordinary .NET SDK project: you build it with `dotnet build`{:sh}, and it can use NuGet packages and other .NET projects, so most of the tooling you already use for .NET works with it. The sections below that name MSBuild, `dotnet`{:sh} or NuGet are about `.ghulproj`{:text} projects.
+ghūl has tooling for each of its three targets. The `ghul`{:sh} command builds, runs and updates projects for all three, from a `ghul-project.json`{:text} manifest, and runs scripts and the REPL. A `.ghulproj`{:text} project is an ordinary .NET SDK project: you build it with `dotnet build`{:sh}, and it can use NuGet packages and other .NET projects, so most of the tooling you already use for .NET works with it. The sections below that mention MSBuild, `dotnet`{:sh} or NuGet are about `.ghulproj`{:text} projects.
 
 ## the compiler
 

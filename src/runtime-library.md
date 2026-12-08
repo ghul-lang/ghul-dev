@@ -468,7 +468,7 @@ To choose how a type is displayed, implement `Displayable`. Its one method write
 
 A `DISPLAY_STATE` can also be created directly, with a mode and a different element limit, and read back with `to_string()` after writing into it.
 
-`display(value)` shows a value while the code goes on running, rather than only at the end. A host that shows values, such as a REPL, a notebook or the playground, installs a `DisplaySink`, and `display` sends the value to it. With no host installed, `display` writes what `inspect` gives for the value as a line of standard output. `display(value, id)` names what it shows, and `update_display(value, id)` replaces what was shown under that name, which lets code in a cell show progress in place. With no host there isn't a display to replace, so `update_display` writes another line. All three are in `Ghul`:
+`display(value)` shows a value while the code goes on running, rather than only at the end. A host that shows values, such as a REPL, a notebook or the playground, installs a `DisplaySink`, and `display` sends the value to it. With no host installed, `display` writes what `inspect` gives for the value as a line of standard output. `display(value, id)` shows a value under the name `id`, and `update_display(value, id)` replaces what was shown under that name, which lets code in a cell show progress in place. With no host there isn't a display to replace, so `update_display` writes another line. All three are in `Ghul`:
 
 <GhulExample name="display-show" />
 
