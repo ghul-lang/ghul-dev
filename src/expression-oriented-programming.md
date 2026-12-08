@@ -1,6 +1,6 @@
 # expression oriented programming
 
-ghūl supports expression-oriented programming: most control-flow constructs produce a value, so they can be assigned to a local variable, returned, or passed as an argument. With expression bodies on functions and methods, a computation can read as one value-producing expression rather than a sequence of assignments.
+ghūl supports expression-oriented programming: most control-flow constructs produce a value, so they can be assigned to a local variable, returned, or passed as an argument. With expression bodies on functions and methods, you can write a computation as one value-producing expression rather than a sequence of assignments.
 
 The constructs are covered in full elsewhere: [if](/expressions#conditional) and [case](/expressions#case-expression) as expressions on the expressions page, and the [if](/control-flow#if-statement) and [case](/control-flow#case-statement) statement forms under control flow. This page shows them working together.
 
@@ -14,13 +14,13 @@ An `if` with no `else` yields an optional, absent when no branch runs. See [cond
 
 ## case as an expression
 
-A `case` yields the value of the matched arm. As an expression it needs an `else` arm unless its arms cover a [closed domain](/control-flow.html#exhaustiveness): a union's variants, an enum's members, `bool`, or a class hierarchy closed to the assembly:
+A `case` yields the value of the matched arm. When you use a `case` as an expression, the compiler requires an `else` arm unless its arms cover a [closed domain](/control-flow.html#exhaustiveness): a union's variants, an enum's members, `bool`, or a class hierarchy closed to the assembly:
 
 <GhulExample name="expression-oriented-programming-2" />
 
 ## loops as expressions
 
-Every loop form yields too, at type `T?`: a `break` with a value produces it, and falling off the end - a false condition, an exhausted iterator - produces the absent value. A search over a sequence is then one expression, and a valued break can carry its result out of nested loops to the innermost enclosing loop that consumes it:
+Every loop form yields too, at type `T?`: a `break` with a value produces it, and falling off the end - a false condition, an exhausted iterator - produces the absent value. A search over a sequence can then be one expression, and a valued break can carry its result out of nested loops to the innermost enclosing loop that consumes it:
 
 <GhulExample name="control-flow-61" />
 
@@ -28,7 +28,7 @@ See [loops as expressions](/control-flow.html#loops-as-expressions) for the full
 
 ## blocks
 
-A parenthesised block `(statement; ...; value)` runs a sequence of statements and yields a value: its tail expression, or any `return` that targets the block. It gives an expression room for intermediate local variables, loops, and early exits:
+A parenthesised block `(statement; ...; value)` runs a sequence of statements and yields a value: its tail expression, or any `return` that targets the block. With a block, you can use intermediate local variables, loops, and early exits inside an expression:
 
 <GhulExample name="expression-oriented-programming-3" />
 
@@ -36,39 +36,39 @@ A `return` inside the block yields from the block, not from the enclosing functi
 
 ## let in
 
-A `let ... in ...` expression introduces one or more local variables scoped to a single trailing expression. It is lighter than a block when a value needs only a local or two:
+A `let ... in ...` expression introduces one or more local variables scoped to a single trailing expression. It is lighter than a block when you need only one or two local variables to compute a value:
 
 <GhulExample name="expression-oriented-programming-6" />
 
 ## every arm is a statement block
 
-Whether a construct is being used as a statement or as an expression changes what happens to the value it produces. It does not change what is written inside it. A loop body, each arm of an `if` / `elif` / `else`, and each arm of a `case` are statement blocks in both uses: they hold a statement list, so an arm can define local variables and run several statements before arriving at its value.
+Whether a construct is being used as a statement or as an expression changes what happens to the value it produces. It does not change what you can write inside it. A loop body, each arm of an `if` / `elif` / `else`, and each arm of a `case` are statement blocks in both uses: they hold a statement list, so an arm can define local variables and run several statements before arriving at its value.
 
 The value an arm produces is its last statement's, on the same rule as a parenthesised block:
 
 <GhulExample name="expression-oriented-programming-9" />
 
-Where the value then goes is what the two uses differ on. An `if` used as an expression takes the value of the arm it chose; the same `if` used as a statement discards it. A loop body is the case where it always goes nowhere, since a loop yields through `break` rather than through its body's last statement.
+The two uses differ in what happens to that value. An `if` used as an expression produces the value of the arm that runs; the same `if` used as a statement discards it. A loop body's value is always discarded, since a loop yields through `break` rather than through its body's last statement.
 
 ## block bodies return their tail
 
-A function or method body takes its last statement's value the way an arm does. Where that value's type is assignable to the declared return type, it is the return value on the fall-through path, checked exactly as an explicit `return` would be:
+A function or method body takes its last statement's value the way an arm does. If that value's type is assignable to the declared return type, it is the return value on the fall-through path, and the compiler checks it exactly as it checks an explicit `return`:
 
 <GhulExample name="expression-oriented-programming-7" />
 
-A tail of some other non-void type is an error, reported at the tail: the body has to end in its return value, or in an explicit `return`. A statement before the end is evaluated and its value dropped.
+A tail of some other non-void type is an error, reported at the tail: the compiler requires the body to end in its return value, or in an explicit `return`. A statement before the end is evaluated and its value dropped.
 
-Because the tail is an ordinary statement position, an `if` or a `case` sitting there is the return value too, and no branch needs its own `return`:
+Because the tail is an ordinary statement position, an `if` or a `case` there is the return value too, and you don't need a `return` in each branch:
 
 <GhulExample name="expression-oriented-programming-8" />
 
 Only a statement that produces a value can be a tail. An expression statement, an `if`, a `case` and a parenthesised block all do. A `let`, an assignment, an `assert` and a loop do not, so a body whose last statement is one of those has no value on the fall-through path and returns [the default for its return type](/control-flow.html#default-return) instead. A loop yields only to a context that consumes a value, as in [loops as expressions](#loops-as-expressions), and a function tail does not consume one, so a `break` with a value in a loop there is an error.
 
-Some bodies have no tail value at all. A void body discards whatever is left standing at its end, so a method ending in a bare `if` or loop is unaffected. In a generator, falling off the end means the end of the stream rather than a value, and a bare `return` ends it early. A `try` block is not an expression, so a body ending in one is not a tail either.
+Some bodies have no tail value at all. In a void body, the compiler discards the value of the last statement, so a method ending in a bare `if` or loop is unaffected. In a generator, falling off the end means the end of the stream rather than a value, and a bare `return` ends it early. A `try` block is not an expression, so a body ending in one is not a tail either.
 
 ## expression bodies
 
-A function, method, property, or anonymous function can replace its block body with `=>` and a single expression. That expression can be an `if`, a `case`, or a parenthesised block:
+You can replace the block body of a function, method, property, or anonymous function with `=>` and a single expression. That expression can be an `if`, a `case`, or a parenthesised block:
 
 <GhulExample name="expression-oriented-programming-4" />
 

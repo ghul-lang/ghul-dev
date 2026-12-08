@@ -6,13 +6,13 @@ ghūl syntax is inspired by a number of non-brace languages, including ALGOL 68 
 
 ### identifiers and keywords
 
-Identifiers in ghūl follow the convention of `snake_case` for variables, functions, methods, and properties, `PascalCase` for namespaces, traits, abstract classes, exception classes, unions, and enums, and `UPPER_SNAKE_CASE` for union variants and enum members. A concrete class or struct can be either `PascalCase` or `UPPER_SNAKE_CASE`: the standard library writes its own in `UPPER_SNAKE_CASE` where there is an abstract alternative you would normally program against (`LIST`, `MAP`, `SET`), and in `PascalCase` where there is none (`StringBuilder`, `Regex`), and the examples here write theirs in `PascalCase` (`Order`, `Point`). ghūl keywords are lowercase.
+Identifiers in ghūl follow the convention of `snake_case` for variables, functions, methods, and properties, `PascalCase` for namespaces, traits, abstract classes, exception classes, unions, and enums, and `UPPER_SNAKE_CASE` for union variants and enum members. A concrete class or struct can be either `PascalCase` or `UPPER_SNAKE_CASE`: the standard library uses `UPPER_SNAKE_CASE` for a type that has an abstract alternative you would normally program against (`LIST`, `MAP`, `SET`), and `PascalCase` for one that doesn't (`StringBuilder`, `Regex`). The examples on this site use `PascalCase` (`Order`, `Point`). ghūl keywords are lowercase.
 
-An identifier can be written in any script. A letter starts one, and a letter, a digit, a combining mark or a connecting punctuation mark continues one. The compiler reports a format character inside an identifier - a zero-width joiner, a bidirectional control - as an error, because such a character renders as nothing and a name that contains one reads as a name it is not. The compiler accepts characters from the basic multilingual plane only: a character above that plane is written as a surrogate pair, and the compiler reads a surrogate pair as two characters.
+An identifier can be written in any script. An identifier starts with a letter, and each character after that is a letter, a digit, a combining mark or a connecting punctuation mark. The compiler reports a format character inside an identifier - a zero-width joiner, a bidirectional control - as an error, because such a character renders as nothing, and a name that contains one looks like a different name. The compiler accepts characters from the basic multilingual plane only: a character above that plane is written as a surrogate pair, and the compiler reads a surrogate pair as two characters.
 
-A letter is never a symbol, so no character is both an identifier character and an [operator](/definitions.html#operators) character. `×` is an operator and `naïve` is a name.
+A letter is never a symbol, so a character can't be both an identifier character and an [operator](/definitions.html#operators) character. `×` is an operator and `naïve` is a name.
 
-The compiler checks the conventions above with Unicode case. A character that has an upper-case and a lower-case form is checked for its kind whatever script it is in, so `ТИП` is a concrete class and `μέγεθος` is a property. The compiler doesn't check the case of a character with neither form, so a name written entirely in a script that has no case - Chinese, Japanese, Arabic, Hebrew - is correct for any kind.
+The compiler checks the conventions above with Unicode case. The compiler checks any character that has an upper-case and a lower-case form, whatever script it is in, so `ТИП` is a concrete class and `μέγεθος` is a property. The compiler doesn't check the case of a character with neither form, so a name written entirely in a script that has no case - Chinese, Japanese, Arabic, Hebrew - is correct for any kind.
 
 <GhulExample name="language-basics-identifiers" />
 
@@ -21,7 +21,7 @@ ghūl relies on keywords for block structure where other languages use braces or
 <GhulExample name="language-basics-1" />
 
 ### expressions and statements
-Expressions in ghūl are constructs that return a value, while statements perform actions. All expressions can be used where statements are allowed, and most statements can be used as expressions. In a function or method body the last statement is the value the body returns, whenever the type of that statement is assignable to the declared return type. See [expression oriented programming](/expression-oriented-programming.html) for the forms working together.
+Expressions in ghūl are constructs that return a value, while statements perform actions. All expressions can be used where statements are allowed, and most statements can be used as expressions. In a function or method body, the value of the last statement is the value the body returns, if the type of that statement is assignable to the declared return type. See [expression oriented programming](/expression-oriented-programming.html) for examples of these forms used together.
 
 <GhulExample name="language-basics-2" />
 
@@ -65,11 +65,11 @@ ghūl provides the following primitive data types:
 <GhulExample name="language-basics-7" />
 These types are used to represent basic values in ghūl programs.
 
-`bigint` is an integer with no fixed width, so it never overflows. It is .NET's `System.Numerics.BigInteger` under a built-in name. A literal with an `n` suffix is a `bigint`, and a value of another integer type converts to one with `bigint(...)`:
+`bigint` is an integer with no fixed width, so it never overflows. It is .NET's `System.Numerics.BigInteger` under a built-in name. A literal with an `n` suffix is a `bigint`, and you can convert a value of another integer type to one with `bigint(...)`:
 
 <GhulExample name="language-basics-31" />
 
-An `int` or `long` operand widens to `bigint` in arithmetic and ordering, so `total * 2` is a `bigint` where `total` is one. `==` doesn't widen: compare with `2n`, not `2`.
+An `int` or `long` operand widens to `bigint` in arithmetic and ordering, so `total * 2` is a `bigint` if `total` is one. `==` doesn't widen: compare with `2n`, not `2`.
 
 `complex` is a complex number with `double` parts. It is .NET's `System.Numerics.Complex` under a built-in name. A literal with an `r` suffix is a real number and one with a `j` suffix an imaginary one, so `3r + 4j` is a `complex`. An `int`, `long`, `single` or `double` operand widens to `complex`, and `complex(x)` makes one from a real number:
 
@@ -77,11 +77,11 @@ An `int` or `long` operand widens to `bigint` in arithmetic and ordering, so `to
 
 ### lists and arrays
 
-A list of `E` is written `E[]`: anything with a `count` and a read-only indexer. An array is a list with a fixed size, and its type is written `ARRAY[E]`. Write `E[]` wherever a value is only read, such as a parameter, a field or a return type, and `ARRAY[E]` where the value must be an array, such as for a .NET method that takes or returns one:
+A list of `E` is written `E[]`: anything with a `count` and a read-only indexer. An array is a list with a fixed size, and its type is written `ARRAY[E]`. Write `E[]` wherever a value is only read, such as a parameter, a field or a return type, and `ARRAY[E]` where you need an array, such as for a .NET method that takes or returns one:
 
 <GhulExample name="language-basics-8" />
 
-An iterable of `E` is written `E{}`: anything a `for` loop can step through, producing its elements as a sequence. Lists, arrays, sets and maps are iterables, and so is the lazy sequence that `map` or `filter` returns, which computes nothing until something reads it. Write `E{}` where a value is only looped over or passed through a [pipeline](/runtime-library#how-a-pipeline-runs).
+An iterable of `E` is written `E{}`: anything a `for` loop can step through, producing its elements as a sequence. Lists, arrays, sets and maps are iterables, and so is the lazy sequence that `map` or `filter` returns, which doesn't compute anything until something reads it. Write `E{}` where a value is only looped over or passed through a [pipeline](/runtime-library#how-a-pipeline-runs).
 
 An [array literal](/expressions.html#array) builds an array:
 
@@ -96,17 +96,17 @@ Indexing with a range takes a slice rather than a single element. `..` excludes 
 
 A slice is a view onto the source, not a copy. Arrays, strings and lists can all be sliced; slicing a string gives back a string.
 
-An array can't be assigned to. Where a table of fixed length is assigned by index, `VECTOR` builds one that can be, from a sequence to copy or at the end of a pipeline with its length as the argument, reading only that many elements. A `VECTOR[E]` is an `E[]`, so it can be passed where a list is expected. Use it only for a table of fixed length assigned by index, and a `LIST` otherwise:
+You can't assign to an array. For a table of fixed length that you assign by index, use `VECTOR`. Build one from a sequence to copy, or put `VECTOR` at the end of a pipeline with the length as its argument, and it reads only that many elements. A `VECTOR[E]` is an `E[]`, so you can pass it where a list is expected. Use it only for a table of fixed length assigned by index, and a `LIST` otherwise:
 
 <GhulExample name="language-basics-vector" />
 
 ### multidimensional arrays
 
-A two-dimensional array of `E` is written `E[,]`, and a three-dimensional one `E[,,]`. A matrix literal writes an `E[,]` directly: inside one pair of brackets, `;` ends a row. Every row must have the same length, and the element type comes from the elements, as it does for a list literal. Over several lines, write one row on each line:
+A two-dimensional array of `E` is written `E[,]`, and a three-dimensional one `E[,,]`. You can write an `E[,]` directly as a matrix literal: inside one pair of brackets, `;` ends a row. Every row must have the same length, and the element type comes from the elements, as it does for a list literal. Over several lines, write one row on each line:
 
 <GhulExample name="language-basics-matrix-literal" />
 
-An array literal of rows also builds an `E[,]` where the context expects one, such as from a type annotation, a parameter or a return type. Again, every row must have the same length. An element is read with one index per dimension:
+An array literal of rows also builds an `E[,]` when the context expects one, such as from a type annotation, a parameter or a return type. Again, every row must have the same length. Read an element with one index per dimension:
 
 <GhulExample name="language-basics-38" />
 
@@ -116,11 +116,11 @@ An `E[,]` is a list of its rows. Iterating it gives each row, and indexing it wi
 
 <GhulExample name="language-basics-39" />
 
-`E[,]` and `E[,,]` are read-only. `MATRIX` builds a mutable one, which `m[i, j] = v` assigns to. `MATRIX` takes the rows (or planes) to copy, or it can be the end of a pipeline with the extents as its arguments. It fills the array row by row, reading only as many elements as it needs:
+`E[,]` and `E[,,]` are read-only. `MATRIX` builds a mutable one, which you can assign to with `m[i, j] = v`. Pass `MATRIX` the rows (or planes) to copy, or put it at the end of a pipeline with the extents as its arguments. It fills the array row by row, reading only as many elements as it needs:
 
 <GhulExample name="language-basics-40" />
 
-Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`) for one that is assigned through. A `MATRIX_2[E]` can be passed where an `E[,]` is expected. `ARRAY_2` and `ARRAY_3` build read-only arrays and take the same arguments as `MATRIX`:
+Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`) for one you assign to. You can pass a `MATRIX_2[E]` where an `E[,]` is expected. `ARRAY_2` and `ARRAY_3` build read-only arrays and take the same arguments as `MATRIX`:
 
 <GhulExample name="language-basics-41" />
 
@@ -128,14 +128,14 @@ Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`)
 
 <GhulExample name="language-basics-columns" />
 
-A .NET multidimensional array is a different type. A .NET member whose signature has one, such as a method taking a C# `int[,]`, can't be used from ghūl.
+A .NET multidimensional array is a different type. You can't use a .NET member whose signature includes one, such as a method taking a C# `int[,]`, from ghūl.
 
 ### tuples
 Tuples in ghūl are lightweight, immutable data structures that can hold a fixed number of elements of different types. Tuple types use parentheses `(` `)`, with elements separated by commas. Tuple literals are similarly constructed with `(` `)` and comma delimited elements. Tuples compare by structural equality: two tuples are equal when their corresponding elements are.
 
 <GhulExample name="language-basics-11" />
 
-Compare tuples with `=~`. The `==` operator is rejected on a tuple, as it is on any struct, because it would compare the value's bytes rather than its elements:
+Compare tuples with `=~`. The compiler rejects `==` on a tuple, as it does on any struct, because it would compare the value's bytes rather than its elements:
 
 <GhulExample name="language-basics-35" />
 
@@ -157,29 +157,29 @@ A type followed by `?` is an **optional** type: a value of `T?` can be present o
 
 <GhulExample name="language-basics-15" />
 
-The postfix `?` operator tests whether an optional has a value. A plain `if x?` narrows `x` to its non-optional form inside the branch, so the value reads directly:
+The postfix `?` operator tests whether an optional has a value. A plain `if x?` narrows `x` to its non-optional form inside the branch, so you can use the value directly:
 
 <GhulExample name="language-basics-16" />
 
-A non-optional type never holds the absent case, so a `T?` is not assignable to a `T`. The compiler rejects it rather than warning:
+A non-optional value can't be absent, so you can't assign a `T?` to a `T`. The compiler reports this as an error, not a warning:
 
 <GhulExample name="language-basics-18" />
 
-To pass a `T?` where a `T` is wanted, make the value present first: narrow it with `if x?` or `if let` (see [control flow](/control-flow.html#if-let)), assert it with `x!` (which throws when absent), or supply a fallback with `x ?? other`. Optional types work for reference types, value types, and type parameters that could be either, and a type with `has_value` and `value` properties is treated as optional too. The [optional types](/optional-types) page covers all of these, the `??` and `?.` operators, and the warnings the compiler reports on optional handling.
+To pass a `T?` where a `T` is expected, make the value present first: narrow it with `if x?` or `if let` (see [control flow](/control-flow.html#if-let)), assert it with `x!` (which throws when absent), or supply a fallback with `x ?? other`. Optional types work for reference types, value types, and type parameters that could be either, and a type with `has_value` and `value` properties is treated as optional too. The [optional types](/optional-types) page covers all of these, the `??` and `?.` operators, and the warnings the compiler reports on optional handling.
 
 ### type conversions
 
-A scalar converts implicitly to a wider one: `int` widens to `long`, `single` and `double`, `long` to `single` and `double`, `single` to `double`, `int` and `long` to `bigint`, and each of them to `complex`. It widens at an arithmetic or ordering operator, which works in the wider of its operand types; at a call argument; in a typed slot, such as `let x: double = 1`, an assignment or a `return`; and where the arms of an `if` or a `case`, or the elements of an array literal, meet. `decimal`, the unsigned types and the small integer types never widen. Where two results are reachable, the narrower one wins, so `long * single` is a `single`. `%` widens between `int` and `long`, and shifts and the bitwise operators never widen:
+A scalar converts implicitly to a wider one: `int` widens to `long`, `single` and `double`, `long` to `single` and `double`, `single` to `double`, `int` and `long` to `bigint`, and each of them to `complex`. It widens at an arithmetic or ordering operator, which works in the wider of its operand types; at a call argument; in a typed slot, such as `let x: double = 1`, an assignment or a `return`; and where the arms of an `if` or a `case`, or the elements of an array literal, meet. `decimal`, the unsigned types and the small integer types never widen. When the operands could widen to either of two types, the compiler picks the narrower one, so `long * single` is a `single`. `%` widens between `int` and `long`, and shifts and the bitwise operators never widen:
 
 <GhulExample name="language-basics-widening" />
 
-Equality doesn't widen. Ordering compares magnitudes, so it widens; `==` compares representation, so its operand types must already match. To compare an `int` with a `double` by value, convert one of them first, as in `double(n) == d`. Any other mixed operands, such as a `decimal` and an `int`, are rejected and need an explicit cast.
+Equality doesn't widen. Ordering compares magnitudes, so it widens; `==` compares representation, so its operand types must already match. To compare an `int` with a `double` by value, convert one of them first, as in `double(n) == d`. The compiler rejects any other mixed operands, such as a `decimal` and an `int`; convert one of them with an explicit cast.
 
 Upcasting is implicit: an instance of a class or trait converts to any of its ancestor types.
 
 <GhulExample name="language-basics-20" />
 
-A scalar type is also a constructor from any other scalar, converting exactly as a cast to it does: `double(n)` is `cast double(n)`, and `int(x)` truncates as `cast int(x)` does. Where the context already fixes the type, `_(n)` converts to it. The source has to be a scalar, so `int("42")` is not a parse:
+A scalar type is also a constructor from any other scalar, converting exactly as a cast to it does: `double(n)` is `cast double(n)`, and `int(x)` truncates as `cast int(x)` does. If the context already fixes the type, `_(n)` converts to it. These constructors accept only a scalar, so `int("42")` doesn't parse the string:
 
 <GhulExample name="language-basics-scalar-constructors" />
 
@@ -214,20 +214,20 @@ Literal expressions represent fixed values of a specific type.
 
 <GhulExample name="language-basics-23" />
 
-An integer literal can be written in hexadecimal with a `0x` prefix, and can end with a suffix that picks its type: `123L` is a `long`, `0ub` is a `ubyte`, `65c` is a `char`. The digits are read first and as far as they go, so in a hex literal `b` and `c` are digits rather than suffixes. A backtick separates a suffix that would otherwise be read as a digit:
+An integer literal can be written in hexadecimal with a `0x` prefix, and can end with a suffix that sets its type: `123L` is a `long`, `0ub` is a `ubyte`, `65c` is a `char`. The compiler reads the digits first, as far as they go, so in a hex literal `b` and `c` are digits rather than suffixes. A backtick separates a suffix that would otherwise be read as a digit:
 
 <GhulExample name="language-basics-33" />
 
-In a string or character literal, `\u` followed by exactly four hex digits writes a character by its code. A character above `U+FFFF` is written as its two surrogate halves:
+In a string or character literal, you can write a character by its code with `\u` followed by exactly four hex digits. A character above `U+FFFF` is written as its two surrogate halves:
 
 <GhulExample name="language-basics-32" />
 
 A run of octal digits after a `\` is the older way to write a character code. It still works, but the compiler reports a `deprecated-octal-escape` warning. Write `\u` instead.
 
 ## string interpolation
-A string literal can interpolate expressions: `{` starts an expression and `}` ends it, and the value of the expression is written into the string in its place. There is no `+` operator on `string`, so interpolation is also how strings are joined.
+A string literal can interpolate expressions: `{` starts an expression and `}` ends it, and the value of the expression is written into the string in its place. `string` doesn't have a `+` operator, so you also use interpolation to join strings.
 
-How a value is written depends on its type. A string, a number or an enum member is written as .NET writes it, and so is any value whose type declares its own `to_string`. A `bool` is written `true` or `false`. An optional value is written as the value it holds, or as `null` when it doesn't hold a value. Any other value, such as an array, a list, a tuple, or a struct or class with no `to_string` of its own, is written by the runtime's `$` function: a sequence as its elements in brackets, a tuple as its parts, and a record as its type and members:
+How a value is written depends on its type. A string, a number or an enum member is written as .NET writes it, and so is any value whose type declares its own `to_string`. A `bool` is written `true` or `false`. An optional value is written as the value it holds, or as `null` when it doesn't hold a value. Any other value, such as an array, a list, a tuple, or a struct or class that doesn't declare `to_string`, is written by the runtime's `$` function: a sequence as its elements in brackets, a tuple as its parts, and a record as its type and members:
 
 <GhulExample name="language-basics-37" />
 
@@ -242,7 +242,7 @@ A format or an alignment after the expression, as in `{value:F2}` or `{value,6}`
 
 <GhulExample name="language-basics-26" />
 
-On .NET, strings compare by the rules of the machine's current culture, as `String.CompareTo` does. The WebAssembly and native targets behave as a .NET program configured for invariant globalization, which compares strings by their UTF-16 code units: upper case sorts before lower case and punctuation by its code, so `"Zebra" < "apple"` is true. A .NET program gets that same order, whatever machine it runs on, by setting `<InvariantGlobalization>true</InvariantGlobalization>` in its project. To compare by code unit in any program, call `string.compare_ordinal(a, b)`.
+On .NET, strings compare by the rules of the machine's current culture, as `String.CompareTo` does. The WebAssembly and native targets behave as a .NET program configured for invariant globalization, which compares strings by their UTF-16 code units: upper case sorts before lower case and punctuation by its code, so `"Zebra" < "apple"` is true. To get the same order in a .NET program on any machine, set `<InvariantGlobalization>true</InvariantGlobalization>` in its project. To compare by code unit in any program, call `string.compare_ordinal(a, b)`.
 
 ### bitwise and shift operators
 

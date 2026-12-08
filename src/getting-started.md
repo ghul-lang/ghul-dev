@@ -42,36 +42,36 @@ Build the program and run it. It prints `hello`{:text}:
 ghul run
 ```
 
-[with the ghul command](#with-the-ghul-command) says what the first build fetches, and which target the project builds for.
+[with the ghul command](#with-the-ghul-command) describes what `ghul`{:sh} fetches the first time it builds, and which target it builds for.
 
 ## in the browser
 
-The [ghūl playground](https://ghul.dev/playground/) compiles and runs ghūl in your browser, with live errors, completion and hover as you type. You don't need to install anything. It is what runs the editable examples on this site, and its own menu offers complete programs to start from.
+The [ghūl playground](https://ghul.dev/playground/) compiles and runs ghūl in your browser, with live errors, completion and hover as you type. You don't need to install anything. The editable examples on this site run in it, and its menu has complete programs you can start from.
 
-The [online REPL](https://ghul.dev/repl/) runs ghūl a submission at a time instead: each one runs as soon as it is complete, and what it defines stays available to the next.
+The [online REPL](https://ghul.dev/repl/) runs ghūl one submission at a time: it runs each submission as soon as you finish typing it, and later submissions can use anything an earlier one defined.
 
 ## in a Codespace
 
-The [ghūl scratchpad](https://github.com/ghul-lang/ghul-scratchpad) is a minimal one-file project: open it in a GitHub Codespace and it arrives with the .NET SDK, the compiler and the language extension ready to go. Paste any example from this site into `main.ghul`{:text} and `dotnet run`{:sh}. This needs only a GitHub account.
+The [ghūl scratchpad](https://github.com/ghul-lang/ghul-scratchpad) is a minimal one-file project. When you open it in a GitHub Codespace, the .NET SDK, the compiler and the language extension are already installed. Paste any example from this site into `main.ghul`{:text} and run `dotnet run`{:sh}. You only need a GitHub account.
 
 The [examples repository](https://github.com/ghul-lang/ghul-examples) works the same way, with fuller, runnable examples organized by topic.
 
-Both repositories are configured as [dev containers](https://containers.dev), so the same ready-made environment also opens in VS Code with the Dev Containers extension, or in any other tool that supports them.
+Both repositories are configured as [dev containers](https://containers.dev), so you can also open the same environment in VS Code with the Dev Containers extension, or in any other tool that supports dev containers.
 
 ## which target a program needs
 
-Where a program has to run, and what it has to use, determine its target:
+Choose a target according to where you want the program to run, and what you want it to use:
 
-| the program has to | target | command |
+| if you want the program to | target | command |
 | --- | --- | --- |
 | run on Linux, x64 or arm64, as one executable with nothing else installed | [native](/native) | `ghul build`{:sh} |
 | run in a browser, or under Node.js | [WebAssembly](/webassembly) | `ghul build`{:sh} |
 | run on macOS or Windows | .NET, or WebAssembly under Node.js | `dotnet build`{:sh} or `ghul build`{:sh} |
 | use .NET libraries or NuGet packages, or be a library that C# and other .NET languages can call | [.NET](/dotnet-integration) | `dotnet build`{:sh} or `ghul build`{:sh} |
 
-A program that has to run in more than one of these places can be built for each of them. A project the `ghul`{:sh} command builds lists its targets, and `ghul run --target wasm`{:sh} builds and runs the same program for another one.
+You can build the same program for more than one target. List the targets in the project's `ghul-project.json`{:text} (`ghul new`{:sh} writes a default list), and `ghul`{:sh} builds for the first one it can. `ghul run --target wasm`{:sh} builds and runs the program for a different target.
 
-The native and WebAssembly targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. It builds the compiler and runs nearly all the [Rosetta Code](/rosetta/) solutions on this site. It has no HTTP, XML or culture-aware formatting, and neither target compiles `decimal`{:text}. A native program calls C, and a WebAssembly program calls JavaScript, through `@extern`{:text} declarations; the JavaScript functions available are the ones the script that loads the program supplies. [WebAssembly](/webassembly#differences-from-net) and [native executables](/native#differences-from-net) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
+The native and WebAssembly targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. The compiler itself is built on it, and so are nearly all the [Rosetta Code](/rosetta/) solutions on this site. It doesn't support HTTP, XML or culture-aware formatting, and the compiler doesn't support `decimal`{:text} on either target. Native programs can call C functions, and WebAssembly programs can call JavaScript functions, through `@extern`{:text} declarations. A WebAssembly program can call only the JavaScript functions that the script loading it provides. [WebAssembly](/webassembly#differences-from-net) and [native executables](/native#differences-from-net) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
 
 ## on your own machine
 
@@ -79,15 +79,15 @@ There are two ways to work locally. The `ghul`{:sh} command builds for all three
 
 ### with the ghul command
 
-[install](#install) gives the command that installs `ghul`{:sh} on each platform, and the commands that create and run a first project.
+[install](#install) shows how to install `ghul`{:sh} on each platform, and how to create and run your first project.
 
-On Linux the project builds a [native executable](/native), and its first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows it builds a [WebAssembly](/webassembly) program, and its first build fetches the compiler, ghūl's libraries and a Node.js to run the program if the machine has none. `ghul new --target wasm`{:sh} makes a WebAssembly project on Linux too. Where .NET is installed, `ghul new --target dotnet`{:sh} makes one that builds a .NET program. On any other machine, an Intel Mac among them, you can install `ghul`{:sh} as a .NET tool, as the [next section](#with-the-net-sdk) shows.
+On Linux, `ghul new`{:sh} makes a project that builds a [native executable](/native), and the first build fetches the compiler, ghūl's libraries and the native linker. On macOS and Windows, it makes a [WebAssembly](/webassembly) project, and the first build fetches the compiler, ghūl's libraries and, if the machine doesn't already have a suitable one, Node.js to run the program. To make a WebAssembly project on Linux, run `ghul new --target wasm`{:sh}. If .NET is installed, `ghul new --target dotnet`{:sh} makes a .NET project. On any other machine, an Intel Mac among them, you can install `ghul`{:sh} as a .NET tool, as the [next section](#with-the-net-sdk) shows.
 
 ### with the .NET SDK
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and an editor, and get some ghūl code to start from: clone the scratchpad or the examples repository above, or start a project of your own from the [repository template](https://github.com/ghul-lang/ghul-repository-template). The compiler is pinned in each repository as a local .NET tool, so it arrives with the code: `dotnet tool restore`{:sh} fetches it. A ghūl project is a `.ghulproj`{:text} file built with `dotnet build`{:sh}.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and an editor, and get some ghūl code to start from: clone the scratchpad or the examples repository above, or start a project of your own from the [repository template](https://github.com/ghul-lang/ghul-repository-template). Each repository pins the compiler as a local .NET tool; run `dotnet tool restore`{:sh} to fetch it. A ghūl .NET SDK project is a `.ghulproj`{:text} file, and you build it with `dotnet build`{:sh}.
 
-With the SDK, the `ghul`{:sh} command installs as a .NET tool instead. It runs a single `.ghul`{:text} file directly, or starts an interactive session, as [scripts, the REPL and notebooks](/scripts-and-repl) describes:
+With the SDK installed, you can install the `ghul`{:sh} command as a .NET tool instead. It runs a single `.ghul`{:text} file directly, or starts an interactive session, as [scripts, the REPL and notebooks](/scripts-and-repl) describes:
 
 ```sh
 dotnet tool install -g ghul.cli
@@ -101,7 +101,7 @@ When you first open a project you'll see "loading" on hover and completion, and 
 :::
 
 ::: tip ligatures
-ghūl reads best in a font with programming ligatures, which draw operators such as `=~`, `=>` and `|>` as single glyphs. Set the editor font to one that provides them, such as [Fira Code](https://github.com/tonsky/FiraCode), and turn ligatures on:
+ghūl code is easier to read in a font with programming ligatures, which display operators such as `=~`, `=>` and `|>` as single glyphs. Set the editor font to one that provides them, such as [Fira Code](https://github.com/tonsky/FiraCode), and turn ligatures on:
 
 ```json
 "editor.fontFamily": "Fira Code",

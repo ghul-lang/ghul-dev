@@ -51,8 +51,8 @@ inside `syntax/process/`{:text} and `semantic/`{:text}.
 
 The tokenizer in `lexical/`{:text} reads source text a character at a time
 and produces a sequence of `TOKEN` values. Whitespace and comments are
-discarded; tokens know their kind (identifier, keyword, operator, string
-literal, …), their text and their source location.
+discarded. Each token records its kind (identifier, keyword, operator,
+string literal, …), its text and its source location.
 
 The parser in `syntax/parsers/`{:text} is a hand-written recursive-descent
 parser. Each grammar production has its own parser class implementing a
@@ -72,7 +72,7 @@ The output of the parser is a tree of `Node` subclasses defined in
 - **Type expressions** - types as they appear written in source, before
   the semantic layer turns them into the type objects described below.
 
-Every node knows the source location it came from, and the tree is the
+Every node records the source location it came from, and the tree is the
 single shared data structure that the rest of the compiler walks.
 
 ## passes over the syntax tree
@@ -105,18 +105,18 @@ The full pass list, in the order `COMPILER` runs them:
 | `resolve-type-expressions`{:text}     | Turns type annotations in declarations, signatures, and in expression-position uses like `cast`, `isa`, `typeof` and `_` into the semantic `Type` objects later passes use. |
 | `resolve-ancestors`{:text}            | Attaches base classes, trait parents and default ancestors to classes, traits, structs, unions and enums, and validates the inheritance constraints. |
 | `synthesize-class-equality`{:text}   | Settles the `=~` and `get_hash_code` synthesized for an `@equality()` class once its ancestors are known: the class joins a synthesized base's operator, and keeps an equality it inherits from elsewhere instead of its own. |
-| `synthesize-iterator-reset`{:text}   | A type implementing `Collections.Iterator[T]` that declares no `reset` gets a synthesized one that throws `Ghul.NotSupportedException`. |
+| `synthesize-iterator-reset`{:text}   | Synthesizes a `reset` that throws `Ghul.NotSupportedException` for each type that implements `Collections.Iterator[T]` but doesn't declare one. |
 | `resolve-explicit-types`{:text}       | Registers each variable's, property's and parameter's declared type on its symbol, so the declared type is available to constrain inference later. |
 | `check-type-argument-bounds`{:text}   | Checks each type argument written in a type-expression position against its type parameter's declared bound. |
 | `resolve-overrides`{:text}            | Pulls inherited symbols down into each container type's scope; for every method whose signature matches an ancestor's virtual or abstract method, records the override link and checks the override is consistent. Reports duplicate top-level functions. |
 | `definition-virtuality`{:text}        | Editor-only: reports each declaration's place in the dispatch hierarchy as an inlay hint. |
-| `register-source-intrinsics`{:text}   | Registers an intrinsic handler for each built-in operator the compilation itself declares in source, so the runtime library can be built. |
+| `register-source-intrinsics`{:text}   | Registers an intrinsic handler for each built-in operator declared in the source being compiled, so the runtime library can be built. |
 | `record-type-argument-uses`{:text}    | For every closure body, records which of the enclosing scope's generic type parameters the body references, so the closure frame can plumb them through at runtime. |
 | `mark-boxed-locals`{:text}            | Marks `let mut` locals (and parameters) that are both captured by an anonymous function and reassigned, so the IL pass wraps them in a `Ghul.Box[T]` cell shared between the enclosing scope and every capturer. |
 | `compile-expressions`{:text}          | The largest pass. Walks every expression in every function body, working out its type, resolving operator and method overloads, running type inference, applying flow-sensitive narrowing, and producing IR values that describe what the IL should look like. |
 | `infer-effects`{:text}                | Re-walks every body with resolved types, solves which members each function can read and write, and judges every use of a flow-narrowed value against the calls recorded across its narrowing. |
 | `verify-compile-state`{:text}        | Checks that the state `compile-expressions`{:text} left is complete before `generate-il`{:text} reads it: every type settled, and every function literal's argument and return types known. A gap is reported as an internal error. |
-| `select-entry-point`{:text}          | Chooses the program's entry point from the candidates the project declares - an `@entry` function, the function `--entry` names, a function named `entry`, or a file's top-level statements - and reports an entry function of the wrong shape. |
+| `select-entry-point`{:text}          | Chooses the program's entry point from the candidates - an `@entry` function, the function named by `--entry`, a function named `entry`, or a file's top-level statements - and reports an entry function of the wrong shape. |
 | `generate-il`{:text}                  | Walks the syntax tree one last time and writes the assembly, encoding the IR values produced by `compile-expressions`{:text}. |
 
 Whether each pass actually runs depends on the build flags. A plain syntax
@@ -189,8 +189,8 @@ resolution.
 Processes the `use` declarations that appear in each `namespace` block.
 `use` resolution runs in two rounds, and this first one binds imports of
 namespaces and types - the only symbols that exist yet - attaching each
-result to the namespace's scope, so short type names are findable by the
-namespace-scope lookups that subsequent passes perform.
+result to the namespace's scope, so the namespace-scope lookups in later
+passes can find types by their short names.
 
 Identifier resolution inside expressions and function bodies - looking up
 a local, a parameter, a field, or a member access - is deferred to
@@ -208,9 +208,9 @@ sits relative to its target.
 While declaring each function the pass scans its body for `yield` and
 `await` expressions and classifies the function accordingly: plain,
 generator (returns `T{}`, `Iterator[T]` or `Ghul.Pipes.Pipe[T]` and contains `yield`), or
-asynchronous (contains `await`). The classification is what later tells
-the IL pass to emit a generator or async state machine for the function
-instead of a straight method body.
+asynchronous (contains `await`). The IL pass later uses this
+classification to decide whether to emit a generator or async state
+machine for the function rather than a straight method body.
 
 ### `resolve-member-uses`{:text}
 
@@ -246,7 +246,7 @@ compiler has to *infer* at a call site are produced later, in
 Attaches each container type to the types it inherits from: a class to its
 declared base class and traits, a trait to its parent traits, a struct to
 the traits it implements, a union variant to its enclosing union (with
-the union's generic arguments threaded through). Where no ancestor is
+the union's generic arguments threaded through). If no ancestor is
 declared, the pass injects the default one - `Object` for classes, traits
 and unions, `VALUE_TYPE` for structs, `ENUM_TYPE` for enums.
 
@@ -263,7 +263,7 @@ happens in `resolve-overrides`{:text}.
 For every variable, property, parameter or function return whose type is
 written out, attaches the resolved `Type` to the corresponding symbol.
 By the time `compile-expressions`{:text} runs, every explicitly-typed
-symbol already knows its declared type, and that declared type becomes
+symbol already has its declared type attached, and that declared type becomes
 one of the constraints that bidirectional inference uses for the
 unannotated parts of the same expression. The pass also performs a few
 annotation-only checks (field and property types can't be `ref`
@@ -294,10 +294,10 @@ that later lookups against a derived class find the members it inherits.
 Second, for every method whose signature matches a virtual or abstract
 method on an ancestor, the pass records the override link and checks the
 override is consistent: covariant return type, matching IL name, no
-override of a non-virtual member, and so on. ghūl has no `override`
-keyword - whether a method overrides its ancestor is determined by
-signature match, not by source annotation - so this pass is where the
-override relationship is established. It also reports a handful of
+override of a non-virtual member, and so on. ghūl doesn't have an
+`override` keyword: the compiler decides whether a method overrides its
+ancestor by matching signatures, so this pass is where the override
+relationship is established. It also reports a handful of
 related conditions: ineffective override of a trait default, a static
 method accidentally hiding an instance method, a method whose signature
 narrows an ancestor's argument types just enough to miss the override.
@@ -310,17 +310,18 @@ top-level functions whose signatures cannot be told apart.
 An editor-only pass. For each declared method and property it reports,
 as an inlay hint, what the compiler now knows about the declaration's
 place in the dispatch hierarchy: whether it overrides, is overridden, or
-dispatches statically. ghūl writes none of this in source - there is no
-`virtual`, `override`, `sealed` or `final` keyword - so the hints save a
-reader reconstructing the answer from the rest of the program.
+dispatches statically. None of this is written in source, because ghūl
+doesn't have `virtual`, `override`, `sealed` or `final` keywords, so the
+hints save the reader from working the answer out from the rest of the
+program.
 
 ### `register-source-intrinsics`{:text}
 
 The built-in operators are declared as ordinary ghūl source in the
-runtime library and marked as intrinsics; compiling any other project,
-the compiler reads them from the runtime assembly's metadata. This pass
-covers the one project that cannot do that - the runtime library itself -
-by registering an intrinsic handler for each such declaration found in
+runtime library and marked as intrinsics. When the compiler compiles any
+other project, it reads them from the runtime assembly's metadata. This
+pass handles the one project where that isn't possible - the runtime
+library itself - by registering an intrinsic handler for each such declaration found in
 the source being compiled.
 
 ### `record-type-argument-uses`{:text}
@@ -368,8 +369,8 @@ body and:
 
 Inference inside this pass is bidirectional: information flows up from
 inner expressions, and back down from contexts that constrain what an
-expression's type can be. Every signature that can be seen outside a
-body is written out: a function written with no types is a nested
+expression's type can be. ghūl requires every signature that can be seen
+outside a body to be written out: a function written with no types is a nested
 function of a file's top-level statements. So inference is confined to
 function bodies and never changes anything visible from outside the body.
 
@@ -382,13 +383,13 @@ at all - and then solves those facts across the whole program's call
 graph, overrides and invoked function values included, so that for any
 call the compiler can answer which members it might write.
 
-The answers feed the *reliance judge*. Narrowing treats calls
-optimistically: a call drops no facts, but each call that could store is
-recorded against the facts live across it, and every later use that
+The answers feed the *reliance judge*. The compiler narrows
+optimistically: a call doesn't discard any narrowing facts, but each call
+that could store is recorded against the facts live across it, and every later use that
 relies on a fact is judged here, against what the recorded calls can
-actually write. A use the solve cannot prove safe is reported at the use
-site. The same pass verifies `pure` declarations whose bodies the
-earlier walk could not settle on its own.
+actually write. If the solver can't prove a use safe, the compiler
+reports it at the use site. The same pass verifies `pure` declarations
+whose bodies the earlier walk could not settle.
 
 ### `generate-il`{:text}
 
@@ -404,17 +405,17 @@ symbols and types, so the emitted assembly doesn't depend on how the
 compiler would display those things to a reader.
 
 Some metadata tables are stored as runs: a type points at the first of its
-members, and the run ends where the next type's begins. Those runs are not
-validated when an assembly loads, so a type written with more members than
-it was counted for still loads, with the surplus attached to the following
-type. The emitter therefore numbers every row in one pass and writes the
-rows in a second, both replaying a single recorded sequence rather than
-each working the order out for itself.
+members, and the run ends where the next type's begins. The .NET runtime
+doesn't validate those runs when it loads an assembly, so a type written
+with more members than it was counted for still loads, with the surplus
+attached to the following type. The emitter therefore numbers every row in
+one pass and writes the rows in a second, and both passes follow the same
+recorded sequence rather than each working out the order separately.
 
 Emission is deterministic: the module version id is a hash of the content
 rather than a fresh value, and the build doesn't record its time. Two
-builds of the same source produce the same bytes, which is what lets the
-bootstrap compare assemblies directly.
+builds of the same source produce the same bytes, so the bootstrap can
+compare assemblies directly.
 
 ## the main data structures
 
@@ -424,7 +425,7 @@ A handful of data structures are visible across most of the passes.
 
 The output of the parser and the working medium of every subsequent pass.
 Each `Node` subclass models one piece of syntax (a class definition, an
-`if` statement, a method call) and knows the source location it came
+`if` statement, a method call) and records the source location it came
 from. As later passes work, they attach additional information to the
 nodes: an identifier use gets a reference to the symbol it refers to, an
 expression gets its inferred type, and the IL pass attaches IR values
@@ -493,9 +494,9 @@ the method body being built.
 
 Errors, warnings and informational messages all flow through `Logger` in
 `logging/`{:text}, which attaches a `Source.LOCATION` to each message and
-stores them in `DIAGNOSTICS_STORE`. In analysis mode, the response to
-each edit or compile request carries the store's contents back to the
-IDE.
+stores them in `DIAGNOSTICS_STORE`. In analysis mode, the analyzer sends
+the store's contents back to the IDE in its response to each edit or
+compile request.
 
 ## type inference
 
@@ -505,17 +506,17 @@ inference never changes anything visible from outside the body it runs in. The [
 page covers what is and isn't inferred; this section is the mechanism.
 
 It is bidirectional. Bottom-up, an expression's type is computed from its
-sub-expressions. Top-down, the context the expression sits in - a typed
-`let`, an assignment, a `return`, a call argument, an `if` or `case`
-branch - pushes an expected type back down into it. Where several types
-meet, such as the branches of an `if` or the elements of a list literal,
+sub-expressions. Top-down, the compiler takes an expected type from the
+context the expression sits in - a typed `let`, an assignment, a
+`return`, a call argument, an `if` or `case` branch - and pushes it down
+into the expression. When several types meet, such as the branches of an `if` or the elements of a list literal,
 `LEAST_UPPER_BOUND_MAP` finds the most specific type compatible with all
 of them.
 
 An unknown type - a local whose type isn't settled yet, an anonymous
 function parameter, a not-yet-bound generic argument - is held by an
-`INFERRED_VARIABLE_TYPE` placeholder. As the body is walked, each use of
-the variable attaches a *constraint* to the placeholder: a member access
+`INFERRED_VARIABLE_TYPE` placeholder. As the compiler walks the body, it
+attaches a *constraint* to the placeholder for each use of the variable: a member access
 records that the type must have that member, a call records an argument
 and return shape, a `for` loop records that it must be iterable, an
 index records an indexer. These are the `MEMBER_CONSTRAINT`,
@@ -524,7 +525,8 @@ index records an indexer. These are the `MEMBER_CONSTRAINT`,
 placeholder is resolved, the accumulated constraints filter the candidate
 types, rejecting any that don't support how the variable is used.
 
-One walk of a body cannot always see enough: an anonymous function
+A single walk of a body doesn't always give the compiler enough
+information: an anonymous function
 assigned to a `let` variable is used after it is defined, and a constructor's type arguments
 can be fixed by a later call. So `compile-expressions`{:text} re-walks
 each function body. Constraints attached during a walk persist into the
@@ -601,11 +603,11 @@ what the edit changed:
   re-declared and re-resolved, and the consequences for the rest of the
   project are picked up by the next whole-project `compile`{:text}.
 
-The splice relies on a language rule doing structural work: a function's
-signature that another file can see is always written out, and inference
-never escapes a body, so a body-only edit provably cannot change anything
-another file can see.
-Where any guard on the incremental path fails, the analyzer falls back
+The splice is safe because of a language rule: ghūl requires every
+function signature that another file can see to be written out, and
+inference never escapes a body, so a body-only edit provably cannot
+change anything another file can see.
+If any guard on the incremental path fails, the analyzer falls back
 to the full rebuild, which is slower.
 
 ### batch requests and lifetime
@@ -624,18 +626,18 @@ schedules recycles during idle periods so the user rarely notices. The
 analyzer also exits of its own accord after half an hour without a
 request: a warm analyzer retains the whole symbol table, so an editor
 window left open overnight would otherwise hold hundreds of megabytes while
-answering no requests, and the cold rebuild the next request pays is the
-cheaper side of that trade. Even with the recycles, the long-lived shape
+answering no requests. Rebuilding from cold on the next request costs
+less than that. Even with the recycles, the long-lived shape
 is much cheaper than starting a fresh compiler for every request.
 
 ## bootstrap and self-hosting
 
 The ghūl compiler is *self-hosting*: it is written in ghūl and is
-compiled by an earlier version of itself. Every CI build re-bootstraps
-the compiler by compiling the source under the published version and
-then comparing the assemblies two further passes produce; the compiler
-that the publish produced should compile itself byte-for-byte
-identically. A divergence between the two is treated as a build failure.
+compiled by an earlier version of itself. On every build, CI
+re-bootstraps the compiler: it compiles the source with the published
+version, then runs two further passes and compares the assemblies they
+produce. The newly built compiler should compile itself byte-for-byte
+identically, and CI treats any difference as a build failure.
 
 The historical story of how the first version of the compiler came to
 exist, back when no ghūl compiler existed to compile it, is on the

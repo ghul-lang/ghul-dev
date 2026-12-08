@@ -32,8 +32,8 @@ operator precedence table is given [at the end](#operator-precedence).
 
 The tokenizer turns source text into a stream of tokens. Whitespace (spaces, tabs,
 carriage returns and newlines) separates tokens, and how much of it there is
-almost never matters. Where a line break does matter, [statement
-terminators](#statement-terminators) at the end of this page says how. Comments
+almost never matters. When a line break does matter, [statement
+terminators](#statement-terminators) at the end of this page describes how. Comments
 are discarded before parsing.
 
 ### comments
@@ -60,7 +60,7 @@ Digit             ::= [0-9]
 QualifiedIdentifier ::= Identifier ( "." Identifier )*
 ```
 
-A `PlainIdentifier` may not be one of the [reserved words](#reserved-words). To use
+A `PlainIdentifier` can't be one of the [reserved words](#reserved-words). To use
 a reserved word (or an operator symbol) as an ordinary identifier, prefix it with
 a backtick: `` `field ``, `` `+ ``.
 
@@ -112,11 +112,11 @@ EscapeSequence ::= "\" ( "t" | "n" | "r" | "\" | OctalDigit+ | [^#xA] )
 OctalDigit     ::= [0-7]
 ```
 
-A string literal may not span a newline. Two string literals separated only by
+A string literal can't span a newline. Two string literals separated only by
 whitespace or comments are concatenated into a single literal; the whitespace
 can include line breaks, which is how a long string is split across lines. A
 `;` between them ends the chain, so a statement that ends on a string literal
-needs a `;` where the next statement begins with one.
+needs a `;` if the next statement begins with one.
 
 Inside a string literal, `{` begins an [interpolation](#interpolated-strings) and
 `}` ends it; a literal brace is written <code v-pre>{{</code> or <code v-pre>}}</code>.
@@ -234,7 +234,7 @@ A type parameter has zero or more constraints: a *type bound* (which the actual 
 
 `PrimaryParameters` declare a class or struct's primary constructor inline. Each parameter becomes a parameter of the synthesized `init` and a synthesized field or property of the same name and declared type. A trailing modifier on a parameter overrides the default visibility - `public` for a public read-write property, `field` for a plain field, `init` to suppress field generation. A parameter named `_x` produces a private field; a body field or property declaration matching the parameter (under the same `_x`/`x` rule) replaces the synthesized member.
 
-A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. Each expression resolves with the primary parameters in scope. Primary parameters consumed by `super(...)` get no synthesized member. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit chain to the primary `init` runs before the secondary's body.
+A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. Each expression resolves with the primary parameters in scope. The compiler doesn't synthesize a member for a primary parameter that `super(...)` consumes. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit chain to the primary `init` runs before the secondary's body.
 
 ### union
 
@@ -505,7 +505,7 @@ UnaryExpression ::= Operator UnaryExpression      /* prefix operator */
 An `await E` expression is permitted only inside an
 [asynchronous function](/async-and-generators.html#asynchronous-code), one whose
 return type is `Concurrency.Future[T]` (or `Concurrency.Future`), and evaluates to the result
-of the awaited task once it completes. Used as the right-hand side of `let`, as
+of the awaited task once it completes. You can use it as the right-hand side of `let`, as
 a bare statement (`await E;`), or in any operand position.
 
 ### postfix expressions
@@ -589,8 +589,8 @@ form is accepted.
 
 ## operator precedence
 
-ghūl has no fixed list of binary operators: any [operator token](#operators) can be
-used infix. Precedence is assigned by a table of built-in operators plus a
+ghūl doesn't have a fixed list of binary operators: you can use any [operator token](#operators)
+infix. The parser assigns precedence from a table of built-in operators plus a
 first-character heuristic for everything else, so the grammar's flat
 `Expression ::= UnaryExpression ( Operator UnaryExpression )*` is disambiguated by
 the following levels, **tightest first**:
@@ -646,9 +646,9 @@ The rules that can affect code as it is written:
 
 - A line that opens with `.`, `?.` or `|>` continues the expression above it, so member chains and pipes wrap.
 - A line that opens with `(`, `[` or an operator starts a new statement. To wrap an expression, put the operator at the end of the line.
-- Two string literals separated only by whitespace join into one, across a line break too. Where a statement ends on a string literal and the next begins with one, put a `;` between them.
+- Two string literals separated only by whitespace join into one, across a line break too. If a statement ends on a string literal and the next begins with one, put a `;` between them.
 - A `return` at the end of a line takes the next line's expression as its value, unless the next line opens with a closing keyword such as `fi` or `si`.
 - In parentheses, a top-level `,` makes a tuple, and a `;` or a line break makes a [block expression](/expression-oriented-programming.html#blocks).
 - An `else` on the line after a bare `assert` is the assert's message when it is indented at least as far as the `assert`, and the `else` of the enclosing `if` otherwise.
 
-`--warn redundant-semicolon` reports a `;` written at the end of a line.
+With `--warn redundant-semicolon`, the compiler reports a `;` written at the end of a line.

@@ -1,6 +1,6 @@
 # tooling
 
-ghūl has tooling for each of its three targets. The `ghul`{:sh} command builds, runs and updates projects for all three, from a `ghul-project.json`{:text} manifest, and runs scripts and the REPL. A `.ghulproj`{:text} project is an ordinary .NET SDK project, built with `dotnet build`{:sh}, which can use NuGet packages and other .NET projects, so most of the tooling you already use for .NET applies to it directly. The sections below that name MSBuild, `dotnet`{:sh} or NuGet are about `.ghulproj`{:text} projects.
+ghūl has tooling for each of its three targets. The `ghul`{:sh} command builds, runs and updates projects for all three, from a `ghul-project.json`{:text} manifest, and runs scripts and the REPL. A `.ghulproj`{:text} project is an ordinary .NET SDK project: you build it with `dotnet build`{:sh}, and it can use NuGet packages and other .NET projects, so most of the tooling you already use for .NET works with it. The sections below that name MSBuild, `dotnet`{:sh} or NuGet are about `.ghulproj`{:text} projects.
 
 ## the compiler
 
@@ -10,7 +10,7 @@ The compiler is normally installed as a *local* .NET tool, pinned per project in
 
 ## building and running
 
-`ghul build`{:sh} and `ghul run`{:sh} build and run a `ghul-project.json`{:text} project for any of the targets it lists; [getting started](/getting-started#with-the-ghul-command) and the [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) cover the manifest.
+`ghul build`{:sh} and `ghul run`{:sh} build and run a `ghul-project.json`{:text} project for any of the targets listed in its manifest; [getting started](/getting-started#with-the-ghul-command) and the [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) describe the manifest.
 
 A `.ghulproj`{:text} project is a normal .NET SDK project, so the standard `dotnet`{:text} commands all work:
 
@@ -21,7 +21,7 @@ dotnet pack    # produce a NuGet package
 dotnet test    # run a test project
 ```
 
-A `.ghulproj`{:text} project can reference NuGet packages, produce libraries or executables, and be packed and published exactly like a C# project.
+As with a C# project, you can reference NuGet packages from a `.ghulproj`{:text} project, build it as a library or an executable, and pack and publish it.
 
 ## running a script
 
@@ -33,11 +33,11 @@ The `ghul`{:sh} command runs a single `.ghul`{:text} file with no project file, 
 
 ## notebooks
 
-The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) tool is a Jupyter kernel for ghūl, which VS Code can run notebooks with. See [notebooks](/scripts-and-repl#notebooks).
+The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) tool is a Jupyter kernel for ghūl. VS Code can use it to run ghūl notebooks. See [notebooks](/scripts-and-repl#notebooks).
 
 ## diagnostics
 
-Every warning has a slug, shown in its message. A slug can be suppressed on a declaration with `@suppress("<slug>")`, for a whole source file with [`@@suppress("<slug>")`](/syntax.html) at the top of the file, or for a whole project with `--suppress <slug>`, and its severity can be changed on the compiler command line: `--warn-as-hint <slug,…>` downgrades matching warnings to editor-only hints that never appear in a batch build, and `--warn-as-info <slug,…>` downgrades them to informational diagnostics that still show in a build. Suppression wins over a demotion.
+Every warning has a slug, shown in its message. You can suppress a warning by its slug on a declaration with `@suppress("<slug>")`, for a whole source file with [`@@suppress("<slug>")`](/syntax.html) at the top of the file, or for a whole project with `--suppress <slug>`. You can also change its severity on the compiler command line: `--warn-as-hint <slug,…>` downgrades matching warnings to editor-only hints that never appear in a batch build, and `--warn-as-info <slug,…>` downgrades them to informational diagnostics that still show in a build. If a warning is both suppressed and downgraded, the suppression takes effect.
 
 ## the Visual Studio Code extension
 
@@ -57,7 +57,7 @@ On large projects the extension updates this analysis in two stages: a quick par
 
 ## other editors
 
-The extension's language support lives in a standalone [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) server with no dependency on the VS Code API. It speaks stdio by default, so any editor with an LSP client can drive it - it has been tested with [Micro](https://micro-editor.github.io/), for example.
+The extension's language support comes from a standalone [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) server that doesn't depend on the VS Code API. It communicates over stdio by default, so you can use it from any editor with an LSP client - it has been tested with [Micro](https://micro-editor.github.io/), for example.
 
 Install it from npm:
 
@@ -65,15 +65,15 @@ Install it from npm:
 npm install -g @ghul/language-server
 ```
 
-The command it installs is `ghul-language-server`{:text}, so point your editor's LSP client at that. The same package is attached as a `.tgz`{:text} to every [ghul-vsce release](https://github.com/ghul-lang/ghul-vsce/releases) if you would rather not install from npm.
+The package installs the command `ghul-language-server`{:text}; point your editor's LSP client at that. The same package is attached as a `.tgz`{:text} to every [ghul-vsce release](https://github.com/ghul-lang/ghul-vsce/releases) if you would rather not install from npm.
 
 ## dev containers
 
-The ghūl repository template and the examples repo both ship a `.devcontainer` configured to use a standard .NET 10 dev container image - for example [`mcr.microsoft.com/devcontainers/dotnet:10.0`](https://hub.docker.com/r/microsoft/devcontainers-dotnet). Open the project in VS Code with the Dev Containers extension, or in a GitHub Codespace, and `dotnet tool restore`{:sh} will install the compiler from the local tool manifest. Any image with the .NET 10 SDK and `dotnet`{:text} on the PATH will work.
+The ghūl repository template and the examples repo both include a `.devcontainer` configured to use a standard .NET 10 dev container image - for example [`mcr.microsoft.com/devcontainers/dotnet:10.0`](https://hub.docker.com/r/microsoft/devcontainers-dotnet). Open the project in VS Code with the Dev Containers extension, or in a GitHub Codespace, and `dotnet tool restore`{:sh} will install the compiler from the local tool manifest. Any image with the .NET 10 SDK and `dotnet`{:text} on the PATH will work.
 
 ## creating a project
 
-`ghul new hello`{:sh} creates a `ghul-project.json`{:text} project, as [getting started](/getting-started#with-the-ghul-command) shows, and `--target`{:sh} names the targets it builds for. The ways below create a `.ghulproj`{:text} project.
+`ghul new hello`{:sh} creates a `ghul-project.json`{:text} project, as [getting started](/getting-started#with-the-ghul-command) shows, and its `--target`{:sh} option chooses the targets `ghul`{:sh} builds the project for. The methods below create a `.ghulproj`{:text} project.
 
 ### from a project template
 
@@ -87,7 +87,7 @@ Once installed, `dotnet new`{:sh} can scaffold a ghūl project pre-configured wi
 
 ### from the repository template
 
-If you create a new GitHub repo from the [ghūl repository template](https://github.com/ghul-lang/ghul-repository-template), the compiler comes pre-configured as a local .NET tool in your project folder - run `dotnet tool restore`{:sh} to restore it.
+If you create a new GitHub repo from the [ghūl repository template](https://github.com/ghul-lang/ghul-repository-template), the compiler is already configured as a local .NET tool in your project folder - run `dotnet tool restore`{:sh} to restore it.
 
 ### from scratch
 
@@ -126,7 +126,7 @@ A `.ghulproj`{:text} project is built by MSBuild. See the [ghūl test](https://g
 </Project>
 ```
 
-By convention ghūl source files have the extension `.ghul`{:text}, and the `ghul.runtime`{:text} provided MSBuild targets will include `**/*.ghul`{:text} when building.
+By convention ghūl source files have the extension `.ghul`{:text}, and the MSBuild targets that `ghul.runtime`{:text} provides include `**/*.ghul`{:text} when building.
 
 To pin the compiler as a local tool in the project folder, so everyone building the project gets the same compiler:
 
@@ -135,7 +135,7 @@ dotnet new tool-manifest
 dotnet tool install --local ghul.compiler --version 0.0.0-latest.ghul.compiler
 ```
 
-The compiler can also be installed globally instead, from the [ghūl compiler .NET tool package](https://www.nuget.org/packages/ghul.compiler/):
+You can also install the compiler globally, from the [ghūl compiler .NET tool package](https://www.nuget.org/packages/ghul.compiler/):
 
 ```sh
 dotnet tool install --global ghul.compiler
@@ -143,4 +143,4 @@ dotnet tool install --global ghul.compiler
 
 ### runtime dependencies for ghūl applications
 
-A .NET build needs the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) to run. A native executable doesn't need anything installed, and a WebAssembly program needs Node.js or a browser that supports WasmGC.
+To run a .NET build, you need the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0). You don't need anything installed to run a native executable, and to run a WebAssembly program you need Node.js or a browser that supports WasmGC.

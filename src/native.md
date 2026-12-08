@@ -4,15 +4,15 @@ A ghūl program can be compiled to a native executable for Linux on x64 or arm64
 
 ## installing
 
-The `ghul`{:sh} command builds native programs. On Linux, x64 or arm64, it installs without .NET:
+The `ghul`{:sh} command builds native programs. On Linux, x64 or arm64, you can install it without .NET:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh | sh
 ```
 
-Where the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed, `ghul`{:sh} is also available as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool. The native target is released for Linux only, so macOS and Windows can't build native programs.
+If the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed, you can also install `ghul`{:sh} as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool. The native target is released for Linux only, so you can't build native programs on macOS or Windows.
 
-The first native build fetches the compiler, and `ghul-llvm`{:text}, the linker and runtime library a native program links against, into `~/.cache/ghul-cli`{:text}. `ghul install llvm`{:sh} fetches `ghul-llvm`{:text} ahead of time, and `ghul update`{:sh} keeps the tools at their newest releases. On x64 the executables need an x86-64-v3 processor (AVX2 and BMI2, from about 2013 on).
+On the first native build, `ghul`{:sh} fetches the compiler and `ghul-llvm`{:text} into `~/.cache/ghul-cli`{:text}. `ghul-llvm`{:text} contains the linker and the runtime library that native programs are linked against. `ghul install llvm`{:sh} fetches `ghul-llvm`{:text} ahead of time, and `ghul update`{:sh} keeps the tools at their newest releases. On x64 the executables need an x86-64-v3 processor (AVX2 and BMI2, from about 2013 on).
 
 ## hello world
 
@@ -39,11 +39,11 @@ si
 ghul run
 ```
 
-`ghul build`{:sh} builds without running, and `out/llvm/hello`{:text} is then an ordinary executable that can be copied to another Linux machine of the same architecture and run there. To build for another target the project lists, name it with `--target`{:sh}: `ghul run --target wasm`{:sh} builds and runs the same program as WebAssembly. `ghul new hello --target llvm`{:sh} makes a project that lists only the native target.
+`ghul build`{:sh} builds without running, and `out/llvm/hello`{:text} is then an ordinary executable that you can copy to another Linux machine of the same architecture and run there. To build for another target listed in the manifest, name it with `--target`{:sh}: `ghul run --target wasm`{:sh} builds and runs the same program as WebAssembly. `ghul new hello --target llvm`{:sh} makes a project that lists only the native target.
 
 ## the REPL
 
-`ghul repl --target llvm`{:sh} starts an interactive session that compiles each submission natively and runs it in a process that keeps every earlier one loaded, in about a second a submission. Ctrl-C ends a running submission and keeps the session, and completion and hover work as they do in the [.NET session](/scripts-and-repl#the-repl).
+`ghul repl --target llvm`{:sh} starts an interactive session that compiles each submission natively, in about a second, and runs it in a process that keeps every earlier submission loaded. Ctrl-C stops a running submission without ending the session, and completion and hover work as they do in the [.NET session](/scripts-and-repl#the-repl).
 
 ```sh
 ghul repl --target llvm
@@ -51,7 +51,7 @@ ghul repl --target llvm
 
 ## calling C
 
-`@extern("libc", "abs")`{:text} before a function with no body declares a C function the program is linked with, and the ghūl signature is the whole declaration. A native program can link statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) covers declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, and linking.
+To declare a C function, write `@extern("libc", "abs")`{:text} before a function with no body. The ghūl signature is the whole declaration, and the program is linked with the C function. You can link a native program statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) describes declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, and linking.
 
 ## debugging
 
@@ -61,30 +61,30 @@ ghul repl --target llvm
 ghul build --debug
 ```
 
-A debug build is unoptimized and has line tables and variables, so a debugger and a crash's backtrace name ghūl files, lines and variables. `objdump`{:sh} shows the source beside the machine code, and `gdb`{:sh} steps through it:
+A debug build is unoptimized and has line tables and variables, so debuggers and crash backtraces show ghūl file names, lines and variables. `objdump`{:sh} shows the source beside the machine code, and `gdb`{:sh} steps through it:
 
 ```sh
 objdump -d -S out/llvm-debug/hello
 gdb out/llvm-debug/hello
 ```
 
-`--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. A build at another level goes into a directory of its own, such as `out/llvm-O3/`{:text}, or `out/llvm-debug-O2/`{:text} for an optimized build with debug information. The manifest's `options`{:text} can name a default level, as `"optimise": 3`{:text}.
+`--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. `ghul`{:sh} puts a build at another level in a separate directory, such as `out/llvm-O3/`{:text}, or `out/llvm-debug-O2/`{:text} for an optimized build with debug information. You can set a default level in the manifest's `options`{:text}, as `"optimise": 3`{:text}.
 
 ## differences from .NET
 
-A native build compiles the whole language except `decimal`.
+The compiler supports the whole language on the native target except `decimal`.
 
 A native program fails the way a .NET one does: reading through a null reference throws `NullReferenceException`, a failed cast throws `InvalidCastException`, an array index out of range throws `IndexOutOfRangeException`, and an integer division by zero throws `DivideByZeroException`, each of which a `try` can catch.
 
-Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. A .NET program gets the same behavior by setting `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
+Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. To get the same behavior in a .NET program, set `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
 
-A native program uses ghūl's own library, ghul-runtime, in place of .NET's. It has no HTTP, XML, Unicode normalization or culture-aware formatting, nor any other .NET API that ghul-runtime doesn't declare, and a native build can't reference a .NET assembly or a NuGet package. The ghūl libraries a project depends on are compiled in from source, and a C library is called with `@extern`{:text}.
+A native program uses ghūl's own library, ghul-runtime, in place of .NET's. It doesn't support HTTP, XML, Unicode normalization or culture-aware formatting, or any other .NET API that ghul-runtime doesn't declare, and a native build can't reference a .NET assembly or a NuGet package. The compiler compiles the ghūl libraries a project depends on into the program from source, and you call C libraries with `@extern`{:text}.
 
-Reflection covers a subset of .NET's, in a build with `--rtti`{:sh}. Without it, reflection throws `NotSupportedException`.
+If you build with `--rtti`{:sh}, reflection supports a subset of .NET's. Without it, reflection throws `NotSupportedException`.
 
 ## code for one target
 
-`@IF.llvm()` written before a definition or a statement keeps it only in a native build, and `@IF.source_core()` keeps it in both a native and a WebAssembly build, the two targets whose core library is compiled from source rather than taken from .NET:
+Write `@IF.llvm()` before a definition or a statement to keep it only in a native build, and `@IF.source_core()` to keep it in both a native and a WebAssembly build. These are the two targets whose core library is compiled from source rather than taken from .NET:
 
 ```ghul
 use IO.Std.write_line
@@ -100,14 +100,14 @@ target_name() -> string => "dotnet"
 target_name() -> string => "native"
 ```
 
-[Code for one target](/webassembly#code-for-one-target) on the WebAssembly page covers the pragma in full.
+[Code for one target](/webassembly#code-for-one-target) on the WebAssembly page describes the pragma in full.
 
 ## errors
 
-A call to a .NET API that the core library doesn't declare is reported the way any other missing name is. Something the native target will support but can't compile yet is reported at the function holding it, but only in code the program reaches:
+The compiler reports a call to a .NET API that the core library doesn't declare in the same way as any other missing name. It reports something the native target will support but can't compile yet at the function that contains it, but only in code the program reaches:
 
 ```text
 main.ghul: 3,1..3,6: error: code generation for a decimal literal is not supported on the llvm target
 ```
 
-LLVM keeps names starting `llvm.` for itself, so a namespace named `llvm` at the root of a program is reported as an error. To use the name, nest it inside another namespace, as `Outer.llvm`.
+LLVM reserves names starting `llvm.`, so the compiler reports a namespace named `llvm` at the root of a program as an error. To use the name, nest it inside another namespace, as `Outer.llvm`.
