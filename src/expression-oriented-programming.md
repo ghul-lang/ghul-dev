@@ -42,23 +42,23 @@ A `let ... in ...` expression introduces one or more local variables scoped to a
 
 ## every arm is a statement block
 
-Whether a construct is being used as a statement or as an expression changes what happens to the value it produces. It does not change what you can write inside it. A loop body, each arm of an `if` / `elif` / `else`, and each arm of a `case` are statement blocks in both uses: they hold a statement list, so an arm can define local variables and run several statements before arriving at its value.
+Whether a construct is used as a statement or as an expression changes what happens to the value it produces; what you can write inside it does not. A loop body, and each arm of an `if` / `elif` / `else` or of a `case`, is a statement block in both uses: it holds a statement list, so an arm can define local variables and run several statements before arriving at its value.
 
-The value an arm produces is its last statement's, on the same rule as a parenthesised block:
+The value an arm produces is the last statement's value, on the same rule as a parenthesised block:
 
 <GhulExample name="expression-oriented-programming-9" />
 
-The two uses differ in what happens to that value. An `if` used as an expression produces the value of the arm that runs; the same `if` used as a statement discards it. A loop body's value is always discarded, since a loop yields through `break` rather than through its body's last statement.
+The two uses differ in what happens to that value. An `if` used as an expression produces the value of the arm that runs; the same `if` used as a statement discards it. A loop used as a statement discards its value; as an expression, it yields through `break` rather than through its body's last statement.
 
 ## block bodies return their tail
 
-A function or method body takes its last statement's value the way an arm does. If that value's type is assignable to the declared return type, it is the return value on the fall-through path, and the compiler checks it exactly as it checks an explicit `return`:
+A function or method body returns its last statement's value the way an arm does. If that value's type is assignable to the declared return type, it is the return value on the fall-through path, and the compiler checks it exactly as it checks an explicit `return`:
 
 <GhulExample name="expression-oriented-programming-7" />
 
 A tail of some other non-void type is an error, reported at the tail: the compiler requires the body to end in its return value, or in an explicit `return`. A statement before the end is evaluated and its value dropped.
 
-Because the tail is an ordinary statement position, an `if` or a `case` there is the return value too, and you don't need a `return` in each branch:
+Because the tail is the last statement's value, an `if` or a `case` there is the return value too, and you don't need a `return` in each branch:
 
 <GhulExample name="expression-oriented-programming-8" />
 
