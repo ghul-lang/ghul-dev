@@ -58,7 +58,11 @@ The [examples repository](https://github.com/ghul-lang/ghul-examples) works the 
 
 Both repositories are configured as [dev containers](https://containers.dev), so you can also open the same environment in VS Code with the Dev Containers extension, or in any other tool that supports dev containers.
 
-## which target a program needs
+## on your own machine
+
+To work locally, choose a target, then build with the `ghul`{:sh} command or the .NET SDK. The `ghul`{:sh} command builds for all three targets, and doesn't need .NET for WebAssembly and native executables. The .NET SDK builds `.ghulproj`{:text} projects, which can use NuGet packages and other .NET projects.
+
+### choosing a target
 
 Choose a target according to where you want the program to run, and what you want it to use:
 
@@ -72,10 +76,6 @@ Choose a target according to where you want the program to run, and what you wan
 You can build the same program for more than one target. List the targets in the project's `ghul-project.json`{:text} (`ghul new`{:sh} writes a default list), and `ghul`{:sh} builds for the first one it can. `ghul run --target wasm`{:sh} builds and runs the program for a different target.
 
 The native and WebAssembly targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. The compiler itself is built on it, and so are nearly all the [Rosetta Code](/rosetta/) solutions on this site. It doesn't support HTTP, XML or culture-aware formatting, and the compiler doesn't support `decimal`{:text} on either target. Native programs can call C functions, and WebAssembly programs can call JavaScript functions, through `@extern`{:text} declarations. A WebAssembly program can call only the JavaScript functions that the script loading it provides. [WebAssembly](/webassembly#differences-from-net) and [native executables](/native#differences-from-net) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
-
-## on your own machine
-
-There are two ways to work locally. The `ghul`{:sh} command builds for all three targets, and doesn't need .NET for WebAssembly and native executables. The .NET SDK builds `.ghulproj`{:text} projects, which can use NuGet packages and other .NET projects.
 
 ### with the ghul command
 
