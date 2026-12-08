@@ -1,28 +1,28 @@
 # calling C libraries
 
-A [native](/native) ghūl program can call a C function directly. `@extern` before a function with no body declares the C function, and the ghūl signature is the whole declaration:
+A [native](/native) ghūl program can call a C function directly. To declare the C function, write `@extern` before a function with no body. The ghūl signature is the whole declaration:
 
 <GhulExample name="calling-c-1" />
 
 ::: warning foreign code is unsafe
-The compiler reads no C header, so it can't check that a declaration matches the C function it names. A wrong parameter type, a buffer shorter than the length passed with it, or a pointer used after the memory it points to is released is undefined behavior, as it is in C. The program can crash, or carry on with corrupted memory.
+The compiler doesn't read C headers, so it can't check that a declaration matches the C function it names. A wrong parameter type, a buffer shorter than the length passed with it, or a pointer used after the memory it points to is released is undefined behavior, as it is in C. The program can crash, or carry on with corrupted memory.
 :::
 
 Everything on this page works on the native target only. Each example here was built and run as a native executable, and the output shown is what it printed.
 
 ## declaring a C function
 
-`@extern(module, name)` takes the library that supplies the function and the C name of the function. For a function the C library holds, the module is `"libc"`, or empty. The ghūl function can have any name.
+`@extern(module, name)` takes the library that provides the function, and the C name of the function. For a function in the C library, the module is `"libc"`, or empty. The ghūl function can have any name.
 
-The scalar types cross as the C types of the same width: `int` is a C `int`, `long` an `int64_t`, `double` a `double`, and `byte` and `ubyte` are a C `signed char` and `unsigned char`. A C pointer that the program only holds and passes back, such as a handle, is a `word`.
+The scalar types cross as the C types of the same width: `int` is a C `int`, `long` an `int64_t`, `double` a `double`, and `byte` and `ubyte` are a C `signed char` and `unsigned char`. Declare a C pointer that the program only holds and passes back, such as a handle, as a `word`.
 
 ## strings
 
-A `string` argument crosses as a NUL-terminated UTF-8 copy, made for the call and released after it. A function that answers a string says who owns the text: `result = "copy"` copies text the C library keeps, and `result = "take"` copies text the C library allocated and then frees it:
+A `string` argument crosses as a NUL-terminated UTF-8 copy, made for the call and released after it. For a function that returns a string, say who owns the text: `result = "copy"` copies text the C library keeps, and `result = "take"` copies text the C library allocated and then frees it:
 
 <GhulExample name="calling-c-2" />
 
-A null pointer answers the absent string, so the return type is `string?`. For a library with a deallocator of its own, `free = "name"` names the function `result = "take"` frees the text with.
+A null pointer becomes an absent string, so the return type is `string?`. If the library has its own deallocator, use `free = "name"` to name the function that `result = "take"` frees the text with.
 
 ## out-parameters
 
@@ -34,43 +34,43 @@ The address is valid for the call only. The same works for a field or an array e
 
 ## buffers and variadic functions
 
-An `ARRAY[ubyte]` crosses as the address of its first byte, so the C function reads or writes the array's own bytes. The length is a separate argument, as it is in C. `variadic = n` calls a variadic function such as `printf`, passing the parameters from the `n`th on as C passes variadic arguments:
+An `ARRAY[ubyte]` crosses as the address of its first byte, so the C function reads or writes the array's own bytes. The length is a separate argument, as it is in C. To call a variadic function such as `printf`, use `variadic = n`. The parameters from the `n`th on are then passed as C passes variadic arguments:
 
 <GhulExample name="calling-c-4" />
 
-Nothing checks the length against the array: a length greater than the array's count is the caller's bug. A call with different argument types is a separate declaration of the same C function.
+The length isn't checked against the array: passing a length greater than the array's count is a bug in the caller. To call the function with different argument types, write a separate declaration of the same C function.
 
 ## errors
 
-`errno = <value>` makes the function answer `Result[T, int]`. The value names the result that signals failure, and the `ERROR` variant holds the C library's `errno`, read straight after the call. `Ghul.Interop.error_text` gives the C library's description of it:
+With `errno = <value>`, the function returns `Result[T, int]`. The value names the result that signals failure, and the `ERROR` variant holds the C library's `errno`, read straight after the call. `Ghul.Interop.error_text` returns the C library's description of it:
 
 <GhulExample name="calling-c-5" />
 
-`errno = "negative"` takes any negative result as failure. `errno = "set"` clears `errno` before the call and takes a nonzero `errno` after it as failure, for the few functions documented to be used that way, such as `strtol`.
+`errno = "negative"` treats any negative result as failure. `errno = "set"` clears `errno` before the call and treats a nonzero `errno` after it as failure, for the few functions documented to be used that way, such as `strtol`.
 
 ## C structs
 
-`@layout("c")` before a struct lays out its fields as C lays out a struct with the same fields: in the order they are declared, each aligned to its own size, with the padding C puts between them. A reference to the struct crosses as its address:
+Write `@layout("c")` before a struct to lay out its fields as C lays out a struct with the same fields: in the order they are declared, each aligned to its own size, with the padding C puts between them. A reference to the struct crosses as its address:
 
 <GhulExample name="calling-c-6" />
 
-`Ghul.Interop.size_of` gives the struct's C `sizeof`. `@layout("c")` is a promise about layout only, and nothing about the fields is checked: the declaration has to match what the C code expects. A reference field, such as a `string`, is laid out as a pointer, and a `bool` takes one byte, as a C `_Bool` does. Bit-fields and C unions have no equivalent, and a struct doesn't cross by value.
+`Ghul.Interop.size_of` returns the struct's C `sizeof`. `@layout("c")` affects layout only. The compiler doesn't check the fields, so make sure the declaration matches what the C code expects. A reference field, such as a `string`, is laid out as a pointer, and a `bool` takes one byte, as a C `_Bool` does. ghūl doesn't have an equivalent of bit-fields or C unions, and you can't pass a struct by value.
 
 ## reading memory through a pointer
 
-`Ghul.Interop.read` reads a value of any type at an offset from an address the C library answered, and `write` writes one. `read_utf8` copies the NUL-terminated text at an address, and `copy_bytes` copies a number of bytes:
+`Ghul.Interop.read` reads a value of any type at an offset from an address the C library returned, and `write` writes one. `read_utf8` copies the NUL-terminated text at an address, and `copy_bytes` copies a number of bytes:
 
 <GhulExample name="calling-c-7" />
 
-The reads are unchecked: an address that isn't readable, or memory that doesn't hold what is read, is undefined behavior. `Ghul.Interop.elements` gives the address of an array's first element, valid while the array is kept alive.
+The reads are unchecked: an address that isn't readable, or memory that doesn't hold what is read, is undefined behavior. `Ghul.Interop.elements` returns the address of an array's first element, which is valid while the array is kept alive.
 
 ## memory C keeps
 
-A foreign argument is valid for the call only. Memory the C library keeps a pointer to after the call returns has to stay where it is, and stay alive, for as long as the library uses it. A `Ghul.Interop.PINNER` holds it: `pin` gives the address of an array, `pin_utf8` the address of a NUL-terminated copy of a string, and `keep` keeps any object alive. Disposing the pinner releases every pin at once:
+A foreign argument is valid for the call only. If the C library keeps a pointer to memory after the call returns, that memory must stay where it is, and stay alive, for as long as the library uses it. Use a `Ghul.Interop.PINNER` to hold it: `pin` gives the address of an array, `pin_utf8` the address of a NUL-terminated copy of a string, and `keep` keeps any object alive. Disposing the pinner releases every pin at once:
 
 <GhulExample name="calling-c-8" />
 
-`pin_struct` copies a struct into pinned memory, for a struct the library keeps the address of across calls, and answers a `Pinned` whose `value` reads back what the library wrote. A pointer the library holds after its pinner is disposed is a use-after-free, which nothing checks, so dispose the pinner only after releasing whatever C resource holds the pointers.
+`pin_struct` copies a struct into pinned memory, for a struct the library keeps the address of across calls, and returns a `Pinned` whose `value` reads back what the library wrote. If the library still holds a pointer after its pinner is disposed, that is a use-after-free, and it isn't checked, so dispose the pinner only after releasing whatever C resource holds the pointers.
 
 The garbage collector doesn't scan memory the C library allocated with `malloc`, so a ghūl object referred to only from there isn't kept alive. That is why the pin is needed.
 
@@ -80,11 +80,11 @@ A `Ghul.Interop.HANDLE` subclass holds a resource the C library owns, by its add
 
 <GhulExample name="calling-c-9" />
 
-`address` throws once the handle has been released, so a released handle can't be passed to C by mistake. A handle has no finalizer: release is explicit, with `dispose` or `use`.
+`address` throws once the handle has been released, so a released handle can't be passed to C by mistake. A handle doesn't have a finalizer: release it explicitly, with `dispose` or `use`.
 
 ## linking against a system library
 
-A program is linked statically against musl by default, so a library it calls has to be a static archive built for musl. `"link-mode": "dynamic"` in the `llvm` section of the manifest links it against the system's glibc and shared libraries instead, and `"native"` declares the C libraries it needs:
+By default, `ghul`{:sh} links a program statically against musl, so any library it calls must be a static archive built for musl. To link the program against the system's glibc and shared libraries instead, set `"link-mode": "dynamic"` in the `llvm` section of the manifest, and declare the C libraries the program uses under `"native"`:
 
 <GhulExample name="calling-c-10" />
 
@@ -106,13 +106,13 @@ The example's manifest, `ghul-project.json`{:text}:
 }
 ```
 
-`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names linked, as `lib<name>`. `version` is a range of the library's release, checked against what pkg-config gives where it is installed. `install` says what to install, for the message a build gives where the library is missing.
+`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release, checked against what pkg-config gives where it is installed. `install` names what to install, for the message `ghul build`{:sh} shows if the library is missing.
 
-`ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file its soname names, such as `libz.so.1`{:text}. So only the library's runtime package needs to be installed (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and the build needs no C compiler. The program then needs glibc and the library on the machine it runs on, where a statically linked program runs on any Linux.
+`ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file its soname names, such as `libz.so.1`{:text}. So you only need to install the library's runtime package (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and you don't need a C compiler. The program then needs glibc and the library on the machine it runs on, whereas a statically linked program runs on any Linux.
 
 ## a library of bindings
 
-A library project can declare the C libraries it binds under `llvm.native` in its own manifest, and every program that depends on it is checked and linked against them, with nothing about the C library in the program's manifest. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one, `ghul-zlib`, which another project depends on from git, at a branch and in a directory of the repository:
+In a library project, you can declare the C libraries the library binds under `llvm.native` in its manifest. `ghul`{:sh} then checks and links every program that depends on the library against them, and the program's manifest doesn't need to mention the C library. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one such library, `ghul-zlib`. Another project can depend on it from git, naming a branch and a directory of the repository:
 
 ```json
 "dependencies": {
@@ -126,8 +126,8 @@ It keeps zlib's `z_stream` in a `PINNER` across calls to `deflate` and `inflate`
 
 ## linking statically
 
-To link a C library statically, so that the program runs on any Linux, build the library for musl and name the archive in the manifest's `llvm.link`{:text}, or its directory in `llvm.library-paths`{:text}. `ghul build`{:sh} refuses the distribution's own archives, such as `/usr/lib/x86_64-linux-gnu/libz.a`{:text}, which are built for glibc, and says to link dynamically instead.
+To link a C library statically, so that the program runs on any Linux, build the library for musl and name the archive in the manifest's `llvm.link`{:text}, or its directory in `llvm.library-paths`{:text}. `ghul build`{:sh} refuses the distribution's own archives, such as `/usr/lib/x86_64-linux-gnu/libz.a`{:text}, which are built for glibc.
 
 ## what doesn't cross
 
-A class, a tuple, an array of anything but `ubyte`, a function value and a struct by value are all errors at the parameter. C can't call back into ghūl yet, so an API that takes a callback, such as `qsort`, can't be called.
+The compiler reports an error for a parameter that is a class, a tuple, an array of anything but `ubyte`, a function value, or a struct passed by value. C code can't call back into ghūl yet, so you can't call an API that takes a callback, such as `qsort`.

@@ -23,7 +23,7 @@ Within a function, types are inferred for:
 
 In each case the inferred type is concrete. The compiler does not introduce new type parameters during inference, so an anonymous function literal takes a single concrete function type from its context - it cannot itself be generic. For polymorphic behavior, declare a generic global function or method and pass it where the function value is needed.
 
-ghūl also performs [type narrowing](/type-narrowing.html) - within parts of a function a value can be observed at a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the control flow proves one.
+ghūl also performs [type narrowing](/type-narrowing.html) - in parts of a function, the compiler can give a value a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the control flow proves one.
 
 The examples below leave inferred types unannotated; hover over any variable to see the type the compiler worked out for it.
 
@@ -49,7 +49,7 @@ A `mut` variable with an initializer and no written type takes the join of the t
 
 <GhulExample name="type-inference-24" />
 
-Where the join would be `object` or `System.ValueType`, or where the initializer or an assigned value is a value type, the variable keeps the type of its initializer, and assigning a value that type doesn't accept is an error. So `let i mut = 0; i = 1L` is an error. A written type, such as `let pet: Animal mut = Cat("tom")`, fixes the type either way.
+If the join would be `object` or `System.ValueType`, or if the initializer or an assigned value is a value type, the variable keeps the type of its initializer, and assigning a value that type doesn't accept is an error. So `let i mut = 0; i = 1L` is an error. A written type, such as `let pet: Animal mut = Cat("tom")`, fixes the type either way.
 
 ### destructuring variables
 
@@ -81,7 +81,7 @@ The result type of an if expression is inferred from the types of all the branch
 
 ### generic class, struct and variant constructors
 
-When constructing a generic class, struct or variant, the generic type arguments are inferred from the constructor method arguments where possible.
+When you construct a generic class, struct or variant, the compiler infers the generic type arguments from the constructor method arguments where it can.
 
 <GhulExample name="type-inference-13" />
 
@@ -89,7 +89,7 @@ Inference from the constructor arguments works when every type argument appears 
 
 ### generic function and method calls
 
-When calling a generic global function, a generic method, or a static method on a generic class or struct, the compiler infers the generic type arguments from the types of the actual arguments passed.
+When you call a generic global function, a generic method, or a static method on a generic class or struct, the compiler infers the generic type arguments from the types of the actual arguments passed.
 
 <GhulExample name="type-inference-14" />
 
@@ -109,7 +109,7 @@ Here the array is already known to hold `int`, so `filter` must be given a predi
 
 ## inference from later use sites
 
-The sections above infer a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration gives no type on its own, a later use of the variable in the same body can supply one.
+In the sections above, the compiler infers a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration gives no type on its own, a later use of the variable in the same body can supply one.
 
 <GhulExample name="type-inference-17" />
 

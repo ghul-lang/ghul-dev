@@ -22,23 +22,23 @@ The postfix `!` asserts presence and reads the value out; applied to an absent o
 
 ## the warnings
 
-Reading a member through an optional that is not known to be present is an error; `x?.y`, `x.has_value`, `x!`, and `if let` are the ways through. Applying `!`, `?`, or `?.` to a value already known to be present warns that the operator is redundant, and `!` on a value that was never optional is an error. Each warning has a slug you can silence with `@suppress("<slug>")` per declaration, per file, or across the project.
+Reading a member through an optional that is not known to be present is an error; to read it, use `x?.y`, `x.has_value`, `x!`, or `if let`. If you apply `!`, `?`, or `?.` to a value already known to be present, the compiler warns that the operator is redundant, and `!` on a value that was never optional is an error. Each warning has a slug you can silence with `@suppress("<slug>")` per declaration, per file, or across the project.
 
 ## optional-shaped types
 
-A named type of your own can support `?` and `!` without being a `T?`. It keeps its own name and doesn't interconvert with `T?` - what it opts in to is the operators, not the spelling. There are two routes.
+You can make a named type of your own support `?` and `!` without making it a `T?`. It keeps its own name and doesn't interconvert with `T?`: it gets the operators, not the spelling. There are two ways to do this.
 
-A union where exactly one variant has fields, or with one variant marked `default`, is option-shaped: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page builds an `Option[T]` from scratch. The runtime library's `Result[T, E]` has this shape too: `OK` is marked `default`, and `ERROR` holds the failure. [Handling errors](/error-handling) covers it in full:
+A union where exactly one variant has fields, or with one variant marked `default`, is option-shaped: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page shows how to build an `Option[T]` from scratch. The runtime library's `Result[T, E]` has this shape too: `OK` is marked `default`, and `ERROR` holds the failure. [Handling errors](/error-handling) covers it in full:
 
 <GhulExample name="optional-types-4" />
 
-And a type that exposes `has_value: bool` and `value: T` properties is treated as optional-shaped structurally, with no declaration required: `?` consults `has_value`, and on a struct `!` reads out `value`:
+And a type that exposes `has_value: bool` and `value: T` properties is optional-shaped structurally, and you don't need to declare anything: `?` tests `has_value`, and on a struct `!` reads out `value`:
 
 <GhulExample name="optional-types-3" />
 
 ## representation
 
-How a `T?` value is stored depends on `T`. ghūl backs it with whichever of three representations fits, and picks silently; all three behave alike, and the choice matters only when interoperating with other .NET languages or reading the IL the compiler produces.
+How a `T?` value is stored depends on `T`. The compiler chooses whichever of three representations fits; all three behave alike, and the choice matters only when you interoperate with other .NET languages or read the IL the compiler produces.
 
 ### reference types
 
@@ -49,7 +49,7 @@ The common case: `T?` over a class or other reference type is a plain nullable r
 
 ### value types
 
-`T?` over a value type - a scalar such as `int`, or a struct - is backed by .NET's `Nullable<T>` at the IL level. You don't need to use `Nullable<T>` directly: write `T?`, the same way you would for a reference type. A ghūl `int?` is a `Nullable<int>` as far as the runtime is concerned, so it passes to and from non-ghūl .NET code as it is:
+`T?` over a value type - a scalar such as `int`, or a struct - is backed by .NET's `Nullable<T>` at the IL level. You don't need to use `Nullable<T>` directly: write `T?`, the same way you would for a reference type. A ghūl `int?` is a `Nullable<int>` as far as the runtime is concerned, so you can pass it to and from non-ghūl .NET code unchanged:
 
 <GhulExample name="language-basics-17" />
 
@@ -59,10 +59,10 @@ A generic function or type can use `T?` even though `T` can stand for a referenc
 
 <GhulExample name="optional-types-2" />
 
-An unconstrained `T?` is stored as `Ghul.MAYBE[T]`, a struct that can hold present or absent for any `T`. Like the other two representations it is an implementation detail: there is no reason to name `MAYBE[T]` in your own code. `MAYBE[T]` exposes `has_value: bool` and `value: T` properties, so it is [optional-shaped](/optional-types#optional-shaped-types) by construction. See [generics](/generics) for how the type parameters themselves work.
+An unconstrained `T?` is stored as `Ghul.MAYBE[T]`, a struct that can hold present or absent for any `T`. Like the other two representations it is an implementation detail: you don't need to name `MAYBE[T]` in your own code. `MAYBE[T]` exposes `has_value: bool` and `value: T` properties, so it is [optional-shaped](/optional-types#optional-shaped-types) by construction. See [generics](/generics) for how the type parameters themselves work.
 
 ### they interconvert
 
-Because all three are the same feature, they behave alike: `??` chains across them, `if x?` and `if let` narrow them the same way, and a non-optional `T` widens to any of them without ceremony. Which one backs a given `T?` is an implementation detail you don't need to track.
+Because all three are the same feature, they behave alike: `??` chains across them, `if x?` and `if let` narrow them the same way, and a non-optional `T` widens to any of them implicitly. Which one backs a given `T?` is an implementation detail you don't need to track.
 
 <GhulExample name="language-basics-19" />

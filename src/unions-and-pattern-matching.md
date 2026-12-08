@@ -18,7 +18,7 @@ A union is a type whose values each hold one of a fixed set of variants. Each va
 
 ## matching with case
 
-A `case` tests one value, the scrutinee, against a series of `when` arms, and runs the first arm that matches. Where the scrutinee's type is a [closed domain](/control-flow.html#exhaustiveness), such as a union, an enum or `bool`, the compiler checks that the arms cover every value. The arms of `show` above cover all four variants of `Expr`, so `show` doesn't need an `else`.
+A `case` tests one value, the scrutinee, against a series of `when` arms, and runs the first arm that matches. If the scrutinee's type is a [closed domain](/control-flow.html#exhaustiveness), such as a union, an enum or `bool`, the compiler checks that the arms cover every value. The arms of `show` above cover all four variants of `Expr`, so `show` doesn't need an `else`.
 
 ### a missing arm
 
@@ -30,7 +30,7 @@ A `case` statement that leaves out a variant is reported with a `non-exhaustive-
 
 ### guards
 
-An arm can end in a `/\` guard, which runs with the arm's variables in scope. When the guard fails, the next arm is tried. An arm with a guard doesn't count towards exhaustiveness, so here the last arm for each variant has no guard:
+An arm can end in a `/\` guard, which runs with the arm's variables in scope. When the guard fails, the next arm is tried. An arm with a guard doesn't count towards exhaustiveness, so here the last arm for each variant doesn't have a guard:
 
 <GhulExample name="unions-and-pattern-matching-5" />
 
@@ -50,11 +50,11 @@ Arms are tried in order, so `(_, Signal.EMERGENCY)` takes priority over the arms
 
 ### sequences
 
-A pattern in square brackets matches a list by its length. `[x]` matches exactly one element, and `[x, ..rest]` matches one or more, with `rest` a view of the elements after the first. `[]` and `[x, ..rest]` together cover every list, so a recursive function can be defined by its cases:
+A pattern in square brackets matches a list by its length. `[x]` matches exactly one element, and `[x, ..rest]` matches one or more, with `rest` a view of the elements after the first. `[]` and `[x, ..rest]` together cover every list, so you can define a recursive function by its cases:
 
 <GhulExample name="unions-and-pattern-matching-8" />
 
-`merge` matches a tuple of two lists, so each arm looks at the front of both. See [sequence patterns](/control-flow.html#sequence-patterns) for matching lazy sequences and strings.
+`merge` matches a tuple of two lists, so each arm tests the front of both lists. See [sequence patterns](/control-flow.html#sequence-patterns) for matching lazy sequences and strings.
 
 ## matching with if let
 
@@ -68,7 +68,7 @@ A type on the variable, as in `if let c: Cat = animal`, makes the clause a type 
 
 `case`, `if` and every loop are expressions. A loop's value is the value given to `break`, or null when the loop finishes. `while let` runs a loop for as long as its pattern matches.
 
-A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. A test whose branch leaves the function narrows the code after it. ghūl doesn't have `let ... else`, but such a test takes its place:
+A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. A test whose branch leaves the function narrows the code after it. ghūl doesn't have `let ... else`; use a test like this instead:
 
 <GhulExample name="unions-and-pattern-matching-10" />
 
@@ -76,15 +76,15 @@ A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and
 
 ## variant tests with type arguments
 
-A bare variant in an `isa`, an `if let` or a `when` arm takes its type arguments from the value tested. A variant written with type arguments tests the value at those arguments, as any type test does. A generic union value keeps the type arguments it was built with after it is widened, so a `Tree.LEAF[Animal]` held as a `Tree[Animal]` fails `isa Tree.LEAF[Cat]`:
+If you write a variant without type arguments in an `isa`, an `if let` or a `when` arm, the compiler takes its type arguments from the value tested. A variant written with type arguments tests the value at those arguments, as any type test does. A generic union value keeps the type arguments it was built with after it is widened, so a `Tree.LEAF[Animal]` held as a `Tree[Animal]` fails `isa Tree.LEAF[Cat]`:
 
 <GhulExample name="unions-and-pattern-matching-2" />
 
-Written type arguments that are those of the value tested, or wider, match every value of that variant, so an arm written with them counts towards a `case`'s exhaustiveness. An arm written with narrower ones doesn't, and the `case` needs an `else`. See [variance of unions](/generics#variance-of-unions) for more details.
+If the type arguments you write are those of the value tested, or wider, the test matches every value of that variant, so an arm written with them counts towards a `case`'s exhaustiveness. An arm written with narrower type arguments doesn't count, and the `case` needs an `else`. See [variance of unions](/generics#variance-of-unions) for more details.
 
 ## option-shaped unions
 
-In a union with exactly one variant that has fields of its own, or with one variant marked `default`, the postfix `?` tests whether a value holds that variant, and `!` reads the variant's value, throwing if the value holds another variant. A variant with one field reads as that field; a variant with several fields reads as the variant:
+In a union with exactly one variant that has fields of its own, or with one variant marked `default`, the postfix `?` tests whether a value holds that variant, and `!` reads the variant's value, throwing if the value holds another variant. For a variant with one field, `!` gives that field; for a variant with several fields, it gives the variant:
 
 <GhulExample name="functional-programming-16" />
 

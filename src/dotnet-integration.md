@@ -4,26 +4,26 @@ ghūl is hosted on and targets .NET 10 and can consume most types in .NET assemb
 
 ## available on .NET only
 
-The WebAssembly and native targets compile against ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), in place of the .NET base class library. These are available on .NET only:
+Programs built for the WebAssembly and native targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), in place of the .NET base class library. These are available on .NET only:
 
 - any .NET API outside the ones ghul-runtime declares, such as HTTP, XML and culture-aware formatting
 - NuGet packages, and `PackageReference`{:text} and `ProjectReference`{:text} in a project file
-- `decimal`{:text}, which neither of the other targets compiles yet
-- the whole of reflection: the other targets support a subset, in a build with `--rtti`{:sh}
-- the `IL.`{:text} pragmas and pointer types, which a WebAssembly build rejects
-- `DllImport`{:text}, where the other targets use `@extern`{:text}. A pointer crosses `@extern`{:text} on .NET only, and a `ref` argument on .NET and native
+- `decimal`{:text}, which the compiler doesn't yet support on the other targets
+- the whole of reflection: the other targets support a subset if you build with `--rtti`{:sh}
+- the `IL.`{:text} pragmas and pointer types, which the compiler rejects in a WebAssembly build
+- `DllImport`{:text}: on the other targets, use `@extern`{:text}. You can pass a pointer through `@extern`{:text} only on .NET, and a `ref` argument only on .NET and native
 - the REPL's .NET session and the Jupyter kernel, which load each submission into the running process. `ghul repl --target llvm`{:sh} is the [native REPL](/native#the-repl)
 
-The [WebAssembly](/webassembly#differences-from-net) and [native](/native#differences-from-net) pages list how each of them differs.
+The [WebAssembly](/webassembly#differences-from-net) and [native](/native#differences-from-net) pages describe how each target differs from .NET.
 
 ## projects
 
-A `.ghulproj`{:text} project is built by MSBuild, with the .NET SDK targets doing most of the build. With a reference to the ghūl runtime library package, it builds as any other .NET SDK project does. You can add package references, build assemblies and pack NuGet packages etc. all using the normal `dotnet`{:text} command line tools.
+MSBuild builds a `.ghulproj`{:text} project, and the .NET SDK targets do most of the work. If the project references the ghūl runtime library package, MSBuild builds it the same way as any other .NET SDK project. You can add package references, build assemblies, pack NuGet packages and so on, all with the normal `dotnet`{:text} command line tools.
 
 ### embedded resources
 
-An `EmbeddedResource` item builds a file into the assembly, as it does in a
-C# project:
+To build a file into the assembly, add an `EmbeddedResource` item, as you
+would in a C# project:
 
 ```xml
 <PropertyGroup>
@@ -37,8 +37,8 @@ C# project:
 
 The resource is named the way C# names it: the project's `RootNamespace`,
 then the file's folder path with each separator turned into a dot, then the
-file name. A `LogicalName` on the item replaces that name. The program reads
-the resource back through reflection:
+file name. A `LogicalName` on the item replaces that name. Read the resource
+back through reflection:
 
 ```ghul
 let assembly = Ghul.Reflection.Assembly.get_executing_assembly()
@@ -56,7 +56,7 @@ When consuming C# code the ghūl compiler transforms symbol names to better matc
 - .NET's generic arity suffix is removed, so `KeyValuePair<K, V>` is `Collections.KeyValuePair[K, V]`
 - Enum member names are transformed to `UPPER_SNAKE_CASE`; enum type names are left unchanged, so `Text.StringSplitOptions.RemoveEmptyEntries` is `StringSplitOptions.REMOVE_EMPTY_ENTRIES`
 - Method, property and field names are transformed to `snake_case`
-- A name that collides with a ghūl keyword is left unchanged too. The backtick is how you write such a name where the keyword reading would otherwise win, as in ``` `class ```; it is not part of the name, and after a `.` none is needed
+- A name that collides with a ghūl keyword is left unchanged too. If the compiler would otherwise read such a name as the keyword, write a backtick in front of it, as in ``` `class ```. The backtick is not part of the name, and you don't need one after a `.`
 
 ## namespace and type name re-mapping
 Some commonly used namespace and type names are re-mapped in line with ghūl conventions
@@ -96,7 +96,7 @@ Some commonly used namespace and type names are re-mapped in line with ghūl con
 
 ### primitive types
 
-The primitive types are declared in `Ghul.Intrinsics`, which every file sees without a `use`:
+The primitive types are declared in `Ghul.Intrinsics`, which every file can use without a `use`:
 
 | Original Type     | Mapped Type          |
 |-------------------|----------------------|
@@ -122,27 +122,27 @@ The primitive types are declared in `Ghul.Intrinsics`, which every file sees wit
 
 ## making your own types work with .NET
 
-The mappings above are about reaching into .NET. This section is the other direction: what a ghūl type has to provide before .NET libraries treat it as a first-class value rather than as an opaque object. In each case the language already has the operator or member; the point is which one .NET is looking for.
+The mappings above apply when you use .NET types from ghūl. This section covers the other direction: what you need to define on a ghūl type for .NET libraries to treat it as a first-class value rather than as an opaque object. In each case ghūl already has the operator or member; what matters is which one .NET uses.
 
 ### equality
 
-.NET collections compare values with `Equals` and `GetHashCode`. A `MAP` or a `SET` finds a key by its hash and then checks it with `Equals`; `contains` on a list checks each element with `Equals`. A ghūl type defines its equality with `=~` and its hash with `get_hash_code`. When a type defines both, the compiler synthesizes an `Equals` override that calls `=~`, so .NET collections compare the type the way ghūl code does:
+.NET collections compare values with `Equals` and `GetHashCode`. A `MAP` or a `SET` finds a key by its hash and then checks it with `Equals`; `contains` on a list checks each element with `Equals`. In ghūl, you define a type's equality with `=~` and its hash with `get_hash_code`. When a type defines both, the compiler synthesizes an `Equals` override that calls `=~`, so .NET collections compare the type the way ghūl code does:
 
 <GhulExample name="dotnet-integration-4" />
 
-Build the hash from the members `=~` compares. `System.HashCode.combine` does this.
+Build the hash from the members `=~` compares. You can use `System.HashCode.combine` to do this.
 
-When a type defines `=~` but not `get_hash_code`, the compiler reports an `equality-without-hash` warning and doesn't synthesize an `Equals` override. .NET collections then compare a class by reference and a struct member by member, whatever its `=~` says. The compiler does not synthesize the hash itself, because `=~` can ignore some members, and a hash of all of them would then disagree with it. The exception is a class marked [`@equality()`](/definitions.html) or a struct whose members are all public: there the compiler synthesizes both `=~` and a matching `get_hash_code`.
+When a type defines `=~` but not `get_hash_code`, the compiler reports an `equality-without-hash` warning and doesn't synthesize an `Equals` override. .NET collections then compare a class by reference and a struct member by member, regardless of its `=~`. The compiler does not synthesize the hash itself, because `=~` can ignore some members, and a hash of all of them would then disagree with it. The exception is a class marked [`@equality()`](/definitions.html) or a struct whose members are all public: there the compiler synthesizes both `=~` and a matching `get_hash_code`.
 
 ### ordering
 
-Sorting, `Ghul.Comparable[T]`, and the relational operators all come from `<>`, a three-way ordering returning a negative, zero, or positive `int`. Defining it gives a type `<`, `<=`, `>` and `>=` and makes it sortable by .NET at the same time:
+Sorting, `Ghul.Comparable[T]`, and the relational operators all come from `<>`, a three-way ordering returning a negative, zero, or positive `int`. Define `<>` on a type, and you can use `<`, `<=`, `>` and `>=` on it, and .NET can sort it:
 
 <GhulExample name="dotnet-integration-5" />
 
 ### conversions
 
-A .NET user-defined conversion operator (`op_Implicit` / `op_Explicit`) declared on either the source or the target type is reachable through `cast`:
+You can call a .NET user-defined conversion operator (`op_Implicit` / `op_Explicit`) declared on either the source or the target type with `cast`:
 
 <GhulExample name="dotnet-integration-8" />
 
@@ -150,13 +150,13 @@ A .NET user-defined conversion operator (`op_Implicit` / `op_Explicit`) declared
 
 ### disposal
 
-A type that holds something to release implements `Ghul.Disposable`, which is .NET's `IDisposable`, by defining `dispose`. Write `use` in front of an expression that creates one, and the value is disposed when the enclosing block ends, however the block is left:
+If a type holds something that needs releasing, make it implement `Ghul.Disposable`, which is .NET's `IDisposable`, by defining `dispose`. Write `use` in front of an expression that creates one, and the value is disposed when the enclosing block ends, however the block is left:
 
 <GhulExample name="dotnet-integration-6" />
 
-A `use` in the header of a control construct belongs to that construct instead: in a `for` source it is disposed when the loop ends, in a `while` condition at the end of each iteration, and in an `if`, `elif` or `case` header after the whole `if` or `case`.
+If you write `use` in the header of a control construct, the value is disposed at a point that construct sets: in a `for` source, when the loop ends; in a `while` condition, at the end of each iteration; and in an `if`, `elif` or `case` header, after the whole `if` or `case`.
 
-`use` gives back the value it disposes, so it can go wherever the expression could: an initializer, an argument, an operand. `let use x = E` is the older spelling of `let x = use E`.
+`use` returns the value it disposes, so you can write it wherever you could write the expression: an initializer, an argument, an operand. `let use x = E` is the older spelling of `let x = use E`.
 
 `let use x = E in` disposes its local sooner: once the statement holding it has run, rather than when the block ends:
 
@@ -164,17 +164,17 @@ A `use` in the header of a control construct belongs to that construct instead: 
 
 ### iteration
 
-A type implementing `Collections.Iterable[T]` is a .NET `IEnumerable<T>`, so it works with `for`, with the sequence functions, and with any .NET API taking a sequence. The requirement is an `iterator` property, and a [generator](/async-and-generators.html#generators) is usually the shortest way to supply one:
+A type implementing `Collections.Iterable[T]` is a .NET `IEnumerable<T>`, so it works with `for`, with the sequence functions, and with any .NET API taking a sequence. To implement it, define an `iterator` property; a [generator](/async-and-generators.html#generators) is usually the shortest way to write one:
 
 <GhulExample name="dotnet-integration-7" />
 
 ### a gotcha when reflecting over your types
 
-An auto-property's backing field is named `$` followed by the property name, and reflection sees it alongside the property itself. A reflection-based serializer told to include fields will therefore emit everything twice. With `System.Text.Json`, leave `include_fields` alone unless the type genuinely has fields to serialize.
+An auto-property's backing field is named `$` followed by the property name, and reflection sees it alongside the property itself. If you tell a reflection-based serializer to include fields, it emits everything twice. With `System.Text.Json`, leave `include_fields` alone unless the type genuinely has fields to serialize.
 
 ## attributes
 
-A pragma whose name isn't one of the compiler's own names a .NET attribute, and the compiler emits that attribute on the definition the pragma is written before: a type, a function or method, a field or property, or a single parameter. `@Foo(...)` finds `FooAttribute` when there is no plain `Foo`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
+If a pragma's name isn't one of the compiler's own pragmas, it names a .NET attribute, and the compiler emits that attribute on the definition that follows the pragma: a type, a function or method, a field or property, or a single parameter. If there is no plain `Foo`, the compiler looks up `FooAttribute` for `@Foo(...)`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
 
 ### deprecation
 
@@ -182,45 +182,45 @@ A pragma whose name isn't one of the compiler's own names a .NET attribute, and 
 
 <GhulExample name="dotnet-integration-deprecated" />
 
-With `true` as its second argument, `@Ghul.Obsolete("removed", true)`, the attribute makes each use an error instead. The compiler reads the attribute on a declaration from another assembly too, whichever language it was written in, and a call to a class's constructor counts as a use of the class. A use written inside a declaration that is itself deprecated is not reported, so an old member can go on calling another. Where a use is deliberate, `@suppress("deprecated")` silences the warning like any other. In the editor, hover shows the message under the signature and completion marks the item as deprecated.
+With `true` as its second argument, `@Ghul.Obsolete("removed", true)`, the compiler reports each use as an error instead. The compiler reads the attribute on a declaration from another assembly too, whichever language it was written in, and a call to a class's constructor counts as a use of the class. A use written inside a declaration that is itself deprecated is not reported, so one deprecated member can still call another. If a use is deliberate, silence the warning with `@suppress("deprecated")`, as with any other warning. In the editor, hover shows the message under the signature and completion marks the item as deprecated.
 
 ### method implementation flags
 
-`Ghul.MethodImpl` tells the runtime how to treat the method it is written on. Its options become the method's implementation flags rather than an attribute the method has, because the flags are where the runtime reads them: `NO_INLINING` keeps the method out of the inliner, and `SYNCHRONIZED` takes a lock around it. Reflection reads them back with `get_method_implementation_flags`:
+`Ghul.MethodImpl` tells the runtime how to treat the method it is written on. The compiler emits its options as the method's implementation flags rather than as an attribute, because the runtime reads the flags: `NO_INLINING` keeps the method out of the inliner, and `SYNCHRONIZED` takes a lock around it. You can read the flags back through reflection with `get_method_implementation_flags`:
 
 <GhulExample name="dotnet-integration-method-impl" />
 
 ### struct layout
 
-`System.Runtime.InteropServices.StructLayout` on a class or struct sets how its fields are laid out in memory, which is what a native structure the type stands for has to match. A struct is laid out sequentially, in the order its members are declared, unless it asks otherwise. `EXPLICIT` places each field where a `FieldOffset` on it says, so two fields can share the same bytes. Every instance field of such a type needs a `FieldOffset`, and so it has to be a `field` rather than an auto-property. On a little-endian machine the low byte of a `ushort` comes first:
+`System.Runtime.InteropServices.StructLayout` on a class or struct sets how its fields are laid out in memory, so that the type can match a native structure it represents. A struct is laid out sequentially, in the order its members are declared, unless you give it a different layout. With `EXPLICIT`, each field goes at the offset its `FieldOffset` gives, so two fields can share the same bytes. Every instance field of such a type needs a `FieldOffset`, so declare each one as a `field` rather than an auto-property. On a little-endian machine the low byte of a `ushort` comes first:
 
 <GhulExample name="dotnet-integration-struct-layout" />
 
 ## ASP.NET Core
 
-ASP.NET Core minimal APIs work from ghūl. Extension methods aren't exposed as members, so the fluent builder calls go through the `|>` thread-first operator, which passes the left-hand side as the called method's first argument:
+ASP.NET Core minimal APIs work from ghūl. ghūl doesn't expose extension methods as members, so write the fluent builder calls with the `|>` thread-first operator, which passes the left-hand side as the called method's first argument:
 
 <GhulExample name="dotnet-integration-1" />
 
 `app |> map_get(...)` calls the `MapGet` extension on `app`; the route handler is an anonymous function returning an `IResult`.
 
-Controller-style APIs rely on attributes, which apply to classes and methods: `[ApiController]`, `[Route(...)]`, `[HttpGet(...)]` and so on. A parameter-binding attribute such as `[FromBody]` is written as a pragma on the parameter, as in `@Microsoft.AspNetCore.Mvc.FromBody() body: T`.
+Controller-style APIs rely on attributes, which apply to classes and methods: `[ApiController]`, `[Route(...)]`, `[HttpGet(...)]` and so on. Write a parameter-binding attribute such as `[FromBody]` as a pragma on the parameter, as in `@Microsoft.AspNetCore.Mvc.FromBody() body: T`.
 
 ## Entity Framework Core
 
-Entity Framework Core works from ghūl. A context extends `DbContext` and exposes each table as a `DbSet`; EF Core's conventions expect PascalCase names, so `@IL.name` maps the ghūl members onto them:
+Entity Framework Core works from ghūl. A context extends `DbContext` and exposes each table as a `DbSet`; EF Core's conventions expect PascalCase names, so use `@IL.name` to map the ghūl members onto them:
 
 <GhulExample name="dotnet-integration-2" />
 
-The `Products` set and the entity's `Id` and `Name` are the names EF Core's model builder and SQL generation look for. Reads and writes call the async methods directly, with `await` - `save_changes_async` here.
+The `Products` set and the entity's `Id` and `Name` are the names EF Core's model builder and SQL generation look for. For reads and writes, call the async methods directly with `await` - `save_changes_async` here.
 
-`@IL.name("Name")` sets the name a function, method or property has in the compiled assembly, while ghūl code goes on using the name it declares. On a property it also names the accessors `get_Name` and `set_Name`, and `@IL.name.read("...")` or `@IL.name.assign("...")` names one accessor on its own.
+`@IL.name("Name")` sets the name a function, method or property has in the compiled assembly, while ghūl code continues to use the declared name. On a property it also names the accessors `get_Name` and `set_Name`, and `@IL.name.read("...")` or `@IL.name.assign("...")` names one accessor on its own.
 
 ## mocking with NSubstitute
 
-The .NET base libraries include no mocking framework; [NSubstitute](https://nsubstitute.github.io/) is the lowest-friction third-party option from ghūl, and the compiler's own test suite uses it. `Substitute.for` builds a stand-in for a trait, and the `Returns` extension stubs a call through `|>`:
+The .NET base libraries don't include a mocking framework; [NSubstitute](https://nsubstitute.github.io/) is the lowest-friction third-party option from ghūl. `Substitute.for` builds a stand-in for a trait, and you stub a call by applying the `Returns` extension with `|>`:
 
 <GhulExample name="dotnet-integration-3" />
 
-`for` is a reserved word, so the example escapes it with a backtick. Its argument is the substitute's constructor arguments as an `ARRAY[object]`; a trait has none, so the argument is an empty array. Where a full framework isn't warranted, a hand-written trait implementation is the zero-dependency alternative.
+`for` is a reserved word, so the example escapes it with a backtick. Its argument is the substitute's constructor arguments as an `ARRAY[object]`; a trait doesn't take any, so pass an empty array. If you don't need a full framework, write your own implementation of the trait instead, which avoids the dependency.
 

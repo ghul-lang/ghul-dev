@@ -6,7 +6,7 @@ A ghūl project is composed of a set of ghūl source files. Source files should 
 
 Each source file can contain zero, one or more global definitions. Definitions can be in any order and in any file. Source files can have any name, provided they have a `.ghul`{:text} extension, and can be in any folder under the project root (subject to any source file glob pattern given in the `.ghulproj`{:text})
 
-A file with no `namespace` can mix definitions with statements at the top level, so a whole program can read as a script with no explicit `entry` function. These are called [top-level statements](#top-level-statements).
+A file with no `namespace` can mix definitions with statements at the top level, so you can write a whole program as a script, without an explicit `entry` function. These are called [top-level statements](#top-level-statements).
 
 ## tokens and trees
 
@@ -33,7 +33,7 @@ A line comment that starts with exactly three slashes, with nothing before it on
 
 <GhulExample name="syntax-8" />
 
-The block documents a declaration when its last line is the line directly above the declaration, or directly above the declaration's first pragma. A blank line, an ordinary comment or any code between the block and the declaration stops the block documenting it.
+The block documents a declaration when its last line is the line directly above the declaration, or directly above the declaration's first pragma. If a blank line, an ordinary comment or any code separates the block from the declaration, the block doesn't document it.
 
 The text is Markdown. The compiler removes `///` and one following space from each line and keeps the rest as written, so a `///` line with nothing after it separates two paragraphs. Describe arguments in a bullet list with one `- name: description` line for each argument, as `repeat_with` does above.
 
@@ -61,13 +61,13 @@ Blocks in ghūl can contain definitions, statements, or a mix of both. Which is 
 
 ## file structure
 
-At its top level a ghūl source file contains [definitions](/definitions.html) and `use` directives; a file with no `namespace` can also contain statements. There is no required ordering and no file header.
+At its top level a ghūl source file contains [definitions](/definitions.html) and `use` directives; a file with no `namespace` can also contain statements. The compiler doesn't require any particular order, or a file header.
 
 <GhulExample name="syntax-2" />
 
 The definitions in a file can be global functions, properties, classes, structs, traits, unions and enums, or `namespace` blocks that group definitions under a name. A definition is visible to the rest of the project regardless of which file it appears in, so how source is split across files is purely a matter of organization.
 
-A file that declares any `namespace` must place all of its definitions inside namespaces. A file with no namespace at all has its definitions placed in a private namespace of their own, which is convenient for small programs and tests. Namespaces, `use` and symbol visibility are covered in full under [definitions](/definitions.html#namespaces).
+A file that declares any `namespace` must place all of its definitions inside namespaces. The compiler places the definitions of a file with no namespace at all in a private namespace of their own, which is convenient for small programs and tests. Namespaces, `use` and symbol visibility are covered in full under [definitions](/definitions.html#namespaces).
 
 ### a `#!` first line
 
@@ -75,7 +75,7 @@ A file can begin with a `#!` line naming an interpreter, as a shell script does.
 
 <GhulExample name="syntax-4" />
 
-With the [`ghul`{:sh} command](/scripts-and-repl#running-a-script) installed, such a file can be marked executable and run directly.
+With the [`ghul`{:sh} command](/scripts-and-repl#running-a-script) installed, you can mark such a file executable and run it directly.
 
 ### file-level pragmas
 
@@ -83,19 +83,19 @@ An ordinary pragma applies to the one definition written after it. A pragma writ
 
 <GhulExample name="syntax-3" />
 
-`@@suppress` is the way to suppress a warning reported at a top-level statement, which has no enclosing definition for an ordinary pragma to wrap. `@@precedence` sets an operator's precedence for the rest of the file.
+Use `@@suppress` to suppress a warning reported at a top-level statement: a top-level statement isn't inside a definition, so an ordinary pragma can't apply to it. `@@precedence` sets an operator's precedence for the rest of the file.
 
 ## imports
 
-A file sees the built-in types, such as `int` and `string`, and the operators on them without any `use`: they are declared in the namespace `Ghul.Intrinsics`, which every file imports implicitly. Everything else the runtime library provides is imported like any other library, with `use Ghul.Functional` for the function combinators and `use Ghul.Pipes` for the sequence functions. The rest of `use` is covered under [definitions](/definitions.html#importing-symbols-with-use).
+Every file can use the built-in types, such as `int` and `string`, and the operators on them without a `use`: they are declared in the namespace `Ghul.Intrinsics`, which every file imports implicitly. Import everything else the runtime library provides as you would any other library, with `use Ghul.Functional` for the function combinators and `use Ghul.Pipes` for the sequence functions. The rest of `use` is covered under [definitions](/definitions.html#importing-symbols-with-use).
 
 ### `use default`
 
-`use default` imports the names most programs want before they want anything else: `IO.Std.write_line`, the sequence functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
+`use default` imports the names most programs need first: `IO.Std.write_line`, the sequence functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
 
 <GhulExample name="syntax-5" />
 
-Like any `use`, it applies only to the file or namespace block it is written in. A project can replace the set with its own list, with the `--default-use` compiler flag or the `<GhulDefaultUses>`{:text} MSBuild property.
+Like any `use`, it applies only to the file or namespace block it is written in. You can replace the set for a project with your own list, using the `--default-use` compiler flag or the `<GhulDefaultUses>`{:text} MSBuild property.
 
 ### wildcard imports
 
@@ -103,7 +103,7 @@ Like any `use`, it applies only to the file or namespace block it is written in.
 
 <GhulExample name="syntax-6" />
 
-Each name is imported exactly as if it had been named in a `use` of its own, so a clash with a name already in scope is the usual duplicate-use error.
+Each name is imported exactly as if it had been named in a `use` of its own, so if a name clashes with one already in scope, the compiler reports the usual duplicate-use error.
 
 ### type aliases
 
@@ -111,7 +111,7 @@ A `use` whose right-hand side is a type gives that type a second name. An alias 
 
 <GhulExample name="syntax-7" />
 
-An alias is another spelling of the type it names rather than a new type, so a value of either is accepted wherever the other is expected.
+An alias is another spelling of the type it names rather than a new type, so you can use a value of either type wherever the other is expected.
 
 ## top-level statements
 
@@ -121,7 +121,7 @@ A file with no `namespace` can also have statements at its top level. They run i
 
 Definitions in the same file are still hoisted, so a top-level statement can use a function or type declared anywhere in the file. A file with top-level statements can't declare a namespace block, but its namespace can be a [whole-file namespace](/definitions.html#namespaces).
 
-Top-level statements can `await`. The program then runs them until the last one finishes:
+Top-level statements can `await`. The program then ends when the last one finishes:
 
 <GhulExample name="top-level-statements-3" />
 
@@ -129,7 +129,7 @@ In a file with top-level statements, a function can be written with no types in 
 
 <GhulExample name="top-level-statements-2" />
 
-Such a function is private to the file. So is a function with types in its signature that calls one, unless a class, a trait or a function that stays global uses it. A class, a trait, a generic function, an operator or another file can't call either kind, so a function used from any of them needs the types in its signature, and so does everything it calls. The functions can be written in any order, and they can call each other. Like a function literal, such a function can be marked `memo` or `pure`.
+Such a function is private to the file. So is a function with types in its signature that calls one, unless a class, a trait or a function that stays global uses it. A class, a trait, a generic function, an operator or another file can't call either kind, so a function called from any of them must have types in its signature, and so must everything it calls. The functions can be written in any order, and they can call each other. Like a function literal, such a function can be marked `memo` or `pure`.
 
 Otherwise, execution of a program begins at a function named `entry`.
 

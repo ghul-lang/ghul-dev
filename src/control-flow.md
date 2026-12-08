@@ -18,13 +18,13 @@ In ghūl the `assert` statement is used to ensure an expected condition holds an
 
 <GhulExample name="control-flow-1" />
 
-`assert` is also an expression. `assert cond else "msg" in expr` guards a value and chains like `let x in expr`: a failing assert throws, a passing one yields the trailing expression. Any narrowing the condition establishes flows into that expression, so a value checked present reads directly there:
+`assert` is also an expression. `assert cond else "msg" in expr` guards a value and chains like `let x in expr`: a failing assert throws, a passing one yields the trailing expression. Any narrowing from the condition applies in that expression, so if the condition checks that a value is present, the expression can use it directly:
 
 <GhulExample name="control-flow-51" />
 
 ## if statement
 
-If statements allow the execution of different code blocks based on specific conditions. An `if` is also an expression that yields the value of its chosen branch; see [if as an expression](/expressions#conditional).
+An `if` statement runs different blocks of code depending on conditions. An `if` is also an expression that yields the value of its chosen branch; see [if as an expression](/expressions#conditional).
 
 ### if-then-fi
 
@@ -36,7 +36,7 @@ This is the simplest form of a conditional statement. It checks a condition and 
 
 ### if-then-else-fi
 
-This form allows for an alternative block of code to be executed if the condition is false.
+This form adds an alternative block of code, which runs if the condition is false.
 
 <GhulExample name="control-flow-4" />
 
@@ -56,41 +56,41 @@ An `if` condition that proves something stronger about a value - an `isa` test o
 
 ### if let
 
-`cast T?(x)` views `x` as type `T`, and yields the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: a value that is not a `T` raises `Ghul.InvalidCastException` there, and a `cast-may-throw` warning says so at the site. See [type cast](/expressions.html#type-cast) for the other forms of cast.
+`cast T?(x)` views `x` as type `T`, and yields the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: a value that is not a `T` raises `Ghul.InvalidCastException` there, and the compiler reports a `cast-may-throw` warning at the cast. See [type cast](/expressions.html#type-cast) for the other forms of cast.
 
 <GhulExample name="control-flow-12" />
 
-`if let` folds that into the `if` itself: it puts a `let` definition in the condition of an `if` or `elif`. The then-branch runs only when the value is present, with the variable in scope (and narrowed) just within that branch:
+`if let` combines the cast and the test in the `if` itself: you write a `let` definition in the condition of an `if` or `elif`. The then-branch runs only when the value is present, with the variable in scope (and narrowed) just within that branch:
 
 <GhulExample name="control-flow-13" />
 
-A type on the variable (`c: Cat`) makes it a type test. `elif let` chains these, so a sequence of type tests reads as one construct:
+Give the variable a type (`c: Cat`) to make it a type test. Use `elif let` to chain these, so a sequence of type tests reads as one construct:
 
 <GhulExample name="control-flow-14" />
 
-With no type given for the local variable, `if let` tests that the value is present. This is the natural way to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so there is no need for an explicit `!`.
+With no type given for the local variable, `if let` tests that the value is present. This is the natural way to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so you don't need an explicit `!`.
 
 <GhulExample name="control-flow-15" />
 
-An `if let` can also destructure, exactly like a plain `let`, including `_` to discard a field that is not needed:
+An `if let` can also destructure, exactly like a plain `let`, including `_` to discard a field you don't need:
 
 <GhulExample name="control-flow-16" />
 
-Destructuring comes in two forms. The positional form above, `(a, b)`, matches elements by position. The by-name form, `(local = field, ...)`, pulls each element from the named field instead: the left of each `=` is the local variable being introduced, the right names the member it is read from, so `(x = x, y = y) = point` introduces `x` and `y` from the fields of the same name, and `(new_x = x, new_y = y) = point` renames them. Each group of parentheses is either entirely positional or entirely by-name, and nested groups choose independently.
+Destructuring comes in two forms. The positional form above, `(a, b)`, matches elements by position. The by-name form, `(local = field, ...)`, pulls each element from the named field instead: the left of each `=` is the local variable being introduced, the right names the member it is read from, so `(x = x, y = y) = point` introduces `x` and `y` from the fields of the same name, and `(new_x = x, new_y = y) = point` renames them. Each group of parentheses is either entirely positional or entirely by-name, and each nested group can use either form, independently of the others.
 
 A trailing `/\` guard gates the branch on a further condition, evaluated with the new variable already in scope:
 
 <GhulExample name="control-flow-55" />
 
-Several comma-separated clauses can appear in one `if let`; every clause's test and any guard must pass, and later clauses see the variables the earlier ones introduced, as in `if let outer = holder, inner = outer.value then`. A destructure leaf can also be a literal - an integer, string, character, boolean, `null`, or a qualified enum member - which adds an equality test at that position rather than introducing a variable, so `if let (1, name) = pair then` matches only when the first element is 1. Literal leaves are allowed only in refutable positions like `if let` and `case`.
+Several comma-separated clauses can appear in one `if let`; every clause's test and any guard must pass, and later clauses can use the variables the earlier ones introduced, as in `if let outer = holder, inner = outer.value then`. A destructure leaf can also be a literal - an integer, string, character, boolean, `null`, or a qualified enum member - which adds an equality test at that position rather than introducing a variable, so `if let (1, name) = pair then` matches only when the first element is 1. Literal leaves are allowed only in refutable positions like `if let` and `case`.
 
 A leaf can instead match against a value that already exists: prefixing a name with `~` tests the source position for equality with that value rather than declaring a new variable. The marked value is read where the pattern is, so it can be anything equality can compare - a parameter, a local variable, a field:
 
 <GhulExample name="control-flow-59" />
 
-As with literal leaves, the comparison is the one `=~` would make, so strings match by content. A leading `~` is rejected where a leaf can only bind - a formal argument or an anonymous function's parameter list.
+As with literal leaves, the comparison is the one `=~` would make, so strings match by content. The compiler rejects a leading `~` where a leaf can only define a new variable: in a formal argument or an anonymous function's parameter list.
 
-When the tested value is a member path and the local should take the path's last name, the `name =` can be dropped: `if let order.customer` introduces `customer` holding `order.customer` and enters the branch when it is present, and `if let zoo.pet: Cat` does the same with a type test. A trailing `?` on the presence form (`if let order.customer?`) is accepted but not required.
+When the tested value is a member path and you want the local variable to take the path's last name, you can leave out the `name =`: `if let order.customer` introduces `customer` holding `order.customer` and enters the branch when it is present, and `if let zoo.pet: Cat` does the same with a type test. You can add a trailing `?` to the presence form (`if let order.customer?`), but it isn't required.
 
 <GhulExample name="control-flow-58" />
 
@@ -126,11 +126,11 @@ This loop skips the call to `write_line` when counter is 3.
 
 ### while let
 
-`while let` is the loop form of `if let`: the loop runs while the refutable pattern matches, with the bound names fresh on each iteration. It takes the same shapes as `if let` - bare presence, type ascription, destructure, `/\` guards, and comma-separated clauses:
+`while let` is the loop form of `if let`: the loop runs while the refutable pattern matches, with the variables it defines fresh on each iteration. It accepts the same forms as `if let` - bare presence, type ascription, destructure, `/\` guards, and comma-separated clauses:
 
 <GhulExample name="control-flow-52" />
 
-A `while` condition also narrows its body the same way an `if` condition narrows its then-branch, so `while isa Cat(a) do a.purr() od` reaches a `Cat`-only member without an inner cast.
+A `while` condition also narrows its body the same way an `if` condition narrows its then-branch, so in `while isa Cat(a) do a.purr() od` the body can call a `Cat`-only member without a cast.
 
 ## for statement
 
@@ -182,7 +182,7 @@ Every loop form is also an expression of optional type `T?`: a `break` with a va
 
 <GhulExample name="control-flow-60" />
 
-When the context already expects an optional - a typed `let`, a call argument, a return - the loop's element type comes from it.
+When the context already expects an optional - a typed `let`, a call argument, a return - the compiler takes the loop's element type from it.
 
 A valued break delivers to the nearest enclosing loop *that consumes a value*, so it can carry a result out of several nested loops at once: the inner loop below is an ordinary statement, and the break crosses it on the way out:
 
@@ -192,7 +192,7 @@ A valued break with no consuming loop anywhere around it is a compile error, the
 
 ## case statement
 
-`case` branches on a scrutinee value. Each `when` arm is introduced by `then`, an optional `else` catches the rest, and the construct closes with `esac`. There is no fall-through, and a `when` can list several values matched by equality. See [unions and pattern matching](/unions-and-pattern-matching) for examples of matching unions, tuples and lists:
+`case` branches on a scrutinee value. Each `when` arm is introduced by `then`, an optional `else` catches the rest, and the construct closes with `esac`. Control doesn't fall through from one arm to the next, and a `when` can list several values matched by equality. See [unions and pattern matching](/unions-and-pattern-matching) for examples of matching unions, tuples and lists:
 
 <GhulExample name="control-flow-32" />
 
@@ -208,11 +208,11 @@ A `when null` label matches absence - for reference types, value types, and unco
 
 ### pattern arms
 
-A `when` arm can take a pattern instead of an equality list, mirroring [`if let`](#if-let): `when v: T then` type-tests and introduces the variable, `when (a, b) then` destructures, and `when _: T then` type-tests without introducing one. A bare identifier stays an equality test - `when v then` compares against the value of `v` in scope and introduces no new local. A pattern arm can take a trailing `/\` guard; the names the pattern introduces are in scope in the guard and the arm body, and a failing guard falls through to the next arm as though the pattern hadn't matched:
+A `when` arm can take a pattern instead of an equality list, mirroring [`if let`](#if-let): `when v: T then` type-tests and introduces the variable, `when (a, b) then` destructures, and `when _: T then` type-tests without introducing one. A bare identifier stays an equality test - `when v then` compares against the value of `v` in scope and doesn't introduce a new local variable. A pattern arm can take a trailing `/\` guard; the names the pattern introduces are in scope in the guard and the arm body, and a failing guard falls through to the next arm as though the pattern hadn't matched:
 
 <GhulExample name="control-flow-54" />
 
-Narrowing works like `if let`'s: an arm's type test narrows the scrutinee within its body, and so does a test made by the arm's own guard.
+Narrowing works like `if let`'s: an arm's type test narrows the scrutinee within its body, and so does a test made by the arm's guard.
 
 ### sequence patterns
 
@@ -220,15 +220,15 @@ A pattern in square brackets matches a list or an array by its length, and defin
 
 <GhulExample name="control-flow-62" />
 
-`[]` and `[x, ..rest]` together cover every list, so the `case` doesn't need an `else`. Where the pattern can't fail to match, as in a `let`, a list of the wrong length throws `Ghul.AssertFailedException`.
+`[]` and `[x, ..rest]` together cover every list, so the `case` doesn't need an `else`. In a `let`, and anywhere else the pattern must match, a list of the wrong length throws `Ghul.AssertFailedException`.
 
-A sequence pattern also matches a lazy sequence, such as a pipeline's result, a generator's result or a string. The match reads only the elements the pattern needs, so a sequence that never ends can be matched, and the rest is a lazy sequence of the elements that follow:
+A sequence pattern also matches a lazy sequence, such as a pipeline's result, a generator's result or a string. The match reads only the elements the pattern needs, so you can match a sequence that never ends, and the rest is a lazy sequence of the elements that follow:
 
 <GhulExample name="control-flow-63" />
 
 ### exhaustiveness
 
-A `case` over a closed domain - a union's variants, `bool`, an enum, or a class hierarchy closed to the assembly - is checked for exhaustiveness. A missing case in a `case` statement warns (`non-exhaustive-case`); in a `case` expression it is an error. An arm that doesn't match anything the earlier arms left warns (`redundant-case-arm`), and an `else` that can never run warns (`dead-case-else`). An expression-position `case` over an open domain needs an `else`, unless the expected type has a default value to fall back on.
+A `case` over a closed domain - a union's variants, `bool`, an enum, or a class hierarchy closed to the assembly - is checked for exhaustiveness. If a `case` statement omits a case, the compiler reports a warning (`non-exhaustive-case`); in a `case` expression, it reports an error. The compiler also warns about an arm that doesn't match anything the earlier arms left (`redundant-case-arm`), and about an `else` that can never run (`dead-case-else`). An expression-position `case` over an open domain must have an `else`, unless the expected type has a default value the compiler can fall back on.
 
 ### scope
 
@@ -260,18 +260,18 @@ The try-catch-finally-yrt block in ghūl consists of four parts:
 
 * try block: the block where code that might throw an exception is placed.
 * exception to catch: exceptions that are assignment compatible with this class will be caught and control will enter the catch block
-* catch block: this code block catches and handles exceptions. It takes an exception variable and a type.
+* catch block: this code block catches and handles exceptions. It declares an exception variable and a type.
 * finally block: this code block is executed after the try and catch blocks, regardless of whether an exception was thrown or not. It is typically used for clean-up code.
 
 <GhulExample name="control-flow-36" />
 
-If different types of exception should be caught, then there can be multiple exception clauses and catch blocks
+To catch different types of exception, use multiple exception clauses and catch blocks
 
 <GhulExample name="control-flow-37" />
 
 ### try-catch-yrt
 
-The finally clause can be omitted if no clean-up is required
+You can omit the finally clause if you don't need clean-up
 
 <GhulExample name="control-flow-38" />
 
@@ -279,7 +279,7 @@ The finally clause can be omitted if no clean-up is required
 
 ### try-finally-yrt
 
-The catch clause can be omitted if no exceptions need to be caught but clean-up is still required
+You can omit the catch clause if you don't need to catch any exceptions but still need clean-up
 
 <GhulExample name="control-flow-40" />
 
@@ -307,7 +307,7 @@ In functions of non-void return type, `return` statements must return a value of
 
 ### default return
 
-If execution reaches the end of a non-void function without encountering a return statement, and the body has no [tail](/expression-oriented-programming.html#block-bodies-return-their-tail) to take a value from, then the default value of the function's return type is returned to the caller.
+If execution reaches the end of a non-void function without encountering a return statement, and the body doesn't have a [tail](/expression-oriented-programming.html#block-bodies-return-their-tail) to take a value from, then the default value of the function's return type is returned to the caller.
 
 <GhulExample name="control-flow-45" />
 

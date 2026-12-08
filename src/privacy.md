@@ -6,9 +6,9 @@ ghul.dev counts visits so that we can see the site works and which pages and exa
 
 The counter is [GoatCounter](https://www.goatcounter.com), running on this site's own server. For each page view it records the page, the page you came from, your browser, operating system and screen size, and the country and region worked out from your address. The address itself is not stored.
 
-It also counts what happens on a page: which examples are opened, edited and run, whether a run compiled and finished, whether the editor's analysis connected, how long the first run took, in bands such as 1-3 seconds, and failures in the browser, by kind. Nothing you type, no source code and no message from the compiler is ever part of a count.
+It also counts what happens on a page: which examples are opened, edited and run, whether a run compiled and finished, whether the editor's analysis connected, how long the first run took, in bands such as 1-3 seconds, and failures in the browser, by kind. It never counts anything you type, any source code, or any message from the compiler.
 
-Page views from one visit share a random value, held for at most eight hours, so a path through the site can be seen. Nothing is written to your browser to do this. Counts are kept for 180 days.
+Page views from one visit share a random value, held for at most eight hours, so that we can see a path through the site. This doesn't write anything to your browser. Counts are kept for 180 days.
 
 ## server logs
 
@@ -20,12 +20,12 @@ The playground, the REPL and the example editors send your code to the server to
 
 ## other services
 
-The playground, the REPL and the example editors load their font from [jsDelivr](https://www.jsdelivr.com). The Rosetta Code pages and the playground's examples fetch their source from GitHub, and the install instructions ask NuGet for the current version numbers. Those services see these requests as they would any other.
+The playground, the REPL and the example editors load their font from [jsDelivr](https://www.jsdelivr.com). The Rosetta Code pages and the playground's examples fetch their source from GitHub, and the install instructions fetch the current version numbers from NuGet. Those services see these requests as they would any other.
 
 ## what your browser keeps
 
-The playground keeps what is in its editor, so that it is still there when you come back. The site remembers whether you chose the light or dark theme.
+The playground saves the contents of its editor in your browser, so that they are still there when you come back. The site remembers whether you chose the light or dark theme.
 
 ## not being counted
 
-Visit [ghul.dev/#toggle-goatcounter](https://ghul.dev/#toggle-goatcounter) once in each browser you use and nothing from that browser is counted, on the site, the playground or the REPL. Visiting it again turns counting back on. Clearing the site's data in your browser also turns counting back on.
+Visit [ghul.dev/#toggle-goatcounter](https://ghul.dev/#toggle-goatcounter) once in each browser you use, and visits from that browser are no longer counted on the site, the playground or the REPL. Visiting it again turns counting back on. Clearing the site's data in your browser also turns counting back on.

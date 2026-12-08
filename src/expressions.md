@@ -20,23 +20,23 @@ Integer literals consist of an optional radix (base), followed by a sequence of 
 <GhulExample name="expressions-4" />
 
 ### array
-Array literals are constructed from a comma separated list of element values enclosed in `[` and `]`. The array element type is inferred as the most specific type compatible with all elements (which may be `object` if no more specific ancestor type exists). The resulting type is `ARRAY[E]`, where `E` is the inferred element type. An array is a read-only list, so it can be used wherever an `E[]` is expected: `E[]` is `Collections.List[E]`, the type of anything with a `count` and a read-only indexer. 
+Array literals are constructed from a comma separated list of element values enclosed in `[` and `]`. The array element type is inferred as the most specific type compatible with all elements (which may be `object` if no more specific ancestor type exists). The resulting type is `ARRAY[E]`, where `E` is the inferred element type. An array is a read-only list, so you can use it wherever an `E[]` is expected: `E[]` is `Collections.List[E]`, the type of anything with a `count` and a read-only indexer. 
 
 <GhulExample name="expressions-5" />
 
 ### tuple
 
-Tuple literals are constructed from a comma separated list of elements enclosed in `(` and `)`. Each element can be a bare value or a named value, and each element can optionally specify a type. Where explicit types are omitted, element types will be inferred.
+Tuple literals are constructed from a comma separated list of elements enclosed in `(` and `)`. Each element can be a bare value or a named value, and each element can optionally specify a type. If you omit the types, the compiler infers them.
 
 <GhulExample name="expressions-6" />
 
-If tuple elements are not explicitly named, they are assigned names consisting of a back-tick followed by an index
+If you don't name the tuple elements, the compiler names each one with a back-tick followed by its index
 
 <GhulExample name="expressions-7" />
 
 ### function
 
-Function literals are constructed from an parenthesized argument list, a return type, and a return expression or a function body. If there is only one argument, no parentheses are needed.
+Function literals are constructed from a parenthesized argument list, a return type, and a return expression or a function body. If there is only one argument, you can leave out the parentheses.
 
 #### expression body function literal
 
@@ -48,11 +48,11 @@ Function literals are constructed from an parenthesized argument list, a return 
 
 #### type inference
 
-Return type can usually be omitted provided it can be inferred from the type of the expression body or any values returned from the block body
+You can usually omit the return type, if the compiler can infer it from the type of the expression body or from the values returned from the block body
 
 <GhulExample name="expressions-10" />
 
-Argument types usually can be inferred if the function literal is being passed into a function.
+The compiler can usually infer the argument types if you pass the function literal to a function.
 
 <GhulExample name="expressions-11" />
 
@@ -68,19 +68,19 @@ An immutable `let` is captured by value, a snapshot taken when the function lite
 
 ## arithmetic
 
-Arithmetic expressions allow you to perform mathematical calculations using operators such as `+`, `-`, `*`, `/`, and `%`.
+Arithmetic expressions perform calculations with operators such as `+`, `-`, `*`, `/`, and `%`.
 
 <GhulExample name="expressions-15" />
 
 ## comparison
 
-Comparison expressions allow you to compare values using operators such as `==`, `!=`, `<`, `>`, `<=`, and `>=`.
+Comparison expressions compare values with operators such as `==`, `!=`, `<`, `>`, `<=`, and `>=`.
 
 <GhulExample name="expressions-16" />
 
 ## short circuit logical
 
-Logical expressions allow you to combine or negate boolean values using the `/\` (logical AND), `\/` (logical OR), and `!` (logical NOT) operators.
+Logical expressions combine or negate boolean values with the `/\` (logical AND), `\/` (logical OR), and `!` (logical NOT) operators.
 
 <GhulExample name="expressions-17" />
 
@@ -88,7 +88,7 @@ Evaluation stops as soon as the result is known
 
 ## conditional
 
-Conditional expressions allow you to evaluate different expressions based on a condition using the `if`-`then`-`else` construct.
+A conditional expression uses `if`-`then`-`else` to choose which expression to evaluate, depending on a condition.
 
 <GhulExample name="expressions-18" />
 
@@ -96,17 +96,17 @@ Without an `else`, an `if` expression yields an optional: the branch's value whe
 
 <GhulExample name="expressions-31" />
 
-Where the context needs the non-optional type, the `else` is still required.
+If the context expects the non-optional type, you still need the `else`.
 
 ## case expression
 
-A `case` expression yields the value of the matched arm. It needs an `else` arm unless its arms already cover every possible value, as arms for each variant of a union do; the arm values and the `else` agree on a type:
+A `case` expression yields the value of the matched arm. It must have an `else` arm unless its arms already cover every possible value, as arms for each variant of a union do; the arm values and the `else` agree on a type:
 
 <GhulExample name="expressions-29" />
 
 ## function call
 
-Function call expressions allow you to invoke functions and methods by providing the necessary arguments.
+A function call expression calls a function or method with the arguments you pass it.
 
 <GhulExample name="expressions-19" />
 
@@ -116,41 +116,41 @@ The `|>` operator threads its left side into the call on its right as that call'
 
 <GhulExample name="thread-first-1" />
 
-The right side must be call-shaped: a free function, a constructor, or a method call on a receiver. The left side always becomes the first argument; the call is otherwise resolved exactly as if it had been written without the `|>`. `|>` performs an ordinary call: it is how the sequence functions in `Ghul.Pipes` are chained into a pipeline.
+The right side must be call-shaped: a free function, a constructor, or a method call on a receiver. The left side always becomes the first argument; the call is otherwise resolved exactly as if it had been written without the `|>`. `|>` performs an ordinary call, and you use it to chain the sequence functions in `Ghul.Pipes` into a pipeline.
 
-`&|>` and `||>` are thread-first operators that look inside an optional or a union first, and skip the call when there is nothing for it to take. They are compared with `|>` in [functional programming](/functional-programming#thread-first-operators).
+`&|>` and `||>` are thread-first operators that look inside an optional or a union first, and skip the call when there isn't a value to pass to it. [Functional programming](/functional-programming#thread-first-operators) compares them with `|>`.
 
 ## property access
 
-Property access expressions allow you to access the properties of an object using the dot notation.
+A property access expression uses dot notation to access a property of an object.
 
 <GhulExample name="expressions-20" />
 
 ## indexer
 
-Indexer expressions allow you to access elements of an array or collection using square brackets.
+An indexer expression uses square brackets to access an element of an array or collection.
 
 <GhulExample name="expressions-21" />
 
 ## constructor
 
-Constructor expressions allow you to create new instances of classes or structs by invoking their constructors.
+A constructor expression creates a new instance of a class or struct by calling one of its constructors.
 
 <GhulExample name="expressions-22" />
 
 ## type cast
 
-A type cast converts a value from one type to another explicitly, using the `cast` keyword. Scalar conversions, casts between unrelated reference types, and .NET user-defined conversion operators all go through it:
+A type cast converts a value from one type to another explicitly, using the `cast` keyword. Use it for scalar conversions, casts between unrelated reference types, and .NET user-defined conversion operators:
 
 <GhulExample name="expressions-23" />
 
-The target type can be left out when the surrounding expression already determines it. `cast(v)` converts `v` to whatever type the position it sits in calls for - a typed `let` initializer, an assignment, a `return` or `=>` body, a parameter of the function or operator being called, an index:
+You can leave out the target type when the surrounding expression already determines it. `cast(v)` converts `v` to the type expected where it is written - a typed `let` initializer, an assignment, a `return` or `=>` body, a parameter of the function or operator being called, an index:
 
 <GhulExample name="expressions-30" />
 
-`cast(v)` is rejected where the position supplies no type at all, or where more than one overload or operator would accept it.
+The compiler rejects `cast(v)` if its position doesn't determine a type, or if more than one overload or operator would accept it.
 
-A cast written with an optional target yields rather than throwing: `cast T?(x)` is the absent value when `x` is not a `T`, which is the form [`if let`](/control-flow.html#if-let) builds on. Without the `?` the cast is checked: a failed one raises `Ghul.InvalidCastException` at the point of the cast, and a `cast-may-throw` warning says so at the site.
+A cast to an optional target doesn't throw: `cast T?(x)` is the absent value when `x` is not a `T`, and [`if let`](/control-flow.html#if-let) is built on this form. Without the `?` the cast is checked: a failed one raises `Ghul.InvalidCastException` at the point of the cast, and the compiler reports a `cast-may-throw` warning there.
 
 ## default value (`_`)
 
@@ -170,13 +170,13 @@ A `let ... in ...` expression introduces one or more local variables that are in
 
 ## block
 
-A parenthesised block is a sequence of statements in `(` and `)` that produces a value. The value is the block's tail expression, or any `return E` whose target is the block. A block gives an expression room for intermediate local variables, loops, and early exits:
+A parenthesised block is a sequence of statements in `(` and `)` that produces a value. The value is the block's tail expression, or any `return E` whose target is the block. Use a block when an expression needs intermediate local variables, loops, or early exits:
 
 <GhulExample name="expressions-28" />
 
 A `return E` inside a block yields from the block, not from the enclosing function.
 
-`val` ... `lav` is the historical spelling of the same construct, and is headed for removal. Write the parenthesised form.
+`val` ... `lav` is the historical spelling of the same construct, and will be removed. Write the parenthesised form.
 
 These are the main types of expressions in ghūl. They can be combined and nested to form more complex expressions and statements:
 

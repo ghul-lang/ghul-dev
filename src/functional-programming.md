@@ -12,10 +12,10 @@ unless declared `mut`, arrays and tuples can't be changed, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
 by cases. Pipelines, generators and list comprehensions process sequences
 without changing them. The compiler proves most functions store-free, and
-takes a `pure` declaration on trust where the proof falls short.
+takes a `pure` declaration on trust for those it can't.
 
-Mutable state is there when a program needs it: a `let mut` variable, a
-`LIST`, a `public` property. A few things work differently from ML-family
+When you need mutable state, you can use a `let mut` variable, a
+`LIST` or a `public` property. A few things work differently from ML-family
 languages: functions are not curried, function literals are not generic, and
 a function is not defined clause by clause. Each has a substitute: `curry`,
 a generic named function, and a function whose body is a `case`.
@@ -33,9 +33,9 @@ operator is not an identifier. A static member operator is named through its
 type, as in ``V.`+``, and so is a built-in operator on a scalar type, as in
 ``int.`+``.
 
-A bare operator, such as `` `+ ``, names whichever `+` the expression `a + b`
-would choose for the parameter types of the function it's expected as, by the
-same overload resolution. A bare operator can also head a call with `*` in
+A bare operator, such as `` `+ ``, refers to the `+` that overload resolution
+chooses for `a + b` when `a` and `b` have the parameter types of the function
+type the context expects. A bare operator can also head a call with `*` in
 place of an operand, so `` `-(10, *) `` is `x => 10 - x`:
 
 <GhulExample name="functional-programming-37" />
@@ -57,7 +57,7 @@ Global functions and methods can do both, and can be generic:
 <GhulExample name="functional-programming-11" />
 
 A function literal has one type, taken from its context, so it can't be
-generic. Where the same code has to work for several types, write it as a
+generic. If you want the same code to work for several types, write it as a
 generic global function or method.
 
 ## data by cases
@@ -78,7 +78,7 @@ unwraps in one step:
 
 <GhulExample name="optional-types-1" />
 
-Optional types have [their own page](/optional-types.html). A computation that can fail with a reason returns the runtime library's `Result[T, E]` instead: see [handling errors](/error-handling).
+Optional types have [their own page](/optional-types.html). For a computation that can fail with a reason, return the runtime library's `Result[T, E]` instead: see [handling errors](/error-handling).
 
 ## thread-first operators
 
@@ -90,7 +90,7 @@ Three operators pass the value on their left to the call on their right, as its 
 | `x &\|> f()` | the value of an optional, or the field of a union's default variant | absent, or another variant |
 | `r \|\|> f()` | the field of the union's other variant, such as the error in a `Result` | the default variant |
 
-A skipped call's arguments are not evaluated, and the value on the left is passed on unchanged. When the call is made, what `&|>` and `||>` give depends on what `f` returns:
+A skipped call's arguments are not evaluated, and the value on the left is passed on unchanged. When the call is made, the result of `&|>` and `||>` depends on what `f` returns:
 
 | operator | `f` returns another type | `f` returns the same kind of value |
 |---|---|---|
@@ -105,16 +105,17 @@ On an optional, the result of `&|>` is always optional, so a chain of `&|>` stag
 
 ## defining functions by cases
 
-ghūl doesn't define a function clause by clause. Two things do that job.
-Overloads choose between functions by the types of the arguments. A `case`
+You can't define a function clause by clause in ghūl. Two other features do
+that job. Overload resolution chooses between functions by the types of the
+arguments. A `case`
 as the body of a function chooses between arms by the values of the
 arguments; over several arguments, the `case` is over a tuple of them. The
 compiler checks the arms for exhaustiveness as it does any other `case`:
 
 <GhulExample name="functional-programming-35" />
 
-A named function calls itself by name. A function literal has no name, so
-it calls itself with `rec`:
+A named function can call itself by name. A function literal has no name, so
+it uses `rec` to call itself:
 
 <GhulExample name="functional-programming-3" />
 
@@ -160,8 +161,8 @@ read-only.
 
 A postfix `pure` modifier declares that a function stores nothing on the
 heap, and calls nothing that does. The compiler proves most functions
-store-free without it. Where the proof falls short, write `pure`: the
-compiler takes the declaration on trust. What it does check is that every
+store-free without it. If the compiler can't prove it, write `pure`, and the
+compiler takes the declaration on trust. The compiler does check that every
 override or implementation of a pure member is pure too.
 
 A function type can be pure, so a function can require that the function it
@@ -207,7 +208,7 @@ An `if` clause narrows what it tests, as an `if` statement does: in `[name.lengt
 
 The result is an array. Its element type is the type of the element expression, or the element type of the list or array the context expects. The closing bracket ends the comprehension, so you can use one on either side of `|>`.
 
-A comprehension's loops are its own. You can't `break` or `continue` out of one, and it can't contain a `yield`, an `await` or a `try`. A function literal inside a comprehension is a separate function body, so these restrictions don't apply inside it.
+You can't `break` or `continue` out of a comprehension's loops, and a comprehension can't contain a `yield`, an `await` or a `try`. A function literal inside a comprehension is a separate function body, so these restrictions don't apply inside it.
 
 The same clauses written in braces make a lazy comprehension. Its result is a `Pipe[T]` rather than an array, and it produces its elements one at a time as the sequence is read, so its source can be a sequence that never ends, and nothing is computed for elements that are never read:
 
@@ -229,7 +230,7 @@ another sequence, which suits a recursive generator:
 
 A generator's result is an ordinary sequence, so the sequence functions chain
 onto it, and each read of it runs the body from the start. A function literal that contains `yield` is a generator too, and captures
-the variables around it as any function literal does. [Generators](/async-and-generators.html) have more detail.
+the variables around it as any function literal does. [Generators](/async-and-generators.html) describes them in more detail.
 
 ### streams
 
@@ -258,16 +259,16 @@ The type arguments to `stream` are inferred from the initial state and from
 what the step function yields.
 
 When each element is also the state for the next step, `iterate(seed, next)`
-is simpler: it reads `seed`, then `next(seed)`, and so on, without end. A tuple
+is simpler: it produces `seed`, then `next(seed)`, and so on, without end. A tuple
 seed is spread over `next`'s parameters, so `iterate((0, 1), (a, b) => (b, a + b))`
-reads `(0, 1)`, `(1, 1)`, `(1, 2)`, `(2, 3)` and onwards.
+produces `(0, 1)`, `(1, 1)`, `(1, 2)`, `(2, 3)` and onwards.
 
 ### seeds and caching
 
 `from(start)` counts upwards from `start` without end, and
 `from(start, step)` counts in steps of `step`. `repeat(value)` produces the
 same value without end, and `repeat(value, count)` produces it `count` times.
-A sequence that never ends needs a stage that stops reading it, such as
+To use a sequence that never ends, add a stage that stops reading it, such as
 `take`:
 
 <GhulExample name="functional-programming-29" />
@@ -285,15 +286,15 @@ A function declared `memo` caches its results by its arguments. Every call goes 
 
 <GhulExample name="functional-programming-38" />
 
-The key is the argument, or the tuple of the arguments when there are several, compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each value a function literal makes has a cache of its own. `memo` doesn't change the function's signature, so callers see an ordinary function.
+The key is the argument, or the tuple of the arguments when there are several, compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each function value made from a function literal has its own cache. `memo` doesn't change the function's signature, so callers see an ordinary function.
 
 ## combining functions
 
 ### composition
 
-The runtime supplies function composition in both reading orders, as `>>`
-and `<<` in namespace `Ghul.Functional`, so a file that composes functions needs
-`use Ghul.Functional`. `f >> g` applies `f` and then `g`, in the same direction as `|>`.
+The runtime library provides function composition in both reading orders, as
+`>>` and `<<` in namespace `Ghul.Functional`, so to compose functions, add
+`use Ghul.Functional` to the file. `f >> g` applies `f` and then `g`, in the same direction as `|>`.
 `f << g` applies `g` and then `f`, the order used in mathematics:
 
 <GhulExample name="functional-programming-26" />
@@ -315,7 +316,7 @@ throws, up to a given number of attempts:
 Partial application fixes some of a function's arguments and leaves the rest
 open. A call with `*` in place of an argument is a function of that argument:
 the compiler evaluates the other arguments once, where the call is written, and
-the function value supplies the `*` positions on each call. A `*` can stand for
+each call to the resulting function fills the `*` positions with its arguments. A `*` can stand for
 any argument of a function, a method, a constructor or an operator, and a call
 can have more than one:
 

@@ -33,8 +33,8 @@ Type arguments can be inferred for constructor calls as well as for function and
 
 <GhulExample name="generics-6" />
 
-A generic type used as a type needs its type arguments. Naming it without
-them is an error:
+When you use a generic type as a type, you must supply its type arguments.
+Naming it without them is an error:
 
 <GhulExample name="generics-14" />
 
@@ -63,21 +63,21 @@ A type bound `[T: SomeType]` requires the type argument to derive from `SomeType
 
 <GhulExample name="generics-7" />
 
-A value whose static type is a bounded type parameter also narrows and destructures through the bound, so `isa`, `if let`, and destructuring reach the bound's subtypes and variants directly, without first converting the value to the bound:
+You can also narrow and destructure a value whose static type is a bounded type parameter through its bound. `isa`, `if let` and destructuring can test for the bound's subtypes and variants directly, without first converting the value to the bound:
 
 <GhulExample name="generics-10" />
 
-Several bounds can be joined with `/\`. The value then behaves as every one of them - a member of any bound is reachable - and the actual type argument has to satisfy each. The comma spelling declares separate type parameters and is not a way to write two bounds:
+You can join several bounds with `/\`. A value of the type parameter then has the members of every bound, and the type argument must satisfy all of them. A comma declares separate type parameters, so you can't use it to write two bounds:
 
 <GhulExample name="generics-11" />
 
 ### members of the bound itself
 
-The *static* members of a bound are reachable through the type parameter itself, written `T.member(...)`. This is how .NET's generic-math interfaces are used, and an operator declared as one of their static virtual members resolves as an ordinary operator once it has been imported by name with `use`:
+You can use the *static* members of a bound through the type parameter, written `T.member(...)`. This is how you use .NET's generic-math interfaces. Once you import an operator declared as one of their static virtual members by name with `use`, it resolves as an ordinary operator:
 
 <GhulExample name="generics-12" />
 
-Without that `use` the operator is not in scope, and importing one leaves the built-in operators as they are. Each operator imports from the interface that declares it, so the addition operator comes from `IAdditionOperators` and the unsigned right shift from `IShiftOperators`. Comparison and equality cannot be imported this way - a type says how it orders and compares by defining `<>` and `=~`.
+Without that `use` the operator is not in scope, and importing one doesn't change the built-in operators. You import each operator from the interface that declares it, so the addition operator comes from `IAdditionOperators` and the unsigned right shift from `IShiftOperators`. You can't import comparison and equality this way: to say how a type orders and compares, define `<>` and `=~` on it.
 
 ### kind constraint
 
@@ -118,13 +118,13 @@ Variance is also automatic in two places: a function type is contravariant in it
 
 A union's type parameters vary as its fields use them. A parameter used only as an output of the variants' fields, the union's shared fields and the traits it implements is covariant. One used only as an input, such as a parameter of a function-typed field, is contravariant. One used both ways, or inside an invariant type such as `LIST[T]`, is invariant. The union's methods don't count, so a method that takes a `T` leaves `T` covariant.
 
-[`Ghul.Result[T, E]`](/error-handling#result) is covariant in both parameters, so a `Result[Cat, Failure]` is a `Result[Animal, Failure]`. A variant written without type arguments takes them from where it is used:
+[`Ghul.Result[T, E]`](/error-handling#result) is covariant in both parameters, so a `Result[Cat, Failure]` is a `Result[Animal, Failure]`. If you write a variant without type arguments, the compiler infers them from where it is used:
 
 <GhulExample name="generics-15" />
 
-A union can declare `[T: out]` or `[T: in]`, as a trait does. The compiler checks the declaration against the fields and reports the field that doesn't keep it. The hover on a union shows each parameter that varies.
+A union can declare `[T: out]` or `[T: in]`, as a trait does. The compiler checks the declaration against the fields and reports any field that breaks it. The hover on a union shows each parameter that varies.
 
-Variance also decides where the returns of a function with an inferred return type join. Instantiations of one union join at that union, with their type arguments joined, and two unrelated error unions join at the trait they share. A function-typed field makes a union contravariant:
+When the compiler infers a function's return type, it also uses variance to decide where the types of the function's returns join. Instantiations of one union join at that union, with their type arguments joined, and two unrelated error unions join at the trait they share. A function-typed field makes a union contravariant:
 
 <GhulExample name="generics-16" />
 

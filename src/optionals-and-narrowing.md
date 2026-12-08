@@ -12,7 +12,7 @@ A type followed by `?` is an *optional* type: a value of `T?` can be present or 
 
 ## a test is enough
 
-`if x?` narrows `x` to its non-optional form inside the branch, so the value reads directly, with no unwrap and no cast:
+`if x?` narrows `x` to its non-optional form inside the branch, so you can use the value directly, without an unwrap or a cast:
 
 <GhulExample name="control-flow-9" />
 
@@ -20,7 +20,7 @@ The same applies to types. An `isa` test narrows a value to the tested class or 
 
 <GhulExample name="control-flow-10" />
 
-Narrowing follows the control flow, not just the branch structure. A guard that returns leaves the code after it narrowed:
+Narrowing follows the control flow, not just the branch structure. After a guard that returns, the value is narrowed in the code that follows:
 
 <GhulExample name="control-flow-11" />
 
@@ -29,7 +29,7 @@ And it applies to fields and properties as well as local variables:
 <GhulExample name="type-inference-4a" />
 
 ::: tip narrowing inlays
-Open ghūl in an editor with the [ghūl language extension](/tooling.html) and small triangle hints mark where narrowing changes: `►` where a value narrows, `◄` where it widens back. The same sigils appear in the code examples on this site.
+If you open ghūl code in an editor with the [ghūl language extension](/tooling.html), small triangle hints mark where narrowing changes: `►` where a value narrows, `◄` where it widens back. The same sigils appear in the code examples on this site.
 :::
 
 ## the narrowing is checked
