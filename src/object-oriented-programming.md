@@ -32,7 +32,7 @@ By default a class can't be subclassed outside the assembly that declares it; ma
 
 ## traits
 
-A [trait](/definitions.html#traits) is ghūl's interface: a set of members a type promises to provide. A class, struct, or union implements a trait by naming it in the header, and the value can then be used at the trait's type wherever the trait is expected. A class extends one superclass but implements any number of traits. A type can also implement a trait from a separate [`impl … for` block](/definitions.html#partial-and-impl-blocks) instead of naming it in the header, which is how you add trait methods to a union.
+A [trait](/definitions.html#traits) is ghūl's interface: a set of members a type promises to provide. A class, struct, or union implements a trait by listing it in the header, and the value can then be used at the trait's type wherever the trait is expected. A class extends one superclass but implements any number of traits. A type can also implement a trait from a separate [`impl … for` block](/definitions.html#partial-and-impl-blocks) instead of listing it in the header, which is how you add trait methods to a union.
 
 A trait member can provide a default body. An implementing type inherits the default, and can override it with different behavior, reaching the default with `super`. Traits combine with generics: a generic trait like `Operation[T]` gives a whole family of implementations one shared shape.
 

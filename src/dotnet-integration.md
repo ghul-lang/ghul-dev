@@ -35,7 +35,7 @@ would in a C# project:
 </ItemGroup>
 ```
 
-The resource is named the way C# names it: the project's `RootNamespace`,
+The resource gets the same name it would have in C#: the project's `RootNamespace`,
 then the file's folder path with each separator turned into a dot, then the
 file name. A `LogicalName` on the item replaces that name. Read the resource
 back through reflection:
@@ -52,7 +52,7 @@ write_line(reader.read_to_end())
 ## name mangling
 When consuming C# code the ghūl compiler transforms symbol names to better match ghūl conventions:
 
-- Class, struct and trait (=interface) names keep their .NET names, except a short list of core types that ghūl names in `UPPER_SNAKE_CASE` (`LIST`, `MAP`, `SET`, `QUEUE`, `STACK`, ...)
+- Class, struct and trait (=interface) names keep their .NET names, except a short list of core types whose ghūl names are in `UPPER_SNAKE_CASE` (`LIST`, `MAP`, `SET`, `QUEUE`, `STACK`, ...)
 - .NET's generic arity suffix is removed, so `KeyValuePair<K, V>` is `Collections.KeyValuePair[K, V]`
 - Enum member names are transformed to `UPPER_SNAKE_CASE`; enum type names are left unchanged, so `Text.StringSplitOptions.RemoveEmptyEntries` is `StringSplitOptions.REMOVE_EMPTY_ENTRIES`
 - Method, property and field names are transformed to `snake_case`
@@ -174,7 +174,7 @@ An auto-property's backing field is named `$` followed by the property name, and
 
 ## attributes
 
-If a pragma's name isn't one of the compiler's own pragmas, it names a .NET attribute, and the compiler emits that attribute on the definition that follows the pragma: a type, a function or method, a field or property, or a single parameter. If there is no plain `Foo`, the compiler looks up `FooAttribute` for `@Foo(...)`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
+If a pragma's name isn't one of the compiler's own pragmas, it refers to a .NET attribute, and the compiler emits that attribute on the definition that follows the pragma: a type, a function or method, a field or property, or a single parameter. If there is no plain `Foo`, the compiler looks up `FooAttribute` for `@Foo(...)`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
 
 ### deprecation
 
@@ -214,7 +214,7 @@ Entity Framework Core works from ghūl. A context extends `DbContext` and expose
 
 The `Products` set and the entity's `Id` and `Name` are the names EF Core's model builder and SQL generation look for. For reads and writes, call the async methods directly with `await` - `save_changes_async` here.
 
-`@IL.name("Name")` sets the name a function, method or property has in the compiled assembly, while ghūl code continues to use the declared name. On a property it also names the accessors `get_Name` and `set_Name`, and `@IL.name.read("...")` or `@IL.name.assign("...")` names one accessor on its own.
+`@IL.name("Name")` renames a function, method or property to the name given, in the compiled assembly, while ghūl code continues to use the declared name. On a property it also renames the accessors to `get_Name` and `set_Name`, and `@IL.name.read("...")` or `@IL.name.assign("...")` renames one accessor.
 
 ## mocking with NSubstitute
 

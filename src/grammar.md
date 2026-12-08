@@ -287,7 +287,7 @@ Body ::= "is" StatementList "si"
        | "innate" QualifiedIdentifier
 ```
 
-A function can be named by an `Operator`, which defines that operator. A function
+A function's name can be an `Operator`, which defines that operator. A function
 with no body (just `;`) is abstract. A `=>` or `innate` body is terminated by `;`;
 a block body (`is` … `si`) is not.
 
@@ -303,7 +303,7 @@ PropertySetter    ::= "=" Identifier Body
 ```
 
 A property with no accessors and the `field` modifier declares a field. A
-`PropertySetter` names the value parameter after `=`. As with functions, a `=>` or
+`PropertySetter` gives the name of the value parameter after `=`. As with functions, a `=>` or
 `innate` accessor body is terminated by `;` and a block body is not.
 
 #### indexer
@@ -626,7 +626,7 @@ starting with `**` bind as power, those starting with any other `*`, or with `/`
 an operator with no recognized first character defaults to user&#8209;5. The
 `@precedence("op", "level")` pragma overrides the precedence of a named operator.
 Both arguments must be string literals (a numeric `level` is not accepted),
-and `level` names a precedence level: `user-1` … `user-8`, or one of the built-in
+and `level` is a precedence level: `user-1` … `user-8`, or one of the built-in
 level names `boolean`, `relational`, `range`, `shift`, `bitwise`, `addition`,
 `multiplication` and `power`.
 

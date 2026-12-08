@@ -52,7 +52,7 @@ This form is used for multiple conditions. If the initial condition is false, th
 
 ### type narrowing
 
-An `if` condition that proves something stronger about a value - an `isa` test on a class or union variant, a `?` presence test on an optional - narrows the value to the stronger type inside the branch, and a guard that leaves the block narrows the code after it. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
+An `if` condition that tests a value's type - an `isa` test on a class or union variant, a `?` presence test on an optional - narrows the value to the more specific type inside the branch, and a guard that leaves the block narrows the code after it. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
 
 ### if let
 
@@ -76,7 +76,7 @@ An `if let` can also destructure, exactly like a plain `let`, including `_` to d
 
 <GhulExample name="control-flow-16" />
 
-Destructuring comes in two forms. The positional form above, `(a, b)`, matches elements by position. The by-name form, `(local = field, ...)`, pulls each element from the named field instead: the left of each `=` is the local variable being introduced, the right names the member it is read from, so `(x = x, y = y) = point` introduces `x` and `y` from the fields of the same name, and `(new_x = x, new_y = y) = point` renames them. Each group of parentheses is either entirely positional or entirely by-name, and each nested group can use either form, independently of the others.
+Destructuring comes in two forms. The positional form above, `(a, b)`, matches elements by position. The by-name form, `(local = field, ...)`, pulls each element from the named field instead: the left of each `=` is the local variable being introduced, the right is the member it is read from, so `(x = x, y = y) = point` introduces `x` and `y` from the fields of the same name, and `(new_x = x, new_y = y) = point` renames them. Each group of parentheses is either entirely positional or entirely by-name, and each nested group can use either form, independently of the others.
 
 A trailing `/\` guard gates the branch on a further condition, evaluated with the new variable already in scope:
 

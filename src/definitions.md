@@ -18,7 +18,7 @@ The explicit type can be wider than the initializer expression:
 
 A trailing `mut` makes the variable reassignable: `let total mut = 0;` defines `total` with initial value 0, and `total` can be assigned again later. A `mut` variable can also be defined with no initializer, as in `let result: int mut;`. It then starts at the default value of its type: zero, `false`, or `null`.
 
-Either form can take its value from `_`, the default-value expression: `let x = _;` initializes `x` to the default value of whatever type the context expects, and `_[T]` names the type explicitly.
+Either form can take its value from `_`, the default-value expression: `let x = _;` initializes `x` to the default value of whatever type the context expects, and `_[T]` gives the type explicitly.
 
 Multiple variables can be defined in the same `let` statement, with each variable either taking its type from its initializer or given an explicit one:
 
@@ -68,7 +68,7 @@ An `entry` that awaits returns `Concurrency.Future`, or `Concurrency.Future[int]
 
 Top-level statements can use the same two values as `args` and `env`.
 
-If a function would be the program's entry point but has any other shape, the compiler reports it, naming what rules it out:
+If a function would be the program's entry point but has any other shape, the compiler reports it, and says what rules it out:
 
 <GhulExample name="definitions-56" />
 
@@ -197,7 +197,7 @@ A `partial` block adds members to a class, struct, or union declared elsewhere i
 
 <GhulExample name="definitions-43" />
 
-An `impl Trait for Type` block additionally makes the target implement a trait, so a type can satisfy a trait without naming it in its header. The trait's type arguments are written on the target after `for`, and inside the body `self` has the concrete target type, so a union's variants can be matched directly:
+An `impl Trait for Type` block additionally makes the target implement a trait, so a type can satisfy a trait without listing it in its header. The trait's type arguments are written on the target after `for`, and inside the body `self` has the concrete target type, so a union's variants can be matched directly:
 
 <GhulExample name="definitions-44" />
 
@@ -271,7 +271,7 @@ In ghūl methods named `init` are constructors. When an object is constructed us
 
 Constructors can be defined in classes and structs.
 
-A constructor must assign every member whose type is not optional before it finishes. The compiler tracks which members each constructor definitely assigns, and reports a `field-definite-assignment` warning on a constructor that can finish with one or more of them unassigned, naming each one: the object it produces would hold null in a member whose type does not allow it:
+A constructor must assign every member whose type is not optional before it finishes. The compiler tracks which members each constructor definitely assigns, and reports a `field-definite-assignment` warning on a constructor that can finish with one or more of them unassigned, listing each one: the object it produces would hold null in a member whose type does not allow it:
 
 <GhulExample name="definitions-49" />
 

@@ -5,7 +5,7 @@ A [native](/native) ghūl program can call a C function directly. To declare the
 <GhulExample name="calling-c-1" />
 
 ::: warning foreign code is unsafe
-The compiler doesn't read C headers, so it can't check that a declaration matches the C function it names. A wrong parameter type, a buffer shorter than the length passed with it, or a pointer used after the memory it points to is released is undefined behavior, as it is in C. The program can crash, or carry on with corrupted memory.
+The compiler doesn't read C headers, so it can't check that a declaration matches the C function it refers to. A wrong parameter type, a buffer shorter than the length passed with it, or a pointer used after the memory it points to is released is undefined behavior, as it is in C. The program can crash, or carry on with corrupted memory.
 :::
 
 Everything on this page works on the native target only. Each example here was built and run as a native executable, and the output shown is what it printed.
@@ -42,7 +42,7 @@ The length isn't checked against the array: passing a length greater than the ar
 
 ## errors
 
-With `errno = <value>`, the function returns `Result[T, int]`. The value names the result that signals failure, and the `ERROR` variant holds the C library's `errno`, read straight after the call. `Ghul.Interop.error_text` returns the C library's description of it:
+With `errno = <value>`, the function returns `Result[T, int]`. The value is the result that signals failure, and the `ERROR` variant holds the C library's `errno`, read straight after the call. `Ghul.Interop.error_text` returns the C library's description of it:
 
 <GhulExample name="calling-c-5" />
 
@@ -106,13 +106,13 @@ The example's manifest, `ghul-project.json`{:text}:
 }
 ```
 
-`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release, checked against what pkg-config gives where it is installed. `install` names what to install, for the message `ghul build`{:sh} shows if the library is missing.
+`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release, checked against what pkg-config gives where it is installed. `install` says what to install, for the message `ghul build`{:sh} shows if the library is missing.
 
-`ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file its soname names, such as `libz.so.1`{:text}. So you only need to install the library's runtime package (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and you don't need a C compiler. The program then needs glibc and the library on the machine it runs on, whereas a statically linked program runs on any Linux.
+`ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file given by its soname, such as `libz.so.1`{:text}. So you only need to install the library's runtime package (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and you don't need a C compiler. The program then needs glibc and the library on the machine it runs on, whereas a statically linked program runs on any Linux.
 
 ## a library of bindings
 
-In a library project, you can declare the C libraries the library binds under `llvm.native` in its manifest. `ghul`{:sh} then checks and links every program that depends on the library against them, and the program's manifest doesn't need to mention the C library. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one such library, `ghul-zlib`. Another project can depend on it from git, naming a branch and a directory of the repository:
+In a library project, you can declare the C libraries the library binds under `llvm.native` in its manifest. `ghul`{:sh} then checks and links every program that depends on the library against them, and the program's manifest doesn't need to mention the C library. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one such library, `ghul-zlib`. Another project can depend on it from git, pointing at a branch and a directory of the repository:
 
 ```json
 "dependencies": {

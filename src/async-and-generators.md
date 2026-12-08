@@ -6,11 +6,11 @@ Every example on this page can be edited and run here: click the pencil to open 
 The [async-await](/examples/async-await) and [generators](/examples/generators) examples are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
-Two kinds of ghūl function can return control to their caller partway through and later carry on from the same point: an asynchronous function does so at an `await` whose task hasn't completed, so the thread isn't blocked while it waits, and a generator does so at each `yield`, producing its sequence one element per request. An asynchronous function is marked by its return type, `Concurrency.Future[T]`, and a generator by returning `T{}` and containing `yield`. Either way, you write the body as ordinary code that runs top to bottom.
+Two kinds of ghūl function can return control to their caller partway through and later carry on from the same point: an asynchronous function does so at an `await` whose task hasn't completed, so the thread isn't blocked while it waits, and a generator does so at each `yield`, producing its sequence one element per request. A function that contains `await` is asynchronous, and must return a task such as `Concurrency.Future[T]`. A function that contains `yield` is a generator, and must return an iterable such as `T{}`. Either way, you write the body as ordinary code that runs top to bottom.
 
 ## asynchronous code
 
-A function is asynchronous when its declared return type is `Concurrency.Future[T]` (or `Concurrency.Future`, for one that produces no value). [Top-level statements](/syntax.html#top-level-statements) can `await` as well, and so can an [`entry` function](/definitions.html#the-entry-point) that returns a `Concurrency.Future`: the program keeps running until their task completes.
+A function that contains `await` is asynchronous, and must return `Concurrency.Future[T]`, or `Concurrency.Future` if it doesn't produce a value. The compiler turns only an asynchronous function into a state machine that can suspend and resume. A function that returns a `Concurrency.Future` without containing `await` is an ordinary function, and its callers can still `await` the task it returns. [Top-level statements](/syntax.html#top-level-statements) can `await` as well, and so can an [`entry` function](/definitions.html#the-entry-point) that returns a `Concurrency.Future`: the program keeps running until their task completes.
 
 Inside such a function, `await e` evaluates to the result of the task `e` once it completes. `let x = await e;` defines a local variable holding the result, and the rest of the function continues:
 
@@ -34,22 +34,19 @@ qualify, and the `await` expression has the type that `get_result` returns:
 <GhulExample name="async-and-generators-2" />
 
 If you `await` a value that doesn't follow the pattern, the compiler
-reports an error naming the first member the value lacks.
+reports an error for the first member the value lacks.
 
 A `try` / `catch` / `finally` around awaiting code works as expected, including a `return` from inside the `try`. The compiler doesn't yet support an `await` inside a `catch` or `finally` handler. You can also handle a faulted task at the call site: reading `.result` on a returned task throws the fault as a `Ghul.AggregateException`.
 
 ## coroutines
 
-An asynchronous function can also return types other than `Concurrency.Future`.
-Any type with .NET's `AsyncMethodBuilderAttribute` can be the return
-type: the attribute names a builder type, and the compiler drives that
-builder instead of the one for tasks.
-
-The runtime library uses this to provide cooperative coroutines in the
-`Concurrency` namespace. Each thread runs its asynchronous code on its
-own event loop, created on first use. The loop runs the work queued on
-it one piece at a time, and a future resumes on the thread that awaited it. `run` drives the
-calling thread's loop until a future completes:
+Asynchronous code runs cooperatively on the thread that starts it. Each
+thread has its own event loop, created on first use, which runs the work
+queued on it one piece at a time. An asynchronous function runs until it
+awaits a task that hasn't completed, and the loop then runs other queued
+work. When the task completes, the function resumes on the thread that
+awaited it. `run` drives the calling thread's loop until a future
+completes:
 
 <GhulExample name="async-and-generators-3" />
 
@@ -57,14 +54,23 @@ calling thread's loop until a future completes:
 already queued, and `sleep(milliseconds)` waits until a deadline has
 passed. Use `Channel[T]` to pass values between futures on the same
 thread, and `Mutex` and `Semaphore` to guard what those futures share.
+[Threads](/threads) describes running work on other threads.
+
+## other task types
+
+An asynchronous function can return a task type other than
+`Concurrency.Future`, such as `System.Threading.Tasks.ValueTask[T]`. Any
+type with .NET's `AsyncMethodBuilderAttribute` works: the attribute specifies
+a builder type, and the compiler uses that builder to create and complete
+the task.
 
 ## generators
 
-A function is a generator when its declared return type is `T{}`, an iterable of `T`, and its body contains `yield E;`. The return type can also be `Iterator[T]` or `Ghul.Pipes.Pipe[T]`. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
+A function that contains `yield` is a generator, and must return `T{}`, an iterable of `T`. Each `yield` produces the next value in the sequence; execution suspends until the caller asks for another value, then resumes from the statement after the `yield`:
 
 <GhulExample name="control-flow-49" />
 
-A generator returning `T{}` or `Pipe[T]` is a sequence, so you can loop over it directly and compose it with `map` / `filter` / `take` and the other [stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent. A generator returning `Iterator[T]` can be read only once, through the iterator the call returns.
+A generator's result is a sequence, so you can loop over it directly and compose it with `map` / `filter` / `take` and the other [stages](/runtime-library.html#stages). Each read of it runs the body from the start, with the arguments it was called with, and two reads in progress at once are independent.
 
 <GhulExample name="control-flow-50" />
 

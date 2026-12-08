@@ -173,7 +173,7 @@ A line starting with `:`{:text} is a command:
 | `:edit 3`{:text} | brings back submission 3 to change and submit as a new one |
 | `:type EXPRESSION`{:text} | shows the type of an expression without running it |
 | `:complete TEXT`{:text} | lists what could follow some text |
-| `:hover TEXT`{:text} | shows what the end of some text names |
+| `:hover TEXT`{:text} | shows what the end of some text refers to |
 | `:ref FILE`{:text} | references an assembly in every later submission |
 | `:nuget PACKAGE [VERSION]`{:text} | references a NuGet package and what it depends on, the latest stable release without a version |
 | `:save FILE`{:text} | writes the submissions that ran to the end to a file |
