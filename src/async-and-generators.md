@@ -40,16 +40,13 @@ A `try` / `catch` / `finally` around awaiting code works as expected, including 
 
 ## coroutines
 
-An asynchronous function can also return types other than `Concurrency.Future`.
-Any type with .NET's `AsyncMethodBuilderAttribute` can be the return
-type: the attribute names a builder type, and the compiler drives that
-builder instead of the one for tasks.
-
-The runtime library uses this to provide cooperative coroutines in the
-`Concurrency` namespace. Each thread runs its asynchronous code on its
-own event loop, created on first use. The loop runs the work queued on
-it one piece at a time, and a future resumes on the thread that awaited it. `run` drives the
-calling thread's loop until a future completes:
+Asynchronous code runs cooperatively on the thread that starts it. Each
+thread has its own event loop, created on first use, which runs the work
+queued on it one piece at a time. An asynchronous function runs until it
+awaits a task that hasn't completed, and the loop then runs other queued
+work. When the task completes, the function resumes on the thread that
+awaited it. `run` drives the calling thread's loop until a future
+completes:
 
 <GhulExample name="async-and-generators-3" />
 
@@ -57,6 +54,15 @@ calling thread's loop until a future completes:
 already queued, and `sleep(milliseconds)` waits until a deadline has
 passed. Use `Channel[T]` to pass values between futures on the same
 thread, and `Mutex` and `Semaphore` to guard what those futures share.
+[Threads](/threads) describes running work on other threads.
+
+## other task types
+
+An asynchronous function can return a task type other than
+`Concurrency.Future`, such as `System.Threading.Tasks.ValueTask[T]`. Any
+type with .NET's `AsyncMethodBuilderAttribute` works: the attribute names
+a builder type, and the compiler uses that builder to create and complete
+the task.
 
 ## generators
 

@@ -1,10 +1,11 @@
 use IO.Std.write_line
 use Concurrency
 
-// an asynchronous function returns Future
+// each await pause() lets the other worker run
 worker(name: string, steps: int) -> Future is
     for step in 1::steps do
         write_line("{name} step {step}")
+        await pause()
     od
 si
 
