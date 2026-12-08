@@ -18,7 +18,7 @@ A failure that a program should handle is an `IO.Error`, the same type every `IO
 
 ## servers
 
-`Tcp.listen(port)` listens on every interface, and `Tcp.listen(Endpoint(Address.LOOPBACK, port))` on this machine only. With port 0, the system chooses a free port, and the listener's `endpoint` shows which one it chose. `accept()` waits for the next client to connect.
+`Tcp.listen(port)` listens on every interface, and `Tcp.listen(Endpoint(Address.LOOPBACK, port))` on the loopback only. With port 0, the system chooses a free port, and the listener's `endpoint` shows which one it chose. `accept()` waits for the next client to connect.
 
 `Concurrency.detach` runs a future without anything waiting for it, so a server can serve each client while it waits for the next. A failure in a detached future is written to standard error. Once the program closes the listener, `accept` returns `Error.CLOSED`, which is how this echo server stops:
 
