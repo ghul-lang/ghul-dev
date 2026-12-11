@@ -1,6 +1,6 @@
 # calling C libraries
 
-A [native](/native) ghūl program can call a C function directly. To declare the C function, write `@extern` before a function with no body. The ghūl signature is the whole declaration:
+A [native](/native) ghūl program can call a C function directly. To declare the C function, write `@extern` before a function without a body. The ghūl signature is the whole declaration:
 
 <GhulExample name="calling-c-1" />
 
@@ -106,7 +106,7 @@ The example's manifest, `ghul-project.json`{:text}:
 }
 ```
 
-`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release, checked against what pkg-config gives where it is installed. `install` says what to install, for the message `ghul build`{:sh} shows if the library is missing.
+`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release; the build checks it against the version that pkg-config reports for the installed library. `install` says what to install, for the message `ghul build`{:sh} shows if the library is missing.
 
 `ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file given by its soname, such as `libz.so.1`{:text}. So you only need to install the library's runtime package (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and you don't need a C compiler. The program then needs glibc and the library on the machine it runs on, whereas a statically linked program runs on any Linux.
 
@@ -122,7 +122,7 @@ In a library project, you can declare the C libraries the library binds under `l
 "llvm": { "link-mode": "dynamic" }
 ```
 
-It keeps zlib's `z_stream` in a `PINNER` across calls to `deflate` and `inflate`, with the input and output buffers the stream points into pinned on the same one.
+It keeps zlib's `z_stream` in a `PINNER` across calls to `deflate` and `inflate`, and pins the input and output buffers that the stream points into on the same `PINNER`.
 
 ## linking statically
 

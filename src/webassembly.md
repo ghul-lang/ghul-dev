@@ -1,6 +1,6 @@
 # WebAssembly
 
-A ghūl program can be compiled to WebAssembly as well as to .NET. The compiler writes a WasmGC module and a small JavaScript loader beside it. The program runs under [Node.js](https://nodejs.org) 22.19 or later on the 22 line, 24.15 or later on the 24 line, or 25 or later, or in a browser that supports WasmGC. Node 23 can't run it. The same source builds for the [native target](/native) as well.
+You can compile a ghūl program to WebAssembly as well as to .NET. The compiler writes a WasmGC module and a small JavaScript loader beside it. The program runs under [Node.js](https://nodejs.org) 22.19 or later on the 22 line, 24.15 or later on the 24 line, or 25 or later, or in a browser that supports WasmGC. Node 23 can't run it. The same source builds for the [native target](/native) as well.
 
 ## installing
 
@@ -68,23 +68,23 @@ The manifest lists the library that the compiler compiles into a WebAssembly bui
 ghul run      # runs out/wasm/hello.mjs under Node.js
 ```
 
-On the first build, `ghul`{:sh} installs the compiler if it isn't already installed, and fetches the library. Later builds reuse them. In each file, import what you call with `use`{:text}, or start the file with `use default`{:text} to import `write_line`, the sequence functions, the collections and the maths functions.
+On the first build, `ghul`{:sh} installs the compiler if it isn't already installed, and fetches the library. `ghul`{:sh} reuses them on later builds. In each file, import what you call with `use`{:text}, or start the file with `use default`{:text} to import `write_line`, the sequence functions, the collections and the maths functions.
 
 `ghul build`{:sh} builds without running. The [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) covers the manifest in full.
 
 ## differences from .NET
 
-The compiler supports the whole language on WebAssembly except `decimal` and pointer types. You can't pass a mutable local that a closure captures by `ref`, and if it is a struct, you can't call a method on it that can change it. In an interpolated number you can use only the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X`, or a custom pattern of `0`, `#`, `.` and `,`, and you can't give a format for an interpolated enum.
+The compiler supports the whole language on WebAssembly except `decimal` and pointer types. If a closure captures a mutable local, you can't pass that local by `ref`, and if it is a struct, you can't call a method on it that can change it. [Available on .NET only](/dotnet-integration#available-on-net-only) lists the interpolation formats that WebAssembly and native programs can't use.
 
 If you build with `--rtti`{:sh}, reflection supports a subset of .NET's. Without it, reflection throws `NotSupportedException`.
 
-A WebAssembly program uses ghūl's own library, ghul-runtime, in place of .NET's. It doesn't support HTTP, XML, Unicode normalization or culture-aware formatting, or any other .NET API that ghul-runtime doesn't declare, and a program runs on a single [thread](/threads). The compiler compiles the ghūl libraries a project depends on into the program from source. Under Node, a program reads and writes the real file system. In a browser, a program can't reach a file system, so `File` and `Directory` work on an in-memory one, which starts empty. A program can call JavaScript only through `@extern`{:text} declarations. The script that loads the module passes an `externs`{:text} object to the loader's `run`{:text}, and each function the program declares is looked up in that object. If the script doesn't provide a function the program declares, the program fails to start.
+A WebAssembly program uses ghūl's own library, ghul-runtime, in place of .NET's, so it can use only the .NET APIs that ghul-runtime declares, and it runs on a single [thread](/threads). [Available on .NET only](/dotnet-integration#available-on-net-only) lists what a WebAssembly program can't use. The compiler compiles the ghūl libraries a project depends on into the program from source. Under Node, a program reads and writes the real file system. In a browser, a program can't reach a file system, so `File` and `Directory` work on an in-memory one, which starts empty. A program can call JavaScript only through `@extern`{:text} declarations. The script that loads the module passes an `externs`{:text} object to the loader's `run`{:text}, and the loader looks up each function the program declares in that object. If the script doesn't provide a function the program declares, the program fails to start.
 
-An uncaught exception ends the program with `Unhandled exception.`, its type and its message. If you build with `--debug`, the report also lists the functions the exception was thrown through, innermost first, one per line: `ghul run --target wasm --debug`{:sh}. Without `--debug`, throwing is cheaper, and the report doesn't list any frames. If the error comes from the WebAssembly engine, such as dividing an integer by zero, the report lists the frames either way.
+An uncaught exception ends the program with `Unhandled exception.`, its type and its message. If you build with `--debug`, as in `ghul run --target wasm --debug`{:sh}, the report also lists the functions the exception was thrown through, innermost first, one per line. Without `--debug`, throwing is cheaper, and the report doesn't list any frames. If the error comes from the WebAssembly engine, such as dividing an integer by zero, the report lists the frames either way.
 
 ## the same program on .NET
 
-The program above is ordinary ghūl, and you can build it for the .NET target as an ordinary .NET executable, with the .NET SDK and a `.ghulproj`{:text} project rather than `ghul`{:sh}. The .NET base class library isn't available on WebAssembly. In its place, the compiler compiles one library into the module from source: [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), which defines the members of the built-in types, declares the collections, and provides the sequence functions and the rest of `Ghul`{:text}. If a program calls .NET APIs directly, you can build it only for .NET, unless you restrict those calls to the .NET build.
+You can build the program above for the .NET target without changing it, as an ordinary .NET executable, with the .NET SDK and a `.ghulproj`{:text} project rather than `ghul`{:sh}. The .NET base class library isn't available on WebAssembly. In its place, the compiler compiles one library into the module from source: [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), which defines the members of the built-in types, declares the collections, and provides the sequence functions and the rest of `Ghul`{:text}. If a program calls .NET APIs directly, you can build it only for .NET, unless you restrict those calls to the .NET build.
 
 Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. To get the same behavior in a .NET program, set `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
 
@@ -109,26 +109,26 @@ target_name() -> string => "dotnet"
 target_name() -> string => "wasm"
 ```
 
-`@IF.not.wasm()` keeps what it marks in every build except a `wasm` build. The compiler doesn't compile anything a build leaves out, so a `@IF.dotnet()` declaration can call a .NET API the `wasm` target doesn't have. To leave a whole file out of one target, mark its namespace.
+`@IF.not.wasm()` keeps what it marks in every build except a `wasm` build. The compiler doesn't compile anything that a pragma leaves out of the build, so a `@IF.dotnet()` declaration can call a .NET API the `wasm` target doesn't have. To leave a whole file out of one target, mark its namespace.
 
 The same pragma works with names of your own, which you turn on with the compiler's `--define <name>`{:sh} option. A name you don't turn on is off. The compiler always sets `dotnet`, `wasm` and `llvm` according to the target being built.
 
 ## errors
 
-The compiler reports a call to a .NET API that the core library doesn't declare in the same way as any other missing name:
+If a program calls a .NET API that the core library doesn't declare, the compiler reports it in the same way as any other missing name:
 
 ```text
 main.ghul: 11,23..11,34: error: member 'Environment' not found in 'System'
 ```
 
-Something the WebAssembly target can't support at all is reported where it's written, such as a pointer type or an `IL.`{:text} pragma:
+The compiler reports something the WebAssembly target can't support at all, such as a pointer type or an `IL.`{:text} pragma, where it's written:
 
 ```text
 main.ghul: 20,15..20,22: error: pointer types not supported on the 'wasm' target
 main.ghul: 4,6..4,13: error: pragma 'IL.name' not supported on the 'wasm' target
 ```
 
-Something the target will support but can't compile yet is reported at the function holding it:
+If the target will support something but the compiler can't compile it yet, the compiler reports it at the function holding it:
 
 ```text
 main.ghul: 3,1..3,6: error: code generation for a decimal literal is not supported on the wasm target

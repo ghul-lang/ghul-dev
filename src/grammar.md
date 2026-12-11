@@ -1,6 +1,6 @@
 # grammar
 
-This page gives the full grammar of ghūl, derived from the compiler's parser.
+The full grammar of ghūl follows, derived from the compiler's parser.
 
 The grammar is written in [W3C EBNF](https://www.w3.org/TR/xml/#sec-notation), the
 notation used by the XML and XPath specifications:
@@ -66,7 +66,7 @@ a backtick: `` `field ``, `` `+ ``.
 
 ### reserved words
 
-The following words are keywords and cannot be used as plain identifiers:
+The following words are keywords, and you can't use them as plain identifiers:
 
 ```
 abstract  assert    await     break     case      cast      catch
@@ -114,12 +114,12 @@ OctalDigit     ::= [0-7]
 
 A string literal can't span a newline. Two string literals separated only by
 whitespace or comments are concatenated into a single literal; the whitespace
-can include line breaks, which is how a long string is split across lines. A
+can include line breaks, which is how you split a long string across lines. A
 `;` between them ends the chain, so a statement that ends on a string literal
 needs a `;` if the next statement begins with one.
 
 Inside a string literal, `{` begins an [interpolation](#interpolated-strings) and
-`}` ends it; a literal brace is written <code v-pre>{{</code> or <code v-pre>}}</code>.
+`}` ends it; to write a literal brace, use <code v-pre>{{</code> or <code v-pre>}}</code>.
 
 ### interpolated strings
 
@@ -230,11 +230,11 @@ SuperCallDeclaration ::= "super" "(" ExpressionList? ")" ";"
 
 `Ancestors` lists the base class and/or implemented traits.
 
-A type parameter has zero or more constraints: a *type bound* (which the actual type argument must derive from), a *kind constraint* (`class` / `struct` / `optional`), a *constructor constraint* (`init`), and on a trait a *variance* modifier (`out` for covariant, `in` for contravariant) - in that order. Several type bounds can be joined with `/\`. Variance is only legal on a trait's type parameters.
+A type parameter has zero or more constraints: a *type bound* (which the actual type argument must derive from), a *kind constraint* (`class` / `struct` / `optional`), a *constructor constraint* (`init`), and on a trait a *variance* modifier (`out` for covariant, `in` for contravariant) - in that order. You can join several type bounds with `/\`. Variance is only legal on a trait's type parameters.
 
 `PrimaryParameters` declare a class or struct's primary constructor inline. Each parameter becomes a parameter of the synthesized `init` and a synthesized field or property of the same name and declared type. A trailing modifier on a parameter overrides the default visibility - `public` for a public read-write property, `field` for a plain field, `init` to suppress field generation. A parameter named `_x` produces a private field; a body field or property declaration matching the parameter (under the same `_x`/`x` rule) replaces the synthesized member.
 
-A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. Each expression resolves with the primary parameters in scope. The compiler doesn't synthesize a member for a primary parameter that `super(...)` consumes. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit chain to the primary `init` runs before the secondary's body.
+A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. The compiler resolves each expression with the primary parameters in scope. The compiler doesn't synthesize a member for a primary parameter that `super(...)` consumes. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit chain to the primary `init` runs before the secondary's body.
 
 ### union
 
@@ -255,7 +255,7 @@ Partial ::= "partial" TypeExpression "is" ClassBodyDefinition* "si"
 Impl    ::= "impl" TypeExpression "for" TypeExpression "is" ClassBodyDefinition* "si"
 ```
 
-A `Partial` block adds members to a class, struct, or union already declared in the same assembly. An `Impl` block additionally makes its target satisfy a trait; the trait's type arguments are written on the target after `for` (`impl Printer for List[T]`), and inside the body `self` has the target's type. Either target can be a qualified name, including a single union variant. See [partial and impl blocks](/definitions.html#partial-and-impl-blocks).
+A `Partial` block adds members to a class, struct, or union already declared in the same assembly. An `Impl` block also makes its target satisfy a trait; you write the trait's type arguments on the target after `for` (`impl Printer for List[T]`), and inside the body `self` has the target's type. Either target can be a qualified name, including a single union variant. See [partial and impl blocks](/definitions.html#partial-and-impl-blocks).
 
 ### enum
 
@@ -287,8 +287,7 @@ Body ::= "is" StatementList "si"
        | "innate" QualifiedIdentifier
 ```
 
-A function's name can be an `Operator`, which defines that operator. A function
-with no body (just `;`) is abstract. A `=>` or `innate` body is terminated by `;`;
+A function's name can be an `Operator`, which defines that operator. A function without a body (only `;`) is abstract. A `=>` or `innate` body is terminated by `;`;
 a block body (`is` … `si`) is not.
 
 #### property
@@ -302,7 +301,7 @@ PropertyGetter    ::= Body
 PropertySetter    ::= "=" Identifier Body
 ```
 
-A property with no accessors and the `field` modifier declares a field. A
+A property that doesn't have accessors and has the `field` modifier declares a field. A
 `PropertySetter` gives the name of the value parameter after `=`. As with functions, a `=>` or
 `innate` accessor body is terminated by `;` and a block body is not.
 
@@ -322,7 +321,7 @@ StorageClass   ::= "static" | "field"
 TypeModifier   ::= "abstract" | "open"
 ```
 
-`abstract` and `open` are postfix modifiers on a class (`abstract` bars direct construction, `open` allows cross-assembly subclassing). `pure` is a postfix modifier asserting store-freedom - only reads, never writes to the heap - accepted on a function or method, on a function type, and on a class, struct or trait header (requiring every instance member to be pure). `stable` is a postfix modifier on a property asserting that two adjacent reads agree on presence and runtime type.
+`abstract` and `open` are postfix modifiers on a class (`abstract` bars direct construction, `open` allows cross-assembly subclassing). `pure` is a postfix modifier that asserts store-freedom: the code only reads from the heap and never writes to it. You can use it on a function or method, on a function type, and on a class, struct or trait header. On a header, it requires every instance member to be pure. `stable` is a postfix modifier on a property asserting that two adjacent reads agree on presence and runtime type.
 
 ### pragmas
 
@@ -355,7 +354,7 @@ TypeSuffix ::= "[]"                  /* list: Collections.List[T] */
 TypeList ::= TypeExpression ( "," TypeExpression )*
 ```
 
-`( T )` is just `T` in parentheses; parentheses group, e.g. to disambiguate
+`( T )` is `T` in parentheses; parentheses group, e.g. to disambiguate
 `(a -> b) -> c` from `a -> b -> c`. A parenthesised list of two or more types is a
 tuple type. Empty parentheses are meaningful only as `( ) -> T`, a function type
 taking no arguments. A `name: Type` element gives a tuple element a name.
@@ -415,7 +414,7 @@ The `let … in …` form is a [let-in expression](#primary-expressions) used as
 statement. The `assert … in …` tail behaves the same way: a passing assert yields
 the trailing expression, a failing one throws.
 
-`yield` is permitted only inside a [generator function](/async-and-generators.html#generators),
+You can use `yield` only inside a [generator function](/async-and-generators.html#generators),
 one whose return type is `T{}`, `Iterator[T]` or `Ghul.Pipes.Pipe[T]`.
 
 ### if
@@ -462,7 +461,7 @@ Loop ::= ( "while" Expression )? "do" StatementList "od"
 For  ::= "for" Variable "in" Expression "do" StatementList "od"
 ```
 
-A `do … od` with no `while` is an unconditional loop.
+A `do … od` without a `while` is an unconditional loop.
 
 ### break, continue and labels
 
@@ -502,10 +501,7 @@ UnaryExpression ::= Operator UnaryExpression      /* prefix operator */
                   | PostfixExpression
 ```
 
-An `await E` expression is permitted only inside an
-[asynchronous function](/async-and-generators.html#asynchronous-code), one whose
-return type is `Concurrency.Future[T]` (or `Concurrency.Future`), and evaluates to the result
-of the awaited task once it completes. You can use it as the right-hand side of `let`, as
+You can use an `await E` expression only inside an [asynchronous function](/async-and-generators.html#asynchronous-code), one whose return type is `Concurrency.Future[T]` (or `Concurrency.Future`). It evaluates to the result of the awaited task once that task completes. You can use it as the right-hand side of `let`, as
 a bare statement (`await E;`), or in any operand position.
 
 ### postfix expressions
@@ -623,7 +619,7 @@ calls and indexing bind more tightly than any binary operator.
 A user-defined operator (any operator not in the table above) is assigned a
 precedence from its **first character**, modeled on OCaml and F#: operators
 starting with `**` bind as power, those starting with any other `*`, or with `/` `%`, as multiplication, `+` `-` as addition, and so on;
-an operator with no recognized first character defaults to user&#8209;5. The
+an operator whose first character isn't recognized defaults to user&#8209;5. The
 `@precedence("op", "level")` pragma overrides the precedence of a named operator.
 Both arguments must be string literals (a numeric `level` is not accepted),
 and `level` is a precedence level: `user-1` … `user-8`, or one of the built-in

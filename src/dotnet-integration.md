@@ -6,9 +6,10 @@ ghūl is hosted on and targets .NET 10 and can consume most types in .NET assemb
 
 Programs built for the WebAssembly and native targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), in place of the .NET base class library. These are available on .NET only:
 
-- any .NET API outside the ones ghul-runtime declares, such as HTTP, XML and culture-aware formatting
+- any .NET API outside the ones ghul-runtime declares, such as HTTP, XML, Unicode normalization and culture-aware formatting
 - NuGet packages, and `PackageReference`{:text} and `ProjectReference`{:text} in a project file
 - `decimal`{:text}, which the compiler doesn't yet support on the other targets
+- in an interpolated number, any format other than the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X` and a custom pattern of `0`, `#`, `.` and `,`, and any format for an interpolated enum
 - the whole of reflection: the other targets support a subset if you build with `--rtti`{:sh}
 - the `IL.`{:text} pragmas and pointer types, which the compiler rejects in a WebAssembly build
 - `DllImport`{:text}: on the other targets, use `@extern`{:text}. You can pass a pointer through `@extern`{:text} only on .NET, and a `ref` argument only on .NET and native
@@ -122,7 +123,7 @@ The primitive types are declared in `Ghul.Intrinsics`, which every file can use 
 
 ## making your own types work with .NET
 
-The mappings above apply when you use .NET types from ghūl. This section covers the other direction: what you need to define on a ghūl type for .NET libraries to treat it as a first-class value rather than as an opaque object. In each case ghūl already has the operator or member; what matters is which one .NET uses.
+The mappings above apply when you use .NET types from ghūl. In the other direction, define the members below on a ghūl type so that .NET libraries treat it as a first-class value rather than as an opaque object. In each case ghūl already has the operator or member; what matters is which one .NET uses.
 
 ### equality
 
@@ -170,11 +171,11 @@ A type implementing `Collections.Iterable[T]` is a .NET `IEnumerable<T>`, so it 
 
 ### a gotcha when reflecting over your types
 
-An auto-property's backing field is named `$` followed by the property name, and reflection sees it alongside the property itself. If you tell a reflection-based serializer to include fields, it emits everything twice. With `System.Text.Json`, leave `include_fields` alone unless the type genuinely has fields to serialize.
+An auto-property's backing field is named `$` followed by the property name, and reflection returns it alongside the property itself. If you tell a reflection-based serializer to include fields, it emits everything twice. With `System.Text.Json`, leave `include_fields` alone unless the type genuinely has fields to serialize.
 
 ## attributes
 
-If a pragma's name isn't one of the compiler's own pragmas, it refers to a .NET attribute, and the compiler emits that attribute on the definition that follows the pragma: a type, a function or method, a field or property, or a single parameter. If there is no plain `Foo`, the compiler looks up `FooAttribute` for `@Foo(...)`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
+If a pragma's name isn't one of the compiler's own pragmas, it refers to a .NET attribute, and the compiler emits that attribute on the definition that follows the pragma: a type, a function or method, a field or property, or a single parameter. If a plain `Foo` doesn't exist, the compiler looks up `FooAttribute` for `@Foo(...)`, as C# does. The arguments can be positional, named (`name = value`), arrays, or `typeof`.
 
 ### deprecation
 
