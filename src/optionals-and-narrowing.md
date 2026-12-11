@@ -8,7 +8,7 @@ A type followed by `?` is an *optional* type: a value of `T?` can be present or 
 
 <GhulExample name="optional-types-1" />
 
-`find_first` returns the first element the predicate accepts, or absent if no element matches; `??` supplies a value for the absent case. `?.` reads a member only when the receiver is present, and `!` asserts presence, throwing when the value is absent. For everything else a plain test is enough, because a test narrows.
+`find_first` returns the first element the predicate accepts, or absent if no element matches; `??` supplies a value for the absent case. `?.` reads a member only when the receiver is present, and `!` asserts presence, throwing when the value is absent. For everything else a plain test is enough, because the compiler narrows the value after the test.
 
 ## a test is enough
 

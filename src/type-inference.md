@@ -23,7 +23,7 @@ Within a function, types are inferred for:
 
 In each case the inferred type is concrete. The compiler does not introduce new type parameters during inference, so an anonymous function literal takes a single concrete function type from its context - it cannot itself be generic. For polymorphic behavior, declare a generic global function or method and pass it where the function value is needed.
 
-ghūl also performs [type narrowing](/type-narrowing.html) - in parts of a function, the compiler can give a value a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the compiler can prove one from the control flow.
+ghūl also performs [type narrowing](/type-narrowing.html) - in parts of a function, the compiler can give a value a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the compiler can work one out from the control flow.
 
 The examples below leave inferred types unannotated; hover over any variable to see the type the compiler worked out for it.
 

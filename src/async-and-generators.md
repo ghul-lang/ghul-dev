@@ -71,7 +71,7 @@ A generator's result is a sequence, so you can loop over it directly and compose
 
 <GhulExample name="control-flow-50" />
 
-`yield in E` yields every element of `E` in turn, where `E` is anything you
+`yield in E` yields every element of `E` in turn, and `E` can be anything you
 can iterate with a `for` loop. The elements are pulled one at a time as the
 consumer asks for them, so you can write a recursive generator by yielding its recursive calls with `yield in`:
 

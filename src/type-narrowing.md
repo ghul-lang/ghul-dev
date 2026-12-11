@@ -32,7 +32,7 @@ A `while` condition narrows its body the same way an `if` condition narrows its 
 
 ## flow-sensitive narrowing
 
-Narrowing follows the control flow, not only the branch structure. A common shape is a guard: when the test fails, the guard leaves the block with `return`, `throw`, `break` or `continue`, so the code after the guard runs only when the test passed, and the value is narrowed there:
+Narrowing follows the control flow, not only the branch structure. A common shape is a guard: when the test fails, the guard leaves the block with `return`, `throw`, `break` or `continue`, so the code after the guard runs only when the test passed, and the compiler narrows the value there:
 
 <GhulExample name="control-flow-11" />
 

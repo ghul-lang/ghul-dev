@@ -10,7 +10,7 @@ ghūl supports a functional style of programming. Functions are values, and
 they capture the variables around them. Local variables are immutable unless you declare them `mut`, arrays and tuples can't be changed, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
 by cases. Pipelines, generators and list comprehensions process sequences
-without changing them. The compiler can work out that most functions are store-free, and for those it can't, it relies on a `pure` declaration without checking it.
+without changing them. The compiler can work out that most functions don't store anything on the heap. For the rest, it relies on a `pure` declaration without checking it.
 
 When you need mutable state, you can use a `let mut` variable, a
 `LIST` or a `public` property. A few things work differently from ML-family
@@ -75,7 +75,7 @@ Optional types have [their own page](/optional-types.html). For a computation th
 
 ## thread-first operators
 
-Three operators pass the value on their left to the call on their right, as its first argument. `x |> f(a)` is `f(x, a)`, and always makes the call. `&|>` and `||>` take the value out first, and skip the call when there isn't a value for it to take:
+Three operators pass the value on their left to the call on their right, as its first argument. `x |> f(a)` is `f(x, a)`, and always makes the call. `&|>` and `||>` first take the value out of the optional or union on their left, and skip the call when there isn't one:
 
 | operator | the call takes | the call is skipped when the value is |
 |---|---|---|
@@ -271,7 +271,7 @@ A function declared `memo` caches its results by its arguments. Every call goes 
 
 <GhulExample name="functional-programming-38" />
 
-The key is the argument, or the tuple of the arguments when there are several, compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each function value made from a function literal has its own cache. `memo` doesn't change the function's signature, so callers use it like an ordinary function.
+The key is the argument, or the tuple of the arguments when there are several. Keys are compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each function value made from a function literal has its own cache. `memo` doesn't change the function's signature, so callers use it like an ordinary function.
 
 ## combining functions
 
