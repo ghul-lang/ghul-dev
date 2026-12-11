@@ -36,4 +36,4 @@ The server and the clients that talk to it run on one thread: each `await` lets 
 
 ## bytes
 
-A `Connection` reads into and writes from two `IO.Bytes` buffers, its `input` and `output`. `receive()` adds whatever has arrived to `input`, and `receive_bytes(count)` waits for exactly `count` bytes. You read an `IO.Bytes` from the front with `take`, `take_line` and `take_text`, and you write to its back with `put` and `put_line`. It never waits and never touches the network, so you can test code that reads or writes a protocol over one without a connection.
+A `Connection` reads into and writes from two `IO.Bytes` buffers, its `input` and `output`. `receive()` adds whatever has arrived to `input`, and `receive_bytes(count)` waits for exactly `count` bytes. You read an `IO.Bytes` from the front with `take`, `take_line` and `take_text`, and you write to its back with `put` and `put_line`. An `IO.Bytes` never waits and never touches the network, so you can test code that reads or writes a protocol through one without opening a real connection.
