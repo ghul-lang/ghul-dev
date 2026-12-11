@@ -34,7 +34,7 @@ I added a compiler driver to the L to L transpiler, so it could call the existin
 
 ![L compiler and the L to L transpiling 'ghul compiler'](/bootstrap-L-to-L-transpiler-with-L-compiler.drawio.svg)
 
-This simple 'ghūl compiler' still didn't understand ghūl, didn't perform semantic analysis, and generated L source code as its 'object code'. It relied completely on the L compiler for semantic error detection and reporting and for x64 code generation.
+This simple 'ghūl compiler' still couldn't read ghūl source, didn't perform semantic analysis, and generated L source code as its 'object code'. It relied completely on the L compiler for semantic error detection and reporting and for x64 code generation.
 
 ## L to ghūl and ghūl to L transpilers
 I enhanced the L to L transpiler so it could transpile L to ghūl and ghūl to L. The transpiler was still written in L and still relied on the L compiler as a backend to generate the x64 executable from transpiled the L code.

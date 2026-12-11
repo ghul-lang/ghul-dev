@@ -106,7 +106,7 @@ The example's manifest, `ghul-project.json`{:text}:
 }
 ```
 
-`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release; the build checks it against the version that pkg-config reports for the installed library. `install` names what to install, which `ghul build`{:sh} shows in its message if the library is missing.
+`soname` is required: it is the shared library the program is built against, and the dynamic loader checks it again when the program starts. `libraries` lists the names of the libraries to link, as `lib<name>`. `version` is a range of the library's release; the build checks it against the version that pkg-config reports for the installed library. `install` names what to install. If the library is missing, `ghul build`{:sh} shows that name in its message.
 
 `ghul build`{:sh} finds the library where the dynamic loader finds it, through the runtime file given by its soname, such as `libz.so.1`{:text}. So you only need to install the library's runtime package (`zlib1g`{:text} on Debian and Ubuntu), not its development package, and you don't need a C compiler. The program then needs glibc and the library on the machine it runs on, whereas a statically linked program runs on any Linux.
 

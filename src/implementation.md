@@ -409,7 +409,7 @@ generic type argument, and so on. There is one subclass per flavour
 under `semantic/symbols/`{:text}.
 
 The `SYMBOL_TABLE` is a central registry; the `NAMESPACES` object tracks
-namespace membership. Together they determine what a name refers to.
+namespace membership. The compiler uses the two together to work out what a name refers to.
 
 ### scopes
 
@@ -511,7 +511,7 @@ Communication is newline-delimited JSON. Each request is a single JSON
 object on one line, discriminated by a `command`{:text} field -
 `edit`{:text}, `compile`{:text}, `hover`{:text}, `definition`{:text},
 `complete`{:text} and so on - and each response is a single object
-discriminated by a `kind`{:text} field. A JSON encoder escapes any newline inside a string, so either end can read one complete message by reading one line. At startup the analyzer answers a `listen`{:text} request with the
+discriminated by a `kind`{:text} field. A JSON encoder escapes any newline inside a string, so either end can read one complete message by reading one line. At startup the analyzer responds to a `listen`{:text} request with the
 capabilities it supports, and a client sends a newer request only after
 seeing the matching capability, so either side can be upgraded first.
 
@@ -578,7 +578,7 @@ schedules recycles during idle periods so the user rarely notices. The
 analyzer also exits of its own accord after half an hour without a
 request: a warm analyzer retains the whole symbol table, so an editor
 window left open overnight would otherwise hold hundreds of megabytes while it isn't handling any requests. Rebuilding from cold on the next request costs
-less than that. Even with the recycles, keeping one compiler process running costs much less than starting a fresh compiler for every request.
+less than that. Keeping one compiler process running costs much less than starting a fresh compiler for every request, recycles included.
 
 ## bootstrap and self-hosting
 
