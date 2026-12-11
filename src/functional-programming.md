@@ -7,7 +7,7 @@ The [functional programming examples](/examples/functional) are whole programs y
 :::
 
 ghūl supports a functional style of programming. Functions are values, and
-they capture the variables around them. Local variables are immutable unless you declare them `mut`, arrays and tuples can't be changed, and `List`, `Map`
+they capture the variables around them. Local variables are immutable unless you declare them `mut`, you can't change arrays and tuples, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
 by cases. Pipelines, generators and list comprehensions process sequences
 without changing them. The compiler can work out that most functions don't store anything on the heap. For the rest, it relies on a `pure` declaration without checking it.
