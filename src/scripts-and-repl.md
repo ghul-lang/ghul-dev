@@ -102,7 +102,7 @@ A line that finishes an expression or a call ends the submission and shows its v
 ["hello, ada", "hello, grace", "hello, barbara"]
 ```
 
-An `if`, `case`, loop or `try` written over several lines doesn't end the submission when it closes either, and nor does a line that leaves something open, such as an open bracket or a block without a closing keyword. A blank line ends the submission where it stands and doesn't show a value. A line holding only `.`{:text} ends it and shows the value it ends on:
+An `if`, `case`, loop or `try` written over several lines doesn't end the submission at its closing keyword. Nor does a line that leaves something open, such as an open bracket or a block without a closing keyword. A blank line ends the submission where it stands and doesn't show a value. A line holding only `.`{:text} ends it and shows the value it ends on:
 
 ```plaintext
 4> if names.count > 2 then
@@ -152,7 +152,7 @@ The compiler's default imports (`use default`) are in force in every submission,
 
 ### editing
 
-At a terminal you edit the whole submission in place, however many lines it has. Enter on the last line ends the submission or waits for more as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines, and past the first or last line bring back earlier submissions, including those of earlier sessions. The REPL indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
+At a terminal you edit the whole submission in place, however many lines it has. Enter on the last line ends the submission or waits for more as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines. Pressing Up or Down past the first or last line brings back earlier submissions, including those of earlier sessions. The REPL indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
 
 Tab completes the name being typed from everything the session has defined; if more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what was typed. Shift-Tab shows what the name at the cursor is. Home and End, or Ctrl-A and Ctrl-E, go to either end of a line; Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word; Ctrl-U and Ctrl-K delete to either end of the line and Ctrl-W the word before the cursor; Ctrl-L clears the screen.
 

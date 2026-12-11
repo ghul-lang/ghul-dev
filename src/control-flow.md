@@ -52,11 +52,11 @@ Use this form for multiple conditions. If the initial condition is false, the `e
 
 ### type narrowing
 
-An `if` condition that tests a value's type - an `isa` test on a class or union variant, a `?` presence test on an optional - narrows the value to the more specific type inside the branch, and when the branch of a guard leaves the block, the compiler narrows the value in the code after the `if`. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
+When an `if` condition tests a value's type - an `isa` test on a class or union variant, a `?` presence test on an optional - the compiler narrows the value to the more specific type inside the branch. When the branch of a guard leaves the block, the compiler also narrows the value in the code after the `if`. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
 
 ### if let
 
-`cast T?(x)` gives `x` as type `T`, or the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: a value that is not a `T` raises `Ghul.InvalidCastException` there, and the compiler reports a `cast-may-throw` warning at the cast. See [type cast](/expressions.html#type-cast) for the other forms of cast.
+`cast T?(x)` gives `x` as type `T`, or the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: the cast raises `Ghul.InvalidCastException` there if the value is not a `T`, and the compiler reports a `cast-may-throw` warning at the cast. See [type cast](/expressions.html#type-cast) for the other forms of cast.
 
 <GhulExample name="control-flow-12" />
 
