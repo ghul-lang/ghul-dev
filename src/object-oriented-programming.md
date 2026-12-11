@@ -28,7 +28,7 @@ Calling `describe` through the `Animal[]` is polymorphism: the static type is `A
 
 `speak` above doesn't have a body. A class with a body-less instance method is implicitly abstract: the class declares a method without implementing it, so the compiler rejects any attempt to construct the class directly, and you can construct only subclasses that implement the method. Marking a class `abstract` has the same effect without a body-less method.
 
-By default a class can't be subclassed outside the assembly that declares it; mark it with the postfix `open` modifier to allow subclasses in other assemblies. Closing the hierarchy lets the compiler narrow on the `else` edge of an `isa` test, and the compiler can narrow a value of an `abstract` root type to a single remaining subclass (see [type narrowing](/type-narrowing.html)).
+By default, you can't subclass a class outside the assembly that declares it; mark it with the postfix `open` modifier to allow subclasses in other assemblies. Closing the hierarchy lets the compiler narrow the value in the `else` branch of an `isa` test, and the compiler can narrow a value of an `abstract` root type to a single remaining subclass (see [type narrowing](/type-narrowing.html)).
 
 ## traits
 

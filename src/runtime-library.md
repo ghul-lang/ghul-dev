@@ -1,7 +1,7 @@
 # runtime library
 
 `Ghul.Runtime` is released alongside the compiler and provides `Pipe[T]` and other
-everyday building blocks used throughout this site. `Ghul.Pipes` is the sequence-processing library behind [filter, map, reduce](/functional-programming#filter-map-reduce) and the [thread-first operator](/expressions#thread-first-calls). Its reference comes first, followed by [how the runtime displays values](#displaying-values) and then [`Result` and `Error`](#result-and-error), the types returned by a function that can fail.
+everyday building blocks used throughout this site. `Ghul.Pipes` is the sequence-processing library behind [filter, map, reduce](/functional-programming#filter-map-reduce) and the [thread-first operator](/expressions#thread-first-calls). [`Result` and `Error`](#result-and-error) are the types returned by a function that can fail.
 
 Write a pipeline with the `|>` operator and these free functions, each of
 which takes the sequence as its first argument:
