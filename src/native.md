@@ -1,6 +1,6 @@
 # native executables
 
-A ghūl program can be compiled to a native executable for Linux on x64 or arm64, as well as to .NET and WebAssembly. The compiler writes an LLVM module and links it into a single statically linked file, which runs on its own.
+You can compile a ghūl program to a native executable for Linux on x64 or arm64, as well as to .NET and WebAssembly. The compiler writes an LLVM module and links it into a single statically linked file, which runs on its own.
 
 ## installing
 
@@ -23,7 +23,7 @@ ghul new hello
 cd hello
 ```
 
-The new directory holds a `ghul-project.json`{:text} manifest listing the `llvm`{:text} and `wasm`{:text} targets, native first, and declaring ghul-runtime, a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
+The new directory holds a `ghul-project.json`{:text} manifest, which lists the `llvm`{:text} and `wasm`{:text} targets, native first, and declares ghul-runtime. It also holds a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
 
 ```ghul
 use IO.Std.write_line
@@ -51,7 +51,7 @@ ghul repl --target llvm
 
 ## calling C
 
-To declare a C function, write `@extern("libc", "abs")`{:text} before a function with no body. The ghūl signature is the whole declaration, and the program is linked with the C function. You can link a native program statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) describes declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, and linking.
+To declare a C function, write `@extern("libc", "abs")`{:text} before a function without a body. The ghūl signature is the whole declaration, and the program is linked with the C function. You can link a native program statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) describes declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, and linking.
 
 ## debugging
 
@@ -78,7 +78,7 @@ A native program fails the way a .NET one does: reading through a null reference
 
 Strings, numbers and dates behave as they do in a .NET program configured for invariant globalization: strings compare and sort by UTF-16 code unit, and numbers and dates format the same way whatever the culture of the machine. To get the same behavior in a .NET program, set `<InvariantGlobalization>true</InvariantGlobalization>` in its project.
 
-A native program uses ghūl's own library, ghul-runtime, in place of .NET's. It doesn't support HTTP, XML, Unicode normalization or culture-aware formatting, or any other .NET API that ghul-runtime doesn't declare, and a native build can't reference a .NET assembly or a NuGet package. The compiler compiles the ghūl libraries a project depends on into the program from source, and you call C libraries with `@extern`{:text}.
+A native program uses ghūl's own library, ghul-runtime, in place of .NET's, so it can use only the .NET APIs that ghul-runtime declares, and a native build can't reference a .NET assembly or a NuGet package. [Available on .NET only](/dotnet-integration#available-on-net-only) lists what a native program can't use. The compiler compiles the ghūl libraries a project depends on into the program from source, and you call C libraries with `@extern`{:text}.
 
 If you build with `--rtti`{:sh}, reflection supports a subset of .NET's. Without it, reflection throws `NotSupportedException`.
 
@@ -104,7 +104,7 @@ target_name() -> string => "native"
 
 ## errors
 
-The compiler reports a call to a .NET API that the core library doesn't declare in the same way as any other missing name. It reports something the native target will support but can't compile yet at the function that contains it, but only in code the program reaches:
+If a program calls a .NET API that the core library doesn't declare, the compiler reports it in the same way as any other missing name. If the native target will support something but the compiler can't compile it yet, the compiler reports it at the function that contains it, but only in code the program reaches:
 
 ```text
 main.ghul: 3,1..3,6: error: code generation for a decimal literal is not supported on the llvm target

@@ -43,8 +43,7 @@ concern:
 | `source/`{:text}     | Source-location bookkeeping. Every syntax-tree node has a `LOCATION`, so diagnostics, hovers and go-to-definition can point at the right span of text. |
 | `logging/`{:text}    | Diagnostic reporting and per-pass timers. All compiler messages flow through `Logger` so that the IDE can intercept them. |
 
-The boundaries are deliberately ordinary: anyone who has worked on a
-classical compiler will recognize most of them. The interesting parts are
+The folders deliberately follow the usual boundaries, so if you have worked on a classical compiler, you will recognize most of them. The interesting parts are
 inside `syntax/process/`{:text} and `semantic/`{:text}.
 
 ## from source to tokens
@@ -121,18 +120,13 @@ The full pass list, in the order `COMPILER` runs them:
 
 Whether each pass actually runs depends on the build flags. A plain syntax
 check stops after the early passes; a full build runs all of them.
-Analysis mode runs everything except `generate-il`{:text}, so the IDE
-sees every diagnostic a batch build would report.
+Analysis mode runs everything except `generate-il`{:text}, so the IDE receives every diagnostic a batch build would report.
 
 A short overview of each:
 
 ### `conditional-compilation`{:text}
 
-ghūl's conditional compilation is a pragma annotation: a `@IF.flag()`
-applied to a single definition or statement gates that item on whether
-`flag` is on: passed with `--define`, or the name of the target being
-built. There is no else/endif form; a
-disabled item is omitted. This pass walks the syntax tree and
+ghūl's conditional compilation is a pragma annotation: a `@IF.flag()` applied to a single definition or statement includes that item only if `flag` is on. A flag is on if you pass it with `--define` or if it is the name of the target being built. ghūl doesn't have an else/endif form; the compiler omits a disabled item. This pass walks the syntax tree and
 nullifies each disabled item - definitions are replaced by an empty
 definition list, statements by `null` - so subsequent passes can skip
 them.
@@ -141,9 +135,7 @@ them.
 
 Records the source location of every contextually-lexed modifier keyword -
 currently `init` and `open`. A later rewrite consumes some of these
-tokens, so the locations are captured up front for the editor's
-semantic-token coloring, which lights them as keywords. Hard keywords
-like `abstract` don't need any help; only the contextually-lexed modifiers do.
+tokens, so this pass captures the locations up front for the editor's semantic-token coloring, which colors them as keywords. This pass doesn't need to record hard keywords like `abstract`; it records only the contextually-lexed modifiers.
 
 ### `rewrite-syntax-trees`{:text}
 
@@ -164,15 +156,13 @@ handle everywhere afterwards. The notable ones are:
   the suspend point; anything spilled is stashed into a field on the
   state-machine frame so it survives the suspend. The rule is purely
   structural - if a later-evaluated child contains an `await`, every
-  earlier child is wrapped - so no type information is needed yet.
+  earlier child is wrapped - so the rewrite doesn't need type information yet.
 
 ### `collect-suppress-pragmas`{:text}
 
 Finds every `@suppress("slug", …)`{:text} pragma and registers a
 suppression region for each slug, covering the definition or statement
-the pragma wraps. The diagnostics store consults the regions whenever a
-coded warning is about to be reported, so every warning honors
-`@suppress` without each pass handling it separately.
+the pragma wraps. The diagnostics store checks the regions whenever a coded warning is about to be reported, so the compiler applies `@suppress` to every warning without each pass handling it separately.
 
 ### `declare-symbols`{:text}
 
@@ -201,8 +191,7 @@ overloads.
 
 Declares every type's members - methods, fields, properties and their
 parameters - along with global functions and variables. It runs after the
-first round of `use` resolution so that a `partial` or `impl` block's
-target name can be reached through a `use` import, wherever the block
+first round of `use` resolution so that the compiler can resolve a `partial` or `impl` block's target name through a `use` import, wherever the block
 sits relative to its target.
 
 While declaring each function the pass scans its body for `yield` and
@@ -226,7 +215,7 @@ properties, `PascalCase` for traits, abstract classes, exception
 classes, unions and enums, `UPPER_SNAKE_CASE` for variants and enum
 members, and either for concrete classes and structs. It runs after `declare-members`{:text} so it can read each
 class's computed abstractness - explicit or implied by a body-less
-method - rather than just the written modifier.
+method - rather than only the written modifier.
 
 ### `resolve-type-expressions`{:text}
 
@@ -308,21 +297,14 @@ top-level functions whose signatures cannot be told apart.
 ### `definition-virtuality`{:text}
 
 An editor-only pass. For each declared method and property it reports,
-as an inlay hint, what the compiler now knows about the declaration's
-place in the dispatch hierarchy: whether it overrides, is overridden, or
-dispatches statically. None of this is written in source, because ghūl
-doesn't have `virtual`, `override`, `sealed` or `final` keywords, so the
-hints save the reader from working the answer out from the rest of the
-program.
+as an inlay hint, what the compiler has determined about the declaration's place in the dispatch hierarchy: whether it overrides, is overridden, or
+dispatches statically. You don't write any of this in source, because ghūl doesn't have `virtual`, `override`, `sealed` or `final` keywords, so the hints save you from working the answer out from the rest of the program.
 
 ### `register-source-intrinsics`{:text}
 
 The built-in operators are declared as ordinary ghūl source in the
 runtime library and marked as intrinsics. When the compiler compiles any
-other project, it reads them from the runtime assembly's metadata. This
-pass handles the one project where that isn't possible - the runtime
-library itself - by registering an intrinsic handler for each such declaration found in
-the source being compiled.
+other project, it reads them from the runtime assembly's metadata. The runtime library itself is the one project where the compiler can't read them from metadata. For it, this pass registers an intrinsic handler for each such declaration found in the source being compiled.
 
 ### `record-type-argument-uses`{:text}
 
@@ -336,8 +318,7 @@ invoked with the right instantiation.
 
 A `let mut` local that is both captured by an anonymous function and
 reassigned has to be shared between the enclosing scope and every
-capturer; if it stayed in a normal local slot, the two would see
-independent copies. This pass walks the syntax tree and marks each such
+capturer; if it stayed in a normal local slot, the enclosing scope and the capturer would each use an independent copy. This pass walks the syntax tree and marks each such
 local (and parameter that meets the same conditions) so the IL pass
 wraps it in a `Ghul.Box[T]` cell - one heap-allocated holder that every
 party reads and writes through.
@@ -361,33 +342,22 @@ body and:
 - applies flow-sensitive type narrowing through `isa` checks, `if let`,
   null tests, variant tests, and divergent guards (where an early `return`
   / `throw` / `break` / `continue` leaves the code below the guard narrowed
-  to the more specific type), recording each call that could store to the heap
-  against the facts live across it - whether a later use of a narrowed
-  value is still safe is judged in `infer-effects`{:text} below;
+  to the more specific type), and records, for each call that could store to the heap, which narrowing facts are live across it; `infer-effects`{:text} below judges whether a later use of a narrowed value is still safe;
 - produces *IR values* that describe, for each expression, the sequence
   of IL operations it stands for.
 
 Inference inside this pass is bidirectional: information flows up from
 inner expressions, and back down from contexts that constrain what an
-expression's type can be. ghūl requires every signature that can be seen
-outside a body to be written out: a function written with no types is a nested
-function of a file's top-level statements. So inference is confined to
+expression's type can be. ghūl requires you to write out every signature that can be seen outside a body. A function written without types is a nested function of a file's top-level statements. So inference is confined to
 function bodies and never changes anything visible from outside the body.
 
 ### `infer-effects`{:text}
 
 Runs after `compile-expressions`{:text}, re-walking every function body
-with the types that pass resolved. For each function it records what the
-body reads and writes - which members, and whether it stores to the heap
-at all - and then solves those facts across the whole program's call
-graph, overrides and invoked function values included, so that for any
-call the compiler can answer which members it might write.
+with the types that pass resolved. For each function it records what the body reads and writes: which members, and whether it stores to the heap at all. It then solves those facts across the whole program's call graph, including overrides and invoked function values, so that for any call the compiler can work out which members the call might write.
 
 The answers feed the *reliance judge*. The compiler narrows
-optimistically: a call doesn't discard any narrowing facts, but each call
-that could store is recorded against the facts live across it, and every later use that
-relies on a fact is judged here, against what the recorded calls can
-actually write. If the solver can't prove a use safe, the compiler
+optimistically: a call doesn't discard any narrowing facts. Instead, for each call that could store, the compiler records the facts that are live across that call, and this pass then checks every later use that relies on a fact against what the recorded calls can actually write. If the solver can't prove a use safe, the compiler
 reports it at the use site. The same pass verifies `pure` declarations
 whose bodies the earlier walk could not settle.
 
@@ -396,8 +366,7 @@ whose bodies the earlier walk could not settle.
 The final pass writes the IR values produced by `compile-expressions`{:text}
 out as a .NET assembly, using `System.Reflection.Metadata`{:text} to encode
 the metadata tables, the method bodies and a portable PDB, and writing the
-`.dll`{:text} or `.exe`{:text} itself. Nothing outside the compiler is
-involved, so a build doesn't need a platform-specific tool beyond the .NET
+`.dll`{:text} or `.exe`{:text} itself. The emitter doesn't use anything outside the compiler, so a build doesn't need a platform-specific tool beyond the .NET
 runtime the compiler is already running on.
 
 Names, signatures and attribute blobs are all encoded from the resolved
@@ -440,8 +409,7 @@ generic type argument, and so on. There is one subclass per flavour
 under `semantic/symbols/`{:text}.
 
 The `SYMBOL_TABLE` is a central registry; the `NAMESPACES` object tracks
-namespace membership. Together they answer the question "what does this
-name refer to?".
+namespace membership. The compiler uses the two together to work out what a name refers to.
 
 ### scopes
 
@@ -477,9 +445,7 @@ The hierarchy under `semantic/types/`{:text} is fairly small:
   not work out, so that later passes can continue without cascading every
   diagnostic.
 
-`Type` objects answer most of the questions the compiler has about
-expressions: is this assignable to that, what is the common type of these
-branches, what overload best matches these argument types.
+The compiler uses `Type` objects to work out most of what it needs to know about expressions: whether this is assignable to that, what the common type of these branches is, and which overload best matches these argument types.
 
 ### IR values
 
@@ -501,9 +467,7 @@ compile request.
 ## type inference
 
 Type inference runs inside `compile-expressions`{:text} and stays within
-function bodies; every signature visible outside a body is written out, so
-inference never changes anything visible from outside the body it runs in. The [type inference](/type-inference)
-page covers what is and isn't inferred; this section is the mechanism.
+function bodies; you write out every signature visible outside a body, so inference never changes anything visible from outside the body it runs in. For what the compiler infers, see the [type inference](/type-inference) page.
 
 It is bidirectional. Bottom-up, an expression's type is computed from its
 sub-expressions. Top-down, the compiler takes an expected type from the
@@ -531,16 +495,10 @@ assigned to a `let` variable is used after it is defined, and a constructor's ty
 can be fixed by a later call. So `compile-expressions`{:text} re-walks
 each function body. Constraints attached during a walk persist into the
 next and only ever narrow, so each pass either tightens the unknowns or
-leaves them unchanged; the walk repeats until it settles - no new errors
-and no expression left consuming an unresolved type. Anything still
+leaves them unchanged; the compiler repeats the walk until it settles: the walk doesn't produce any new errors, and there isn't an expression still consuming an unresolved type. Anything still
 unknown at that point is reported where it could not be inferred.
 
-Inference is interleaved with flow-sensitive narrowing. Alongside each
-variable's inferred type, the pass tracks what the control flow has
-proved about it - that an `isa` test succeeded, that an optional was
-checked for presence, that a guard returned on the other case - and
-joins those facts where branches merge. Narrowing changes the type a
-variable is seen at within a region without changing its declared type.
+Inference is interleaved with flow-sensitive narrowing. Alongside each variable's inferred type, the pass tracks what it has established about the variable from the control flow: that an `isa` test succeeded, that an optional was checked for presence, or that a guard returned on the other case. It joins those facts where branches merge. Narrowing changes the type the compiler gives a variable within a region, without changing its declared type.
 
 ## analysis mode
 
@@ -553,9 +511,7 @@ Communication is newline-delimited JSON. Each request is a single JSON
 object on one line, discriminated by a `command`{:text} field -
 `edit`{:text}, `compile`{:text}, `hover`{:text}, `definition`{:text},
 `complete`{:text} and so on - and each response is a single object
-discriminated by a `kind`{:text} field. JSON escapes any newline inside
-a string, so reading a line is a complete framing operation on either
-end. At startup the analyzer answers a `listen`{:text} request with the
+discriminated by a `kind`{:text} field. A JSON encoder escapes any newline inside a string, so either end can read one complete message by reading one line. At startup the analyzer responds to a `listen`{:text} request with the
 capabilities it supports, and a client sends a newer request only after
 seeing the matching capability, so either side can be upgraded first.
 
@@ -566,23 +522,19 @@ The interesting work happens around two requests:
   over it, keeping the rest of the project's syntax trees untouched.
   This is fast enough to keep up with typing, and it is what produces the
   squiggles and hovers that appear as the user types. A client can send
-  `edit_delta`{:text} instead, carrying just the changed span of the file
-  rather than its whole text.
+  `edit_delta`{:text} instead, carrying only the changed span of the file rather than its whole text.
 - **`compile`{:text}** - sent during a longer pause in typing. Runs the
   full pass sequence over the whole project so that any consequences of
   the edit ripple through the rest of the analysis.
 
-This two-stage pattern keeps the typical-case latency low without
-sacrificing correctness once the user pauses. Hover information,
+With these two stages, the analyzer keeps typical-case latency low while the user types and produces correct results once the user pauses. Hover information,
 go-to-definition, completions and signature help all come from the state
 these passes maintain: the symbol table, the scopes, the per-node type
 annotations and the symbol-use map.
 
 A query that arrives while a compile is running is answered during it:
 the compile pauses at the next per-file boundary of its walk, answers
-what is queued, and resumes. An edit that arrives while a compile is
-running cuts the compile short instead - the rest of the walk would
-compute diagnostics the edit has already made stale.
+what is queued, and resumes. If an edit arrives while a compile is running, the analyzer cuts the compile short instead, because the rest of the walk would compute diagnostics that the edit has already made stale.
 
 ### incremental analysis
 
@@ -625,10 +577,8 @@ to recycle the process when either threshold is crossed; the extension
 schedules recycles during idle periods so the user rarely notices. The
 analyzer also exits of its own accord after half an hour without a
 request: a warm analyzer retains the whole symbol table, so an editor
-window left open overnight would otherwise hold hundreds of megabytes while
-answering no requests. Rebuilding from cold on the next request costs
-less than that. Even with the recycles, the long-lived shape
-is much cheaper than starting a fresh compiler for every request.
+window left open overnight would otherwise hold hundreds of megabytes while it isn't handling any requests. Rebuilding from cold on the next request costs
+less than that. Keeping one compiler process running costs much less than starting a fresh compiler for every request, recycles included.
 
 ## bootstrap and self-hosting
 
@@ -640,5 +590,5 @@ produce. The newly built compiler should compile itself byte-for-byte
 identically, and CI treats any difference as a build failure.
 
 The historical story of how the first version of the compiler came to
-exist, back when no ghūl compiler existed to compile it, is on the
+exist, back when there wasn't a ghūl compiler to compile it, is on the
 [history](/history) page.
