@@ -41,6 +41,7 @@ jobs:
       ghul-reference: true
       style-reference: true
       extra-repositories: ghul-style
+      prose-review: true
       prompt: |
         Review pull request #${{ inputs.pull-request-number || github.event.pull_request.number }} on ${{ github.repository }}.
 
