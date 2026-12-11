@@ -1,8 +1,8 @@
 # expression oriented programming
 
-ghūl supports expression-oriented programming: most control-flow constructs produce a value, so they can be assigned to a local variable, returned, or passed as an argument. With expression bodies on functions and methods, you can write a computation as one value-producing expression rather than a sequence of assignments.
+ghūl supports expression-oriented programming: most control-flow constructs produce a value, so you can assign them to a local variable, return them, or pass them as an argument. With expression bodies on functions and methods, you can write a computation as one value-producing expression rather than a sequence of assignments.
 
-The constructs are covered in full elsewhere: [if](/expressions#conditional) and [case](/expressions#case-expression) as expressions on the expressions page, and the [if](/control-flow#if-statement) and [case](/control-flow#case-statement) statement forms under control flow. This page shows them working together.
+The [if](/expressions#conditional) and [case](/expressions#case-expression) expression forms are on the expressions page, and the [if](/control-flow#if-statement) and [case](/control-flow#case-statement) statement forms are on the control flow page. The examples below show them working together.
 
 ## if as an expression
 
@@ -10,7 +10,7 @@ An `if` yields the value of the chosen branch. Each branch is itself an expressi
 
 <GhulExample name="expression-oriented-programming-1" />
 
-An `if` with no `else` yields an optional, absent when no branch runs. See [conditional](/expressions#conditional).
+An `if` without an `else` yields an optional, which is absent when no branch runs. See [conditional](/expressions#conditional).
 
 ## case as an expression
 
@@ -20,7 +20,7 @@ A `case` yields the value of the matched arm. When you use a `case` as an expres
 
 ## loops as expressions
 
-Every loop form yields too, at type `T?`: a `break` with a value produces it, and falling off the end - a false condition, an exhausted iterator - produces the absent value. A search over a sequence can then be one expression, and a valued break can carry its result out of nested loops to the innermost enclosing loop that consumes it:
+Every loop form yields too, at type `T?`: a `break` with a value produces it, and falling off the end - a false condition, an exhausted iterator - produces the absent value. A search over a sequence can then be one expression, and a `break` with a value can carry its result out of nested loops. The result goes to the innermost enclosing loop whose value is consumed:
 
 <GhulExample name="control-flow-61" />
 
@@ -44,7 +44,7 @@ A `let ... in ...` expression introduces one or more local variables scoped to a
 
 Whether a construct is being used as a statement or as an expression changes what happens to the value it produces. It does not change what you can write inside it. A loop body, each arm of an `if` / `elif` / `else`, and each arm of a `case` are statement blocks in both uses: they hold a statement list, so an arm can define local variables and run several statements before arriving at its value.
 
-The value an arm produces is its last statement's, on the same rule as a parenthesised block:
+An arm produces the value of its last statement, following the same rule as a parenthesised block:
 
 <GhulExample name="expression-oriented-programming-9" />
 
@@ -62,9 +62,9 @@ Because the tail is an ordinary statement position, an `if` or a `case` there is
 
 <GhulExample name="expression-oriented-programming-8" />
 
-Only a statement that produces a value can be a tail. An expression statement, an `if`, a `case` and a parenthesised block all do. A `let`, an assignment, an `assert` and a loop do not, so a body whose last statement is one of those has no value on the fall-through path and returns [the default for its return type](/control-flow.html#default-return) instead. A loop yields only to a context that consumes a value, as in [loops as expressions](#loops-as-expressions), and a function tail does not consume one, so a `break` with a value in a loop there is an error.
+Only a statement that produces a value can be a tail. An expression statement, an `if`, a `case` and a parenthesised block all do. A `let`, an assignment, an `assert` and a loop do not, so a body whose last statement is one of those doesn't have a value on the fall-through path and returns [the default for its return type](/control-flow.html#default-return) instead. A loop yields only to a context that consumes a value, as in [loops as expressions](#loops-as-expressions), and a function tail does not consume one, so a `break` with a value in a loop there is an error.
 
-Some bodies have no tail value at all. In a void body, the compiler discards the value of the last statement, so a method ending in a bare `if` or loop is unaffected. In a generator, falling off the end means the end of the stream rather than a value, and a bare `return` ends it early. A `try` block is not an expression, so a body ending in one is not a tail either.
+Some bodies don't have a tail value at all. In a void body, the compiler discards the value of the last statement, so a method ending in a bare `if` or loop is unaffected. In a generator, falling off the end means the end of the stream rather than a value, and a bare `return` ends it early. A `try` block is not an expression, so a `try` block at the end of a body is not a tail either.
 
 ## expression bodies
 

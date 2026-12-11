@@ -1,12 +1,12 @@
 # type narrowing
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
-The [type inference examples](/examples/type-inference), several of which narrow, are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
+The [type inference examples](/examples/type-inference), several of which use narrowing, are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
-When a check proves a value has a more specific type, the compiler narrows the value for the code the check covers: inside the branch, the value has the narrower type, and you don't need a cast or an unwrap. Union variant tests, `isa` class checks, presence tests on optionals, and `if let` all narrow, and narrowing follows the control flow, [covered below](#flow-sensitive-narrowing).
+When a check establishes that a value has a more specific type, the compiler narrows the value for the code the check covers: inside the branch, the value has the narrower type, and you don't need a cast or an unwrap. Union variant tests, `isa` class checks, presence tests on optionals, and `if let` all narrow, and narrowing follows the control flow, [covered below](#flow-sensitive-narrowing).
 
 ::: tip narrowing inlays
 If you open ghūl code in an editor with the [ghūl language extension](/tooling.html), small triangle hints mark where type narrowing changes: `►` where a variable is narrowed to a more specific type, `◄` where a narrowing ends and the variable widens back to its declared type, and `◄►` where an assignment does both at once. Hover over a hint to see the types and the reason; on an `if`, the hover shows the narrowing for both the taken and the not-taken branch. The same sigils appear in the code examples on this site.
@@ -32,7 +32,7 @@ A `while` condition narrows its body the same way an `if` condition narrows its 
 
 ## flow-sensitive narrowing
 
-Narrowing follows the control flow, not just the branch structure. A common shape is a guard: when the test fails, the guard leaves the block with `return`, `throw`, `break` or `continue`, so the code after the guard runs only when the test passed, and the value is narrowed there:
+Narrowing follows the control flow, not only the branch structure. A common shape is a guard: when the test fails, the guard leaves the block with `return`, `throw`, `break` or `continue`, so the code after the guard runs only when the test passed, and the compiler narrows the value there:
 
 <GhulExample name="control-flow-11" />
 
@@ -84,6 +84,6 @@ Narrowings of local variables are more stable than narrowings of fields and prop
 
 ## calls, purity, and stable
 
-Whether a call can invalidate a narrowing depends on what the call can write. The compiler works this out from function bodies: a function that doesn't write anything that existed before the call cannot invalidate any narrowing, and most functions are proven that way with no annotation. If the compiler can't prove it, declare the function with the postfix [`pure` modifier](/definitions.html#methods). The compiler trusts the declaration, and requires every override to be pure as well. The compiler treats some imported .NET collection mutators, such as `LIST.add` and `STACK.push`, as writing only their own receiver's internal state, so they invalidate only a narrowing that reads through that state.
+Whether a call can invalidate a narrowing depends on what the call can write. The compiler works this out from function bodies: a function that doesn't write anything that existed before the call cannot invalidate any narrowing, and the compiler can work this out for most functions without an annotation. If it can't, declare the function with the postfix [`pure` modifier](/definitions.html#methods). The compiler relies on the declaration without checking it, and requires every override to be pure as well. The compiler treats some imported .NET collection mutators, such as `LIST.add` and `STACK.push`, as writing only their own receiver's internal state, so they invalidate only a narrowing that reads through that state.
 
-A narrowing through a property has one more dependency: the property is read once at the test and again at each use, and every read calls the getter. The narrowing is sound only if the values the getter returns later agree with the value it returned at the test. The compiler proves that from the getter's body where it can. If it can't - for a getter that can replace a cached value, for example - the test doesn't narrow at all, and the editor shows a hint at the test that identifies the getter. To restore the narrowing, declare the property [`stable`](/definitions.html#properties): by doing so, you promise that two reads with nothing between them agree on whether the value is present, and on its runtime type.
+A narrowing through a property has one more dependency: the property is read once at the test and again at each use, and every read calls the getter. The narrowing is sound only if the values the getter returns later agree with the value it returned at the test. The compiler works that out from the getter's body when it can. If it can't - for a getter that can replace a cached value, for example - the test doesn't narrow at all, and the editor shows a hint at the test that identifies the getter. To restore the narrowing, declare the property [`stable`](/definitions.html#properties): by doing so, you promise that two reads with nothing between them agree on whether the value is present, and on its runtime type.

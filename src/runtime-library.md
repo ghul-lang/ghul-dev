@@ -1,12 +1,7 @@
 # runtime library
 
 `Ghul.Runtime` is released alongside the compiler and provides `Pipe[T]` and other
-everyday building blocks used throughout this site. The reference below
-covers `Ghul.Pipes`, the sequence-processing library behind
-[filter, map, reduce](/functional-programming#filter-map-reduce) and the
-[thread-first operator](/expressions#thread-first-calls), then
-[how the runtime displays values](#displaying-values), and then
-[`Result` and `Error`](#result-and-error), the types returned by a function that can fail.
+everyday building blocks used throughout this site. `Ghul.Pipes` is the sequence-processing library behind [filter, map, reduce](/functional-programming#filter-map-reduce) and the [thread-first operator](/expressions#thread-first-calls). [`Result` and `Error`](#result-and-error) are the types returned by a function that can fail.
 
 Write a pipeline with the `|>` operator and these free functions, each of
 which takes the sequence as its first argument:
@@ -17,8 +12,7 @@ which takes the sequence as its first argument:
 
 The sequence functions come in two kinds. A **stage** returns a lazy sequence, a
 `T{}`: nothing is computed until something reads it. Returning a sequence is
-what lets stages chain: `map` returns a lazy sequence that maps, `filter` one
-that filters. A **terminal** returns something else - a value, a list, a count -
+what lets stages chain: `map` returns a lazy sequence that maps, and `filter` returns one that filters. A **terminal** returns something else - a value, a list, a count -
 so it is where a pipeline ends.
 
 Elements travel through a pipeline one at a time, and the terminal pulls them
@@ -30,9 +24,7 @@ stages hold only one element at a time - so a `map` over a million elements
 doesn't construct a million-element list.
 
 Until something - a terminal - asks a lazy sequence for elements, no stage runs,
-so you can hold a lazy sequence or pass it around until you need it. When the
-consumer stops pulling elements from it, it stops pulling elements from its
-source iterator. Every read of a lazy sequence starts from the beginning, pulling elements through its chain of stages from the source again,
+so you can hold a lazy sequence or pass it around until you need it. When the consumer stops pulling elements from a lazy sequence, the lazy sequence stops pulling elements from its source iterator. Every read of a lazy sequence starts from the beginning, pulling elements through its chain of stages from the source again,
 and two reads in progress at once are independent of each other.
 
 <GhulExample name="pipes-lazy-chain" />
@@ -122,7 +114,7 @@ Maps each element to an iterable and runs the results together into one sequence
 
 ### distinct
 
-Removes duplicates, keeping the first occurrence of each element. The set operators, `intersect` and `except` all do this too, so each produces a sequence with no repeats, in the order first seen. Elements are compared with `=~` and `get_hash_code`, so if you use these with your own type, it needs to define [both](/dotnet-integration.html#equality).
+Removes duplicates, keeping the first occurrence of each element. The set operators, `intersect` and `except` all do this too, so each produces a sequence without repeats, in the order first seen. Elements are compared with `=~` and `get_hash_code`, so if you use these with your own type, it needs to define [both](/dotnet-integration.html#equality).
 
 <GhulExample name="pipes-ref-distinct-function" signature />
 
@@ -180,13 +172,13 @@ Concatenation: every element of the left source, then every element of the right
 
 ### ++
 
-`++` is `cat` written as an operator: `[1, 2] ++ [3] ++ [4, 5]` reads 1, 2, 3, 4, 5 in order. Like `cat` it is lazy, and it groups to the left. It binds more tightly than `|>`, so `xs |> map(f) ++ ys` appends `ys` to the mapped sequence. Both operands are sequences: put a single element in an array literal, as in `[x] ++ xs`.
+`++` is `cat` written as an operator: `[1, 2] ++ [3] ++ [4, 5]` produces 1, 2, 3, 4, 5 in order. Like `cat` it is lazy, and it groups to the left. It binds more tightly than `|>`, so `xs |> map(f) ++ ys` appends `ys` to the mapped sequence. Both operands are sequences: put a single element in an array literal, as in `[x] ++ xs`.
 
 <GhulExample name="pipes-ref-concat-operator-function" signature />
 
 ### index
 
-Pairs each element with its index. `IndexedValue[T]` has `index` and `value`, and destructures positionally, so `for (i, x) in xs |> index() do` reads the pair apart. The second form starts the index at a given number rather than at 0.
+Pairs each element with its index. `IndexedValue[T]` has `index` and `value`, and you can destructure it by position, so `for (i, x) in xs |> index() do` splits the pair into `i` and `x`. The second form starts the index at a given number rather than at 0.
 
 <GhulExample name="pipes-ref-index-function" signature />
 
@@ -198,8 +190,7 @@ Pairs elements of the source with elements of `other`, stopping when either side
 
 ## stages that buffer
 
-These return a sequence, like any other stage, but they cannot work out their
-first element without having seen the last one. So they buffer the whole source
+These return a sequence, like any other stage, but they can't produce their first element until they have read the last one. So they buffer the whole source
 before producing anything, rather than passing elements along one at a time.
 `reverse` and the `sort` family read the source the moment they are called, and
 `transpose` and `permutations` read it each time their result is read.
@@ -252,8 +243,7 @@ finding a single element, collecting the elements into a container, and folding
 or consuming the sequence as a whole.
 
 The searching terminals fall into two families. `find`-style ones take a
-predicate or a mapper and scan; `first`-style ones look only at the leading
-element. Each returns `T?`, absent when there is nothing to return:
+predicate or a mapper and scan; `first`-style ones use only the leading element. Each returns `T?`, which is absent if there isn't an element to return:
 
 <GhulExample name="pipes-searching" />
 
@@ -440,7 +430,7 @@ The functions are `identity`, `trace`, `determinant`, `inverse` and `solve`:
 
 <GhulExample name="linear-algebra-functions" />
 
-Every operation returns a new array or two-dimensional array, and never changes its operands. An operation whose operands don't fit together throws an `ArgumentException` whose message gives both shapes. So does a function given a matrix that isn't square where it needs one, and `inverse` or `solve` given a singular matrix. The order in which `⋅` and the matrix products add up their terms isn't specified, so a floating-point result can differ in its last digits from one target to another.
+Every operation returns a new array or two-dimensional array, and never changes its operands. An operation whose operands don't fit together throws an `ArgumentException` whose message gives both shapes. A function that needs a square matrix also throws an `ArgumentException` if you give it one that isn't square, and `inverse` and `solve` throw it if you give them a singular matrix. The order in which `⋅` and the matrix products add up their terms isn't specified, so a floating-point result can differ in its last digits from one target to another.
 
 ## displaying values
 
@@ -457,18 +447,18 @@ When the value passed is itself a string or character, both functions write it u
 - They write a tuple as its parts in parentheses, and a map entry as `(key, value)`.
 - They write a value whose type declares its own `to_string` with that `to_string`, even when the value is also a sequence. The runtime's own lazy sequences, and generators, are the exception: their `to_string` writes their elements.
 - They write a sequence, such as an array, a list or a lazy sequence, as its elements in brackets.
-- They write a class, struct or union variant with no `to_string` of its own as its type and members, such as `Point(x = 3, y = 4)`.
-- They write a value of a type from another language with no `to_string` of its own as its .NET type name. They do not read its properties, because a property getter can run any code: reading a task's result waits for the task.
+- If a class, struct or union variant doesn't declare its own `to_string`, they write it as its type and members, such as `Point(x = 3, y = 4)`.
+- If a type from another language doesn't declare its own `to_string`, they write a value of that type as its .NET type name. They do not read its properties, because a property getter can run any code: reading a task's result waits for the task.
 
-They stop a sequence after 100 elements and end it with `, ...]`, so they can write an unbounded sequence. Stopping there leaves nothing behind for the next read of the sequence. If a value contains itself, they write `<cycle>` at the point it recurs. The same value appearing in two places is not a cycle, and they write it in full both times.
+They stop a sequence after 100 elements and end it with `, ...]`, so they can write an unbounded sequence. Stopping there doesn't leave anything behind for the next read of the sequence. If a value contains itself, they write `<cycle>` at the point it recurs. The same value appearing in two places is not a cycle, and they write it in full both times.
 
-To choose how a type is displayed, implement `Displayable`. Its one method writes the value through a `DISPLAY_STATE`. Write each child value with `state.render(child)` rather than `$(child)`: the state carries the element limit and the values already being written, and a fresh call to `$` starts without them. `state.mode` tells you whether the text is for `$`, `DisplayMode.CLEAN`, or for `inspect`, `DisplayMode.DETAILED`:
+To choose how a type is displayed, implement `Displayable`. Its one method writes the value through a `DISPLAY_STATE`. Write each child value with `state.render(child)` rather than `$(child)`: the state carries the element limit and the values already being written, and a fresh call to `$` starts without them. `state.mode` is `DisplayMode.CLEAN` if the text is for `$`, and `DisplayMode.DETAILED` if the text is for `inspect`:
 
 <GhulExample name="display-displayable" />
 
-A `DISPLAY_STATE` can also be created directly, with a mode and a different element limit, and read back with `to_string()` after writing into it.
+You can also create a `DISPLAY_STATE` directly, with a mode and a different element limit, write into it, and then read it back with `to_string()`.
 
-`display(value)` shows a value while the code goes on running, rather than only at the end. A host that shows values, such as a REPL, a notebook or the playground, installs a `DisplaySink`, and `display` sends the value to it. With no host installed, `display` writes what `inspect` gives for the value as a line of standard output. `display(value, id)` shows a value under the name `id`, and `update_display(value, id)` replaces what was shown under that name, which lets code in a cell show progress in place. With no host there isn't a display to replace, so `update_display` writes another line. All three are in `Ghul`:
+`display(value)` shows a value while the code goes on running, rather than only at the end. A host that shows values, such as a REPL, a notebook or the playground, installs a `DisplaySink`, and `display` sends the value to it. If no host is installed, `display` writes what `inspect` gives for the value as a line of standard output. `display(value, id)` shows a value under the name `id`, and `update_display(value, id)` replaces what was shown under that name, which lets code in a cell show progress in place. If no host is installed, there isn't a display to replace, so `update_display` writes another line. All three are in `Ghul`:
 
 <GhulExample name="display-show" />
 

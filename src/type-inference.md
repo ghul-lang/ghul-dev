@@ -1,14 +1,14 @@
 # type inference
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [type inference examples](/examples/type-inference) are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
-Inside a function body, you rarely need to write a type. Local variables, loop variables, destructured variables, anonymous function parameters and generic type arguments are all inferred - from initializers, from the context an expression sits in, and from how a value is used later in the same body. You get the checking of static types without typing most of them: in the compiler's own source, over 90% of local variables have no type annotation, and most of the annotations that remain are deliberate - declaring a variable at a wider type than its initializer, or as reassignable before it has a value - rather than places inference needed help.
+Inside a function body, you rarely need to write a type. The compiler infers the types of local variables, loop variables, destructured variables and anonymous function parameters, and generic type arguments - from initializers, from the context an expression sits in, and from how a value is used later in the same body. You get the checking of static types without typing most of them: in the compiler's own source, over 90% of local variables don't have a type annotation, and most of the annotations that remain are deliberate - declaring a variable at a wider type than its initializer, or as reassignable before it has a value - rather than annotations you add when inference needs help.
 
-A function's parameter and return types are written out, and so are fields, properties and global variables declared at namespace scope. The exception is a function written with no types in a file with [top-level statements](/syntax.html#top-level-statements): it's a nested function of those statements, and its signature is inferred. Keeping them explicit is what keeps inference **function-local** - types inferred within one function are not visible outside it, and a type error always points into the body being edited rather than into another function entirely.
+You write out a function's parameter and return types, and the types of fields, properties and global variables declared at namespace scope. The exception is a function written without types in a file with [top-level statements](/syntax.html#top-level-statements): it's a nested function of those statements, and its signature is inferred. Keeping them explicit is what keeps inference **function-local** - types inferred within one function are not visible outside it, and a type error always points into the body being edited rather than into another function entirely.
 
 Mechanically it is bidirectional, constraint-based inference: types flow up from expressions and down from the contexts that use them, and the compiler re-walks each function body until every inferred type is known. The [implementation page](/implementation#type-inference) describes how.
 
@@ -23,17 +23,17 @@ Within a function, types are inferred for:
 
 In each case the inferred type is concrete. The compiler does not introduce new type parameters during inference, so an anonymous function literal takes a single concrete function type from its context - it cannot itself be generic. For polymorphic behavior, declare a generic global function or method and pass it where the function value is needed.
 
-ghūl also performs [type narrowing](/type-narrowing.html) - in parts of a function, the compiler can give a value a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the control flow proves one.
+ghūl also performs [type narrowing](/type-narrowing.html) - in parts of a function, the compiler can give a value a more specific type than the one it was declared with. Inference and narrowing work together: the inferred type is the widest type a variable has, and narrowing gives it a more specific type wherever the compiler can work one out from the control flow.
 
 The examples below leave inferred types unannotated; hover over any variable to see the type the compiler worked out for it.
 
 ## what stays explicit
 
-Type inference is local to a function body. The signature of a method is always written out in full, and so is the signature of a global function anywhere except a file with top-level statements:
+Type inference is local to a function body. You always write out the signature of a method in full. You also write out the signature of a global function in full, anywhere except in a file with top-level statements:
 
 <GhulExample name="type-inference-1" />
 
-Fields and properties belong to a type rather than to a function body, so their types are written out too - for private members as well as public ones.
+Fields and properties belong to a type rather than to a function body, so you write out their types too, for private members as well as public ones.
 
 <GhulExample name="type-inference-2" />
 
@@ -41,11 +41,11 @@ Fields and properties belong to a type rather than to a function body, so their 
 
 ### let statements and expressions
 
-When no explicit type is given for a variable in a let statement or expression, its type is inferred from the initializer, provided one is present.
+If you don't give an explicit type for a variable in a `let` statement or expression, the compiler infers its type from the initializer, if one is present.
 
 <GhulExample name="type-inference-7" />
 
-A `mut` variable with an initializer and no written type takes the join of the types of its initializer and of every value assigned to it later. So a variable initialized to one subclass can be assigned a sibling subclass, and one initialized to a `LIST` can be assigned an array:
+A `mut` variable that has an initializer but doesn't have a written type takes the narrowest type that covers the types of its initializer and of every value assigned to it later. So you can assign a sibling subclass to a variable initialized to one subclass, and you can assign an array to one initialized to a `LIST`:
 
 <GhulExample name="type-inference-24" />
 
@@ -81,11 +81,11 @@ The result type of an if expression is inferred from the types of all the branch
 
 ### generic class, struct and variant constructors
 
-When you construct a generic class, struct or variant, the compiler infers the generic type arguments from the constructor method arguments where it can.
+When you construct a generic class, struct or variant, the compiler infers the generic type arguments from the constructor method arguments when it can.
 
 <GhulExample name="type-inference-13" />
 
-Inference from the constructor arguments works when every type argument appears among those arguments and the constructor overload is unambiguous. A type argument that the constructor arguments do not determine - with a no-argument constructor, say - can still be resolved from later use of the value (see [inference from later use sites](#inference-from-later-use-sites)).
+Inference from the constructor arguments works when every type argument appears among those arguments and the constructor overload is unambiguous. If the constructor arguments don't determine a type argument - with a no-argument constructor, say - the compiler can still resolve it from later use of the value (see [inference from later use sites](#inference-from-later-use-sites)).
 
 ### generic function and method calls
 
@@ -109,11 +109,11 @@ Here the array is already known to hold `int`, so `filter` must be given a predi
 
 ## inference from later use sites
 
-In the sections above, the compiler infers a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration gives no type on its own, a later use of the variable in the same body can supply one.
+So far, the compiler has inferred a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration doesn't give a type on its own, the compiler can take one from a later use of the variable in the same body.
 
 <GhulExample name="type-inference-17" />
 
-The same applies to anonymous functions whose argument types are not explicit: if a later call supplies a concrete type, that flows back to the function literal.
+The same applies to anonymous functions whose argument types are not explicit: if a later call supplies a concrete type, the compiler applies that type to the function literal.
 
 <GhulExample name="type-inference-18" />
 
@@ -125,7 +125,7 @@ In a recursive anonymous function, the argument type can be inferred from how th
 
 ### operations on a not-yet-inferred value
 
-When an anonymous function's parameter has no annotation, every operation the body performs on it - a member access, a method call, an index, an iteration, a destructuring - is recorded as a constraint on the parameter's type. Whatever type is eventually inferred for the parameter must satisfy all of them.
+When an anonymous function's parameter doesn't have an annotation, the compiler records every operation the body performs on it - a member access, a method call, an index, an iteration, a destructuring - as a constraint on the parameter's type. Whatever type is eventually inferred for the parameter must satisfy all of them.
 
 <GhulExample name="type-inference-20" />
 

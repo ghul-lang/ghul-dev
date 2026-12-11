@@ -1,18 +1,16 @@
 # functional programming
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [functional programming examples](/examples/functional) are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
 
 ghūl supports a functional style of programming. Functions are values, and
-they capture the variables around them. Local variables are immutable
-unless declared `mut`, arrays and tuples can't be changed, and `List`, `Map`
+they capture the variables around them. Local variables are immutable unless you declare them `mut`, you can't change arrays and tuples, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
 by cases. Pipelines, generators and list comprehensions process sequences
-without changing them. The compiler proves most functions store-free, and
-takes a `pure` declaration on trust for those it can't.
+without changing them. The compiler can work out that most functions don't store anything on the heap. For the rest, it relies on a `pure` declaration without checking it.
 
 When you need mutable state, you can use a `let mut` variable, a
 `LIST` or a `public` property. A few things work differently from ML-family
@@ -22,16 +20,11 @@ a generic named function, and a function whose body is a `case`.
 
 ## functions as values
 
-A function literal, a named function and an operator are all values. Each
-can be held in a variable, passed to another function, or returned from
-one:
+A function literal, a named function and an operator are all values. You can hold each one in a variable, pass it to another function, or return it from one:
 
 <GhulExample name="functional-programming-1" />
 
-A function named with an operator is written with a backtick, since an
-operator is not an identifier. A static member operator is named through its
-type, as in ``V.`+``, and so is a built-in operator on a scalar type, as in
-``int.`+``.
+To write a function named with an operator, use a backtick, since an operator is not an identifier. You name a static member operator through its type, as in ``V.`+``, and you do the same for a built-in operator on a scalar type, as in ``int.`+``.
 
 A bare operator, such as `` `+ ``, refers to the `+` that overload resolution
 chooses for `a + b` when `a` and `b` have the parameter types of the function
@@ -82,7 +75,7 @@ Optional types have [their own page](/optional-types.html). For a computation th
 
 ## thread-first operators
 
-Three operators pass the value on their left to the call on their right, as its first argument. `x |> f(a)` is `f(x, a)`, and always makes the call. `&|>` and `||>` look inside the value first, and skip the call when there is nothing for it to take:
+Three operators pass the value on their left to the call on their right, as its first argument. `x |> f(a)` is `f(x, a)`, and always makes the call. `&|>` and `||>` first take the value out of the optional or union on their left, and skip the call when there isn't one:
 
 | operator | the call takes | the call is skipped when the value is |
 |---|---|---|
@@ -114,8 +107,7 @@ compiler checks the arms for exhaustiveness as it does any other `case`:
 
 <GhulExample name="functional-programming-35" />
 
-A named function can call itself by name. A function literal has no name, so
-it uses `rec` to call itself:
+A named function can call itself by name. A function literal doesn't have a name, so it uses `rec` to call itself:
 
 <GhulExample name="functional-programming-3" />
 
@@ -129,22 +121,19 @@ functions are simpler to write as those:
 
 ## immutability by default
 
-A value that nothing can change is safe to share. The compiler reports an
+A value that no code can change is safe to share. The compiler reports an
 error for each of these assignments:
 
 <GhulExample name="functional-programming-6" />
 
-- A `let` variable can't be reassigned. Declare it `let mut` to allow
+- You can't reassign a `let` variable. Declare it `let mut` to allow
   reassignment.
-- An array's elements can be read but not replaced, and an array literal
-  constructs a plain array.
-- A tuple's elements can't be assigned. A tuple is a value type, so code you
+- You can read an array's elements but not replace them, and an array literal constructs a plain array.
+- You can't assign to a tuple's elements. A tuple is a value type, so code you
   pass a tuple to gets a copy.
-- A property can be assigned only inside the type that declares it, unless it
-  is declared `public`. The members a primary constructor synthesizes are
+- You can assign a property only inside the type that declares it, unless you declare it `public`. The members a primary constructor synthesizes are
   properties too, so the same applies to them.
-- `List[T]`, `Map[K, V]` and `Set[T]` have no members that change the
-  collection. The mutable `LIST`, `MAP` and `SET` implement them, so a
+- `List[T]`, `Map[K, V]` and `Set[T]` don't have any members that change the collection. The mutable `LIST`, `MAP` and `SET` implement them, so a
   function that takes a `List[T]` can read the list it is given but not
   change it.
 - A union value is fixed when it is constructed: its variant and its fields
@@ -159,10 +148,7 @@ read-only.
 
 ## pure functions
 
-A postfix `pure` modifier declares that a function stores nothing on the
-heap, and calls nothing that does. The compiler proves most functions
-store-free without it. If the compiler can't prove it, write `pure`, and the
-compiler takes the declaration on trust. The compiler does check that every
+A postfix `pure` modifier declares that a function doesn't store anything on the heap, and doesn't call anything that does. The compiler can work out that most functions are store-free without it. If it can't, write `pure`, and the compiler relies on the declaration without checking it. The compiler does check that every
 override or implementation of a pure member is pure too.
 
 A function type can be pure, so a function can require that the function it
@@ -185,8 +171,7 @@ produces, make functions without assignments easier to write; see
 The sequence functions are declared in `Ghul.Pipes`. Each takes the
 sequence as its first argument, so the
 [thread-first operator](/expressions#thread-first-calls) `|>` chains them into a
-pipeline. Most produce lazy sequences, where nothing is computed until something
-reads them, and all leave their source as it was:
+pipeline. Most produce lazy sequences, which don't compute an element until code reads it, and all leave their source as it was:
 
 <GhulExample name="functional-programming-2" />
 
@@ -210,7 +195,7 @@ The result is an array. Its element type is the type of the element expression, 
 
 You can't `break` or `continue` out of a comprehension's loops, and a comprehension can't contain a `yield`, an `await` or a `try`. A function literal inside a comprehension is a separate function body, so these restrictions don't apply inside it.
 
-The same clauses written in braces make a lazy comprehension. Its result is a `Pipe[T]` rather than an array, and it produces its elements one at a time as the sequence is read, so its source can be a sequence that never ends, and nothing is computed for elements that are never read:
+The same clauses written in braces make a lazy comprehension. Its result is a `Pipe[T]` rather than an array, and it produces its elements one at a time as the sequence is read, so its source can be a sequence that never ends, and it doesn't compute elements that are never read:
 
 <GhulExample name="functional-programming-34" />
 
@@ -282,11 +267,11 @@ it can stand for an unbounded sequence:
 
 ## memoized functions
 
-A function declared `memo` caches its results by its arguments. Every call goes through the cache, including the function's calls to itself, so the plain recursive definition is the memoized one. A function literal is memoized the same way: write `memo` with its `rec` and `pure` markers, in any order, before `=>` or `is`:
+A function declared `memo` caches its results by its arguments. Every call goes through the cache, including the function's calls to itself, so writing `memo` on the plain recursive definition also memoizes its recursive calls. A function literal is memoized the same way: write `memo` with its `rec` and `pure` markers, in any order, before `=>` or `is`:
 
 <GhulExample name="functional-programming-38" />
 
-The key is the argument, or the tuple of the arguments when there are several, compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each function value made from a function literal has its own cache. `memo` doesn't change the function's signature, so callers see an ordinary function.
+The key is the argument, or the tuple of the arguments when there are several. Keys are compared with `=~`. A global function's cache lasts for the life of the program, an instance method's cache belongs to its instance, and each function value made from a function literal has its own cache. `memo` doesn't change the function's signature, so callers use it like an ordinary function.
 
 ## combining functions
 
