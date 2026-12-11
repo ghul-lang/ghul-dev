@@ -6,13 +6,13 @@ ghūl has tooling for each of its three targets. The `ghul`{:sh} command builds,
 
 You don't usually run the compiler by hand: the `ghul`{:sh} command and MSBuild each run it for you. The `ghul`{:sh} command fetches the compiler the first time it builds, and `ghul update`{:sh} keeps it at the newest release. For a `.ghulproj`{:text} project, the compiler is the [`ghul.compiler`{:text}](https://www.nuget.org/packages/ghul.compiler) .NET tool, invoked as `dotnet ghul-compiler`{:sh}, and the `ghul.runtime`{:text} package supplies the MSBuild targets that drive it. See [creating a project](#creating-a-project) below for setting one up.
 
-The compiler is normally installed as a *local* .NET tool, pinned per project in `.config/dotnet-tools.json`{:text}, so everyone building the project uses the same compiler version. `dotnet tool restore`{:sh} restores it.
+You normally install the compiler as a *local* .NET tool, pinned per project in `.config/dotnet-tools.json`{:text}, so everyone building the project uses the same compiler version. `dotnet tool restore`{:sh} restores it.
 
 ## building and running
 
 `ghul build`{:sh} and `ghul run`{:sh} build and run a `ghul-project.json`{:text} project for any of the targets listed in its manifest; [getting started](/getting-started#with-the-ghul-command) and the [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) describe the manifest.
 
-A `.ghulproj`{:text} project is a normal .NET SDK project, so the standard `dotnet`{:text} commands all work:
+A `.ghulproj`{:text} project is a normal .NET SDK project, so you can use all the standard `dotnet`{:text} commands:
 
 ```sh
 dotnet build   # compile the project
@@ -25,7 +25,7 @@ As with a C# project, you can reference NuGet packages from a `.ghulproj`{:text}
 
 ## running a script
 
-The `ghul`{:sh} command runs a single `.ghul`{:text} file with no project file, including as an executable with a `#!`{:text} line on Linux. See [scripts, the REPL and notebooks](/scripts-and-repl#running-a-script).
+The `ghul`{:sh} command runs a single `.ghul`{:text} file without a project file, including as an executable with a `#!`{:text} line on Linux. See [scripts, the REPL and notebooks](/scripts-and-repl#running-a-script).
 
 ## the REPL
 
@@ -51,7 +51,7 @@ The [ghūl language extension](https://marketplace.visualstudio.com/items?itemNa
 - signature help
 - source code formatting
 
-Behind the scenes the extension runs the ghūl compiler in its analysis mode. When a project is opened the extension starts the compiler - for a `.ghulproj`{:text} project, after restoring its NuGet packages and building it - and the compiler reads every source file and builds its analysis of the project; even for a small project this takes a few seconds. The compiler then stays resident and updates that analysis incrementally as you edit, reporting diagnostics back into the editor, so hover and completion typically answer in a few milliseconds regardless of project size.
+Behind the scenes the extension runs the ghūl compiler in its analysis mode. When you open a project, the extension starts the compiler - for a `.ghulproj`{:text} project, after restoring its NuGet packages and building it - and the compiler reads every source file and builds its analysis of the project; even for a small project this takes a few seconds. The compiler then stays resident and updates that analysis incrementally as you edit, reporting diagnostics back into the editor, so hover and completion typically respond in a few milliseconds regardless of project size.
 
 On large projects the extension updates this analysis in two stages: a quick partial pass over the file you are editing, followed by a full pass once you pause. This is usually invisible, though it does mean a diagnostic can occasionally appear or disappear a moment after an edit.
 
@@ -83,7 +83,7 @@ The [`ghul.templates`{:text}](https://www.nuget.org/packages/ghul.templates) pac
 dotnet new install ghul.templates
 ```
 
-Once installed, `dotnet new`{:sh} can scaffold a ghūl project pre-configured with a `.ghulproj`{:text}, the compiler pinned as a local tool, and a starting source file.
+Once you have installed the package, you can use `dotnet new`{:sh} to scaffold a ghūl project pre-configured with a `.ghulproj`{:text}, the compiler pinned as a local tool, and a starting source file.
 
 ### from the repository template
 

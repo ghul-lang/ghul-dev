@@ -6,7 +6,7 @@ A ghūl project is composed of a set of ghūl source files. Source files should 
 
 Each source file can contain zero, one or more global definitions. Definitions can be in any order and in any file. Source files can have any name, provided they have a `.ghul`{:text} extension, and can be in any folder under the project root (subject to any source file glob pattern given in the `.ghulproj`{:text})
 
-A file with no `namespace` can mix definitions with statements at the top level, so you can write a whole program as a script, without an explicit `entry` function. These are called [top-level statements](#top-level-statements).
+In a file without a `namespace`, you can mix definitions with statements at the top level, so you can write a whole program as a script, without an explicit `entry` function. These are called [top-level statements](#top-level-statements).
 
 ## tokens and trees
 
@@ -20,7 +20,7 @@ Operators are any contiguous string of operator characters. This is only signifi
 
 ### escaped identifiers
 
-A leading backtick escapes a keyword or operator so it can be used as an ordinary identifier: `` `while`` is the identifier `while`, and `` `+`` is the identifier `+`. The backtick is not part of the escaped name, so escaping a name that is not a keyword, like `` `count``, means the same as plain `count`. A backtick is only meaningful immediately before an identifier, operator, or opening bracket; anywhere else it is a dangling-backtick error.
+A leading backtick escapes a keyword or operator so you can use it as an ordinary identifier: `` `while`` is the identifier `while`, and `` `+`` is the identifier `+`. The backtick is not part of the escaped name, so escaping a name that is not a keyword, like `` `count``, means the same as plain `count`. A backtick is only meaningful immediately before an identifier, operator, or opening bracket; anywhere else it is a dangling-backtick error.
 
 
 ## comments
@@ -29,13 +29,13 @@ A leading backtick escapes a keyword or operator so it can be used as an ordinar
 
 ### doc comments
 
-A line comment that starts with exactly three slashes, with nothing before it on its line, is a doc comment. A block of doc comments written directly above a declaration documents that declaration:
+A line comment is a doc comment if it starts with exactly three slashes and is the first thing on its line. A block of doc comments written directly above a declaration documents that declaration:
 
 <GhulExample name="syntax-8" />
 
 The block documents a declaration when its last line is the line directly above the declaration, or directly above the declaration's first pragma. If a blank line, an ordinary comment or any code separates the block from the declaration, the block doesn't document it.
 
-The text is Markdown. The compiler removes `///` and one following space from each line and keeps the rest as written, so a `///` line with nothing after it separates two paragraphs. Describe arguments in a bullet list with one `- name: description` line for each argument, as `repeat_with` does above.
+The text is Markdown. The compiler removes `///` and one following space from each line and keeps the rest as written, so an empty `///` line separates two paragraphs. Describe arguments in a bullet list with one `- name: description` line for each argument, as `repeat_with` does above.
 
 The VS Code extension shows the text in hover and completion wherever the declaration is used. The compiler stores it in the compiled assembly, so the doc comments of a library appear in the editor for code that references it.
 
@@ -45,7 +45,7 @@ Classes, structs, traits, unions and their variants, enums and their members, fu
 
 ghūl is a [block structured programming language](https://en.wikipedia.org/wiki/Block_(programming)). Source code in ghūl is composed of blocks, typically many of them, with blocks nested inside other blocks.
 
-Blocks are delimited by keywords. The keywords that begin and end a block are specific to each different kind of block. This way of delimited blocks is descended from the ALGOL family of languages, most specifically from [ALGOL 68](https://en.wikipedia.org/wiki/ALGOL_68). It has the advantage of making the block structure clearer, both to someone reading the code and to the compiler.
+Blocks are delimited by keywords. The keywords that begin and end a block are specific to each different kind of block. This way of delimiting blocks comes from the ALGOL family of languages, most specifically from [ALGOL 68](https://en.wikipedia.org/wiki/ALGOL_68). Because keywords delimit the blocks, the reader and the compiler can both tell where each block starts and ends.
 
 <GhulExample name="syntax-1" />
 
@@ -61,13 +61,13 @@ Blocks in ghūl can contain definitions, statements, or a mix of both. Which is 
 
 ## file structure
 
-At its top level a ghūl source file contains [definitions](/definitions.html) and `use` directives; a file with no `namespace` can also contain statements. The compiler doesn't require any particular order, or a file header.
+At its top level a ghūl source file contains [definitions](/definitions.html) and `use` directives; a file without a `namespace` can also contain statements. The compiler doesn't require any particular order, or a file header.
 
 <GhulExample name="syntax-2" />
 
-The definitions in a file can be global functions, properties, classes, structs, traits, unions and enums, or `namespace` blocks that group definitions under a name. A definition is visible to the rest of the project regardless of which file it appears in, so how source is split across files is purely a matter of organization.
+The definitions in a file can be global functions, properties, classes, structs, traits, unions and enums, or `namespace` blocks that group definitions under a name. A definition is visible to the rest of the project regardless of which file it appears in, so you can split source across files however you like.
 
-A file that declares any `namespace` must place all of its definitions inside namespaces. The compiler places the definitions of a file with no namespace at all in a private namespace of their own, which is convenient for small programs and tests. Namespaces, `use` and symbol visibility are covered in full under [definitions](/definitions.html#namespaces).
+A file that declares any `namespace` must place all of its definitions inside namespaces. If a file doesn't declare any namespace, the compiler places its definitions in a separate private namespace, which is convenient for small programs and tests. Namespaces, `use` and symbol visibility are covered in full under [definitions](/definitions.html#namespaces).
 
 ### a `#!` first line
 
@@ -115,7 +115,7 @@ An alias is another name for a type rather than a new type, so you can use a val
 
 ## top-level statements
 
-A file with no `namespace` can also have statements at its top level. They run in source order as the program's entry point, so a short program doesn't need an `entry` function:
+A file without a `namespace` can also have statements at its top level. They run in source order as the program's entry point, so a short program doesn't need an `entry` function:
 
 <GhulExample name="top-level-statements-1" />
 
@@ -125,11 +125,11 @@ Top-level statements can `await`. The program then ends when the last one finish
 
 <GhulExample name="top-level-statements-3" />
 
-In a file with top-level statements, a function can be written with no types in its signature. It's compiled as a nested function of the top-level statements: its parameter types come from its calls, its return type from its body, and a top-level `let` it uses takes its type from those uses too:
+In a file with top-level statements, you can write a function without any types in its signature. It's compiled as a nested function of the top-level statements: the compiler infers its parameter types from its calls and its return type from its body. A top-level `let` that the function uses also takes its type from those uses:
 
 <GhulExample name="top-level-statements-2" />
 
-Such a function is private to the file. So is a function with types in its signature that calls one, unless a class, a trait or a function that stays global uses it. A class, a trait, a generic function, an operator or another file can't call either kind, so a function called from any of them must have types in its signature, and so must everything it calls. The functions can be written in any order, and they can call each other. Like a function literal, such a function can be marked `memo` or `pure`.
+Such a function is private to the file. A function with types in its signature that calls such a function is private to the file too, unless a class, a trait or a function that stays global uses it. A class, a trait, a generic function, an operator or another file can't call either kind, so a function called from any of them must have types in its signature, and so must everything it calls. You can write the functions in any order, and they can call each other. As with a function literal, you can mark such a function `memo` or `pure`.
 
 Otherwise, execution of a program begins at a function named `entry`.
 

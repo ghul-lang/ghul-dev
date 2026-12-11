@@ -1,6 +1,6 @@
 # scripts, the REPL and notebooks
 
-The `ghul`{:sh} command runs a ghūl source file directly, with no project file, or starts an interactive session that compiles and runs code as you type it. The [online REPL](https://ghul.dev/repl/) runs the same kind of session in the browser, without installing anything.
+The `ghul`{:sh} command runs a ghūl source file directly, without a project file, or starts an interactive session that compiles and runs code as you type it. The [online REPL](https://ghul.dev/repl/) runs the same kind of session in the browser, without installing anything.
 
 A session at a terminal:
 
@@ -102,7 +102,7 @@ A line that finishes an expression or a call ends the submission and shows its v
 ["hello, ada", "hello, grace", "hello, barbara"]
 ```
 
-An `if`, `case`, loop or `try` written over several lines doesn't end the submission when it closes either, and nor does a line that leaves something open, such as an open bracket or a block with no closing keyword. A blank line ends the submission where it stands and shows no value. A line holding only `.`{:text} ends it and shows the value it ends on:
+An `if`, `case`, loop or `try` written over several lines doesn't end the submission at its closing keyword. Nor does a line that leaves something open, such as an open bracket or a block without a closing keyword. A blank line ends the submission where it stands and doesn't show a value. A line holding only `.`{:text} ends it and shows the value it ends on:
 
 ```plaintext
 4> if names.count > 2 then
@@ -126,7 +126,7 @@ Defining a name again replaces it for later submissions, and the new definition 
 40
 ```
 
-Types are defined the same way, and a mistake is reported with the line it points at:
+You define types the same way, and the REPL reports a mistake with the line it points at:
 
 ```plaintext
 11> union Shape is
@@ -152,7 +152,7 @@ The compiler's default imports (`use default`) are in force in every submission,
 
 ### editing
 
-At a terminal the whole submission is edited in place, however many lines it has. Enter on the last line ends the submission or waits for more as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines, and past the first or last line bring back earlier submissions, including those of earlier sessions. The REPL indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
+At a terminal you edit the whole submission in place, however many lines it has. Enter on the last line ends the submission or waits for more as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines. Pressing Up or Down past the first or last line brings back earlier submissions, including those of earlier sessions. The REPL indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
 
 Tab completes the name being typed from everything the session has defined; if more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what was typed. Shift-Tab shows what the name at the cursor is. Home and End, or Ctrl-A and Ctrl-E, go to either end of a line; Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word; Ctrl-U and Ctrl-K delete to either end of the line and Ctrl-W the word before the cursor; Ctrl-L clears the screen.
 
@@ -220,7 +220,7 @@ one thousand two hundred and thirty-four
 
 Each submission is compiled as a small library of its own. Compiler messages refer to the third submission as `cell-3`{:text}, and code can refer to what it defined as `cell3`, as in `cell3.x`.
 
-Defining something again replaces it for later submissions rather than editing what has already run: code compiled earlier keeps what it was compiled against. A `partial` or `impl` block in a later submission defines the type again, so a function taking the earlier type still takes that one, and the REPL says so:
+Defining something again replaces it for later submissions rather than editing what has already run: code compiled earlier keeps what it was compiled against. A `partial` or `impl` block in a later submission defines the type again, so a function taking the earlier type still takes that one, and the REPL reports this:
 
 ```plaintext
 15> trait Named is
@@ -237,7 +237,7 @@ ghul: area still takes the earlier Shape; redefine it to use the new one
 circle
 ```
 
-A class or trait defined in a session can be extended by a later submission, since that submission is another assembly. The compiler still treats the hierarchy as closed, so a `case` that covers every subclass doesn't need an `else`. If a later submission adds a subclass, code compiled before it raises an exception when it meets a value of the new type, rather than reading it as one it knows.
+A later submission can extend a class or trait defined in a session, since that submission is another assembly. The compiler still treats the hierarchy as closed, so a `case` that covers every subclass doesn't need an `else`. If a later submission adds a subclass, code compiled before it raises an exception when it gets a value of the new type, rather than treating it as one of the types it was compiled against.
 
 A submission's top-level statements can't `await`, because the session runs each submission and shows its value before it reads the next one. Inside a submission, `Concurrency.run(() => ...)` runs asynchronous code until it completes and returns its result.
 
