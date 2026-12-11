@@ -58,7 +58,7 @@ Functions can be generic: see [generics](/generics.html). Function names should 
 
 ### the entry point
 
-A program starts at a function named `entry`, or at the statements written at the top level of a file without a namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, or both, or it can take no parameters. It returns either no value or an `int` exit status:
+A program starts at a function named `entry`, or at the statements written at the top level of a file without a namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, or both, and you can also leave out both parameters. It either doesn't return a value or returns an `int` exit status:
 
 <GhulExample name="definitions-55" />
 
