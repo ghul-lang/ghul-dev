@@ -58,7 +58,7 @@ Functions can be generic: see [generics](/generics.html). Function names should 
 
 ### the entry point
 
-A program starts at a function named `entry`, or at the statements written at the top level of a file without a namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, both, or neither, and returns either no value or an `int` exit status:
+A program starts at a function named `entry`, or at the statements written at the top level of a file without a namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, or both, or it can take no parameters. It returns either no value or an `int` exit status:
 
 <GhulExample name="definitions-55" />
 
@@ -99,7 +99,7 @@ A class can also declare its constructor parameters directly in the header. Each
 
 The two forms are equivalent. The primary form is shorter when every field is initialized from a constructor argument; the classic form fits better when the class has fields or properties that aren't initialized from constructor arguments. See [constructors](#constructors) for more on primary constructors.
 
-Two postfix modifiers control the class hierarchy. Without `open`, a class can be subclassed only within the assembly that declares it; With `open`, other assemblies can subclass the class. `abstract` means the class itself cannot be constructed: only its subclasses can. A class is also implicitly abstract when it declares an instance method without a body, because that method is a contract for subclasses to satisfy.
+Two postfix modifiers control the class hierarchy. Without `open`, you can subclass a class only within the assembly that declares it; with `open`, other assemblies can subclass it. `abstract` means the class itself cannot be constructed: only its subclasses can. A class is also implicitly abstract when it declares an instance method without a body, because that method is a contract for subclasses to satisfy.
 
 Because the compiler knows every subclass of a closed class, it can narrow the type in the else branch of an `isa` test too: ruling out the tested subclass leaves the others, and when an `abstract` root has exactly two subclasses, ruling out one leaves the other. See [type narrowing](/type-narrowing.html).
 
