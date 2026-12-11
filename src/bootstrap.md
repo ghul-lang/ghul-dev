@@ -27,7 +27,7 @@ The initial bootstrap of ghūl involved several stages.
 
 ## bootstrapping the L compiler
 
-The original basis for the compiler was written many years ago. I was a compiler for a language quite different from ghūl - a language I called L. This L compiler was originally written in C++, and compiled the L language to x64 assembly language. I manually bootstrapped the L compiler by hand translating its C++ source code into L. I made this easier (if no less tedious) by carefully sticking to an L-compatible subset of C++ when writing the L compiler.
+The original basis for the compiler was written many years ago. It was a compiler for a language quite different from ghūl - a language I called L. This L compiler was originally written in C++, and compiled the L language to x64 assembly language. I manually bootstrapped the L compiler by hand translating its C++ source code into L. I made this easier (if no less tedious) by carefully sticking to an L-compatible subset of C++ when writing the L compiler.
 
 ![bootstrapping the L compiler](/bootstrap-L-compiler-bootstrap-from-C++.drawio.svg)
 
@@ -54,7 +54,7 @@ Note we are running the transpiler and the compiler together in sequence as if t
 
 This L-to-L transpiler was temporary scaffolding to support bootstrapping the ghūl compiler. It could in principle have been written any language with a compiler for the target architecture, but since I wrote the L compiler, choosing L meant I could make changes to the L language and compiler if needed to support the ghūl bootstrap.
 
-The reason the initial transpiler translated L to L is that I needed it to be able to transpile itself, and to produce a language that a compiler already existed for. The plan was to use the transpiler to bootstrap itself from an existing language to the new language ghūl by re-writing its own source code in ghūl. I couldn't start with a transpiler written in ghūl, as there wouldn't be a compiler able to compile it. Nor would there be any point in having the transpiler emit ghūl as again, there wouldn't be a compiler able to compile this output. Once the transpiler was up and running, I could modify it to support ghūl input and output.
+The reason the initial transpiler translated L to L is that I needed it to be able to transpile itself, and to produce a language that a compiler already existed for. The plan was to use the transpiler to bootstrap itself from an existing language to the new language ghūl by re-writing its own source code in ghūl. I couldn't start with a transpiler written in ghūl, as there wouldn't be a compiler able to compile it. Having the transpiler emit ghūl wouldn't help either: again, there wouldn't be a compiler able to compile this output. Once the transpiler was up and running, I could modify it to support ghūl input and output.
 
 ### ghūl to L transpiler written in L
 
