@@ -34,4 +34,4 @@ On the native target, each thread runs its own tasks: a continuation is queued o
 
 <GhulExample name="threads-4" />
 
-If nothing can ever satisfy a wait, because no work is queued, no delay is pending and no other thread owes this one anything, the wait throws an `InvalidOperationException` rather than hanging.
+If nothing can ever satisfy a wait, because no work is queued, no delay is pending and no other thread will complete anything this one waits on, the wait throws an `InvalidOperationException` rather than hanging.

@@ -14,11 +14,11 @@ You can open connections with `Net` on the [native target](/native), on .NET, an
 
 ## failures
 
-A failure that a program should handle is an `IO.Error`, the same type every `IO`, `Net` and `Process` operation fails with: `NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `BROKEN`, `CLOSED`, `LINE_TOO_LONG`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. A bug, such as starting a second receive on a connection while one is waiting, throws.
+A failure that a program should handle is an `IO.Error`, the same type every `IO`, `Net` and `Process` operation fails with: `NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `BROKEN`, `CLOSED`, `LINE_TOO_LONG`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. If the program has a bug, such as starting a second receive on a connection while one is waiting, the operation throws.
 
 ## servers
 
-`Tcp.listen(port)` listens on every interface, and `Tcp.listen(Endpoint(Address.LOOPBACK, port))` on the loopback only. With port 0, the system chooses a free port, and the listener's `endpoint` shows which one it chose. `accept()` waits for the next client to connect.
+`Tcp.listen(port)` listens on every interface, and `Tcp.listen(Endpoint(Address.LOOPBACK, port))` listens on the loopback only. With port 0, the system chooses a free port, and the listener's `endpoint` shows which one it chose. `accept()` waits for the next client to connect.
 
 `Concurrency.detach` runs a future without anything waiting for it, so a server can serve each client while it waits for the next. A failure in a detached future is written to standard error. Once the program closes the listener, `accept` returns `Error.CLOSED`, which is how this echo server stops:
 
@@ -36,4 +36,4 @@ The server and the clients that talk to it run on one thread: each `await` lets 
 
 ## bytes
 
-A `Connection` reads into and writes from two `IO.Bytes` buffers, its `input` and `output`. `receive()` adds whatever has arrived to `input`, and `receive_bytes(count)` waits for exactly `count` bytes. An `IO.Bytes` is read from the front with `take`, `take_line` and `take_text` and written to the back with `put` and `put_line`. It never waits and never touches the network, so you can test code that reads or writes a protocol over one without a connection.
+A `Connection` reads into and writes from two `IO.Bytes` buffers, its `input` and `output`. `receive()` adds whatever has arrived to `input`, and `receive_bytes(count)` waits for exactly `count` bytes. You read an `IO.Bytes` from the front with `take`, `take_line` and `take_text`, and you write to its back with `put` and `put_line`. It never waits and never touches the network, so you can test code that reads or writes a protocol over one without a connection.

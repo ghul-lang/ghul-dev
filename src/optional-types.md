@@ -4,7 +4,7 @@ A type followed by `?` is an *optional* type: a value of `T?` can be present or 
 
 <GhulExample name="optional-types-1" />
 
-`find_first` returns the first element the predicate accepts, or absent when there is none; `??` supplies a value for the absent case.
+`find_first` returns the first element the predicate accepts, or absent if no element matches; `??` supplies a value for the absent case.
 
 Optionals work with reference types, value types, and generic types alike; the [representation](#representation) section below shows each.
 
@@ -28,7 +28,7 @@ Reading a member through an optional that is not known to be present is an error
 
 You can make a named type of your own support `?` and `!` without making it a `T?`. It keeps its own name and doesn't interconvert with `T?`: it gets the operators, not the spelling. There are two ways to do this.
 
-A union where exactly one variant has fields, or with one variant marked `default`, is option-shaped: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page shows how to build an `Option[T]` from scratch. The runtime library's `Result[T, E]` has this shape too: `OK` is marked `default`, and `ERROR` holds the failure. [Handling errors](/error-handling) covers it in full:
+A union is option-shaped if exactly one variant has fields or one variant is marked `default`: `?` tests whether the union holds that variant, and `!` unwraps its payload (or the whole variant, if it has more than one field). Use this when a value has more shape than present-or-absent - success-with-a-value versus failure-with-a-reason, for instance - since a `case` over the union matches every outcome exhaustively. The [unions and pattern matching](/unions-and-pattern-matching.html) page shows how to build an `Option[T]` from scratch. The runtime library's `Result[T, E]` has this shape too: `OK` is marked `default`, and `ERROR` holds the failure. [Handling errors](/error-handling) covers it in full:
 
 <GhulExample name="optional-types-4" />
 

@@ -1,7 +1,7 @@
 # unions and pattern matching
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [unions](/examples/unions) and [pattern-matching](/examples/pattern-matching) examples are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
@@ -14,7 +14,7 @@ A `case` takes a value apart and tests its shape in one step: which variant it h
 
 ## unions
 
-A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or no fields at all. A variant's own fields can be read only from a value the compiler knows holds that variant: `case`, `if let` and `isa` each test which variant a value holds, and narrow it to the variant they find. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
+A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or no fields at all. You can read a variant's own fields only from a value that the compiler knows holds that variant: `case`, `if let` and `isa` each test which variant a value holds, and narrow it to the variant they find. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
 
 ## matching with case
 
@@ -22,7 +22,7 @@ A `case` tests one value, the scrutinee, against a series of `when` arms, and ru
 
 ### a missing arm
 
-A `case` statement that leaves out a variant is reported with a `non-exhaustive-case` warning that lists the variants left out. In a `case` expression it is an error, because the expression would have no value to produce:
+If a `case` statement leaves out a variant, the compiler reports a `non-exhaustive-case` warning that lists the variants left out. In a `case` expression it is an error, because the expression wouldn't have a value to produce:
 
 <GhulExample name="unions-and-pattern-matching-4" />
 
@@ -50,7 +50,7 @@ Arms are tried in order, so `(_, Signal.EMERGENCY)` takes priority over the arms
 
 ### sequences
 
-A pattern in square brackets matches a list by its length. `[x]` matches exactly one element, and `[x, ..rest]` matches one or more, with `rest` a view of the elements after the first. `[]` and `[x, ..rest]` together cover every list, so you can define a recursive function by its cases:
+A pattern in square brackets matches a list by its length. `[x]` matches exactly one element, and `[x, ..rest]` matches one or more elements. `rest` is a view of the elements after the first. `[]` and `[x, ..rest]` together cover every list, so you can define a recursive function by its cases:
 
 <GhulExample name="unions-and-pattern-matching-8" />
 
@@ -68,7 +68,7 @@ A type on the variable, as in `if let c: Cat = animal`, makes the clause a type 
 
 `case`, `if` and every loop are expressions. A loop's value is the value given to `break`, or null when the loop finishes. `while let` runs a loop for as long as its pattern matches.
 
-A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. A test whose branch leaves the function narrows the code after it. ghūl doesn't have `let ... else`; use a test like this instead:
+A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. If a test's branch leaves the function, the compiler narrows the value in the code after the test. ghūl doesn't have `let ... else`; use a test like this instead:
 
 <GhulExample name="unions-and-pattern-matching-10" />
 

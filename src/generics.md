@@ -1,7 +1,7 @@
 # generics
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [generics examples](/examples/generics) are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
@@ -14,9 +14,9 @@ ghūl supports type parameters on
 - unions
 - global functions
 
-A type parameter declares a named type, which can be used anywhere within its scope in type expressions.
+A type parameter declares a named type. You can use it in type expressions anywhere within its scope.
 
-In this global function, `T` is a type parameter, and it can be used within the function's definition and body.
+In this global function, `T` is a type parameter, and you can use it within the function's definition and body.
 When `print_something` is called, `T` is whatever type argument was supplied:
 
 <GhulExample name="generics-1" />
@@ -29,7 +29,7 @@ When `print_something` is called, `T` is whatever type argument was supplied:
 
 <GhulExample name="generics-5" />
 
-Type arguments can be inferred for constructor calls as well as for function and method calls:
+The compiler can infer type arguments for constructor calls as well as for function and method calls:
 
 <GhulExample name="generics-6" />
 
@@ -41,15 +41,14 @@ Naming it without them is an error:
 ## open generics
 
 An open generic is a generic type before any type argument is supplied.
-Only reflection can hold one, so it can only be named as the operand of a
-`typeof`. `Box[_]` refers to the open generic, with one `_` for each type
+Only reflection can hold one, so you can name it only as the operand of a `typeof`. `Box[_]` refers to the open generic, with one `_` for each type
 argument the type takes, and it is the type `get_generic_type_definition()`
 returns for any `Box[T]`:
 
 <GhulExample name="generics-13" />
 
 The same name can stand for more than one generic arity, `Box` and `Box[T]`,
-in which case a bare `Box` in a `typeof` refers to the one that takes no type
+in which case a bare `Box` in a `typeof` refers to the one without type
 arguments. `Box[_]` refers to the generic one whatever other declarations
 there are.
 
@@ -73,7 +72,7 @@ You can join several bounds with `/\`. A value of the type parameter then has th
 
 ### members of the bound itself
 
-You can use the *static* members of a bound through the type parameter, written `T.member(...)`. This is how you use .NET's generic-math interfaces. Once you import an operator declared as one of their static virtual members by name with `use`, it resolves as an ordinary operator:
+You can use the *static* members of a bound through the type parameter, written `T.member(...)`. This is how you use .NET's generic-math interfaces. These interfaces declare operators as static virtual members. Once you import one of those operators by name with `use`, it resolves as an ordinary operator:
 
 <GhulExample name="generics-12" />
 
@@ -95,7 +94,7 @@ class CELL[T: struct] is
 si
 ```
 
-Kinds combine with each other and with type bounds, space-separated: `[T: Named /\ Sized class init]`.
+You can combine kinds with each other and with type bounds by separating them with spaces: `[T: Named /\ Sized class init]`.
 
 ### constructor constraint
 

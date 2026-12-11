@@ -1,7 +1,7 @@
 # async and generators
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [async-await](/examples/async-await) and [generators](/examples/generators) examples are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
@@ -24,10 +24,7 @@ Inside such a function, `await e` evaluates to the result of the task `e` once i
 
 <GhulExample name="control-flow-48" />
 
-`await` is not limited to tasks. Anything that follows .NET's awaiter
-pattern can be awaited: a type with a parameterless `get_awaiter()` whose
-result has a `bool` property `is_completed`, a parameterless
-`get_result()`, and implements `Concurrency.NotifyCompletion`.
+`await` is not limited to tasks. You can await anything that follows .NET's awaiter pattern: a type with a parameterless `get_awaiter()`. The awaiter that `get_awaiter()` returns has a `bool` property `is_completed` and a parameterless `get_result()`, and it implements `Concurrency.NotifyCompletion`.
 `System.Threading.Tasks.ValueTask[T]` and `Concurrency.Future.yield()` both
 qualify, and the `await` expression has the type that `get_result` returns:
 
@@ -76,7 +73,7 @@ A generator's result is a sequence, so you can loop over it directly and compose
 
 `yield in E` yields every element of `E` in turn, where `E` is anything you
 can iterate with a `for` loop. The elements are pulled one at a time as the
-consumer asks for them, so a recursive generator reads naturally:
+consumer asks for them, so you can write a recursive generator by yielding its recursive calls with `yield in`:
 
 <GhulExample name="async-and-generators-1" />
 

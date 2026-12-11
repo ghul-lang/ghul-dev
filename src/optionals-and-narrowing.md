@@ -1,14 +1,14 @@
 # optional types and narrowing
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 :::
 
 A type followed by `?` is an *optional* type: a value of `T?` can be present or absent, and a plain `T` always holds a value. The compiler rejects a `T?` where a `T` is needed.
 
 <GhulExample name="optional-types-1" />
 
-`find_first` returns the first element the predicate accepts, or absent when there is none; `??` supplies a value for the absent case. `?.` reads a member only when the receiver is present, and `!` asserts presence, throwing when the value is absent. For everything else a plain test is enough, because a test narrows.
+`find_first` returns the first element the predicate accepts, or absent if no element matches; `??` supplies a value for the absent case. `?.` reads a member only when the receiver is present, and `!` asserts presence, throwing when the value is absent. For everything else a plain test is enough, because a test narrows.
 
 ## a test is enough
 
@@ -20,7 +20,7 @@ The same applies to types. An `isa` test narrows a value to the tested class or 
 
 <GhulExample name="control-flow-10" />
 
-Narrowing follows the control flow, not just the branch structure. After a guard that returns, the value is narrowed in the code that follows:
+Narrowing follows the control flow, not only the branch structure. After a guard that returns, the value is narrowed in the code that follows:
 
 <GhulExample name="control-flow-11" />
 
