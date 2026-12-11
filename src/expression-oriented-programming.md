@@ -2,7 +2,7 @@
 
 ghūl supports expression-oriented programming: most control-flow constructs produce a value, so you can assign them to a local variable, return them, or pass them as an argument. With expression bodies on functions and methods, you can write a computation as one value-producing expression rather than a sequence of assignments.
 
-The expressions page covers [if](/expressions#conditional) and [case](/expressions#case-expression) as expressions, and the control flow page covers the [if](/control-flow#if-statement) and [case](/control-flow#case-statement) statement forms. The examples below show them working together.
+The [if](/expressions#conditional) and [case](/expressions#case-expression) expression forms are on the expressions page, and the [if](/control-flow#if-statement) and [case](/control-flow#case-statement) statement forms are on the control flow page. The examples below show them working together.
 
 ## if as an expression
 
