@@ -45,7 +45,7 @@ Classes, structs, traits, unions and their variants, enums and their members, fu
 
 ghūl is a [block structured programming language](https://en.wikipedia.org/wiki/Block_(programming)). Source code in ghūl is composed of blocks, typically many of them, with blocks nested inside other blocks.
 
-Blocks are delimited by keywords. The keywords that begin and end a block are specific to each different kind of block. This way of delimiting blocks comes from the ALGOL family of languages, most specifically from [ALGOL 68](https://en.wikipedia.org/wiki/ALGOL_68). Because keywords delimit the blocks, the block structure is clearer to someone reading the code and to the compiler.
+Blocks are delimited by keywords. The keywords that begin and end a block are specific to each different kind of block. This way of delimiting blocks comes from the ALGOL family of languages, most specifically from [ALGOL 68](https://en.wikipedia.org/wiki/ALGOL_68). Because keywords delimit the blocks, the reader and the compiler can both tell where each block starts and ends.
 
 <GhulExample name="syntax-1" />
 

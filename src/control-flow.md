@@ -68,7 +68,7 @@ Give the variable a type (`c: Cat`) to make it a type test. Use `elif let` to ch
 
 <GhulExample name="control-flow-14" />
 
-If you don't give the local variable a type, `if let` tests that the value is present. This is the natural way to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so you don't need an explicit `!`.
+If you don't give the local variable a type, `if let` tests that the value is present. Use `if let` to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so you don't need an explicit `!`.
 
 <GhulExample name="control-flow-15" />
 

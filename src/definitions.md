@@ -42,7 +42,7 @@ To return a value from a block body, you can end the body on it instead of writi
 
 <GhulExample name="definitions-53" />
 
-You can also write a named function among the statements of a body. It's a local of that body: its argument and return types can be inferred as a function literal's are, and it can call itself by its own name:
+You can also write a named function among the statements of a body. It's a local of that body: the compiler infers its argument and return types the same way as for a function literal, and it can call itself by its own name:
 
 <GhulExample name="definitions-54" />
 
@@ -231,11 +231,11 @@ A method or function can take a postfix `pure` modifier. It declares that the fu
 
 <GhulExample name="definitions-45" />
 
-The compiler relies on a `pure` declaration and doesn't check it. You can declare a function `pure` if its writes are not observable to callers, such as a function that fills a cache or interns a value. The compiler does not track what a declared-pure function writes. If a write does turn out to be observable, narrowings are unsound across calls to the function: code can rely on a value being present, or having a type, that the write no longer supports, and the compiler doesn't report an error or warning. A property getter that fills a cache is a different case, because it writes to the state its result comes from, so declare it `stable`, described under [properties](#properties), rather than `pure`.
+The compiler relies on a `pure` declaration and doesn't check it. You can declare a function `pure` if its writes are not observable to callers, such as a function that fills a cache or interns a value. The compiler does not track what a declared-pure function writes. If a write does turn out to be observable, narrowings are unsound across calls to the function: code can rely on a value being present, or having a type, after the write has changed it, and the compiler doesn't report an error or warning. A property getter that fills a cache is a different case, because it writes to the state its result comes from, so declare it `stable`, described under [properties](#properties), rather than `pure`.
 
 `pure` can also be written on a class, struct, or trait header. Every instance member of the type must then be pure: either the compiler must be able to prove from the member's own body that it doesn't assign any field, property, or array element of any object - its own included - or the member must be declared `pure`. The compiler reports an error for a member that writes and is not declared pure. Writes that are part of a type's normal operation are exempt: constructors assign fields, and static members can keep their own state.
 
-A pure type also cannot expose a write to its callers. Declaring a property `public` would make its assign accessor callable from outside, so the compiler rejects it. It also rejects a getter that writes through an assign accessor, because a caller sees a getter as a read. A member declared without a body in a pure type is implicitly `pure`, so every type that implements a pure trait is held to the same rule.
+A pure type also cannot expose a write to its callers. Declaring a property `public` would make its assign accessor callable from outside, so the compiler rejects it. It also rejects a getter that writes through an assign accessor, because a caller treats a getter as a read. A member declared without a body in a pure type is implicitly `pure`, so every type that implements a pure trait is held to the same rule.
 
 `pure` on a union is an error. The compiler already requires the members that `partial` and `impl` blocks add to a union to be pure:
 
