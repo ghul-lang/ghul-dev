@@ -213,7 +213,7 @@ A property consists of the property name followed by the property's type and, op
 
 Public properties without a getter or setter are automatically backed by a hidden field. Private properties without a getter or setter are implemented as a plain field.
 
-A property can take a postfix `stable` modifier. It addresses a problem specific to narrowing through a property: every read of the property calls the getter, so a narrowing like `if p.value? then ... p.value ...` is only sound if the second read agrees with the first. The compiler proves that from the getter's body when it can. When it can't, for example for a getter that fills a cache, you can declare the property `stable` to make the promise yourself. The promise is narrow: two consecutive reads agree on whether the value is present, and on its runtime type. It does not say the value never changes - other code can still write to what the getter reads, and the compiler treats a call between two reads the same way as for any other narrowing:
+A property can take a postfix `stable` modifier. It addresses a problem specific to narrowing through a property: every read of the property calls the getter, so a narrowing like `if p.value? then ... p.value ...` is only sound if the second read agrees with the first. The compiler works that out from the getter's body when it can. When it can't, for example for a getter that fills a cache, you can declare the property `stable` to make the promise yourself. The promise is narrow: two consecutive reads agree on whether the value is present, and on its runtime type. It does not say the value never changes - other code can still write to what the getter reads, and the compiler treats a call between two reads the same way as for any other narrowing:
 
 <GhulExample name="definitions-48" />
 
@@ -227,7 +227,7 @@ Methods are syntactically the same as functions, except they are defined within 
 
 <GhulExample name="definitions-22" />
 
-A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler proves this from the body for most functions without needing the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for bodies the compiler cannot prove pure. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
+A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler works this out from the body for most functions without the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for bodies the compiler cannot prove pure. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
 
 <GhulExample name="definitions-45" />
 

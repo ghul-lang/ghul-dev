@@ -10,7 +10,7 @@ ghūl supports a functional style of programming. Functions are values, and
 they capture the variables around them. Local variables are immutable unless you declare them `mut`, arrays and tuples can't be changed, and `List`, `Map`
 and `Set` are read-only views. Unions with an exhaustive `case` model data
 by cases. Pipelines, generators and list comprehensions process sequences
-without changing them. The compiler proves most functions store-free, and for those it can't prove, it relies on a `pure` declaration without checking it.
+without changing them. The compiler can work out that most functions are store-free, and for those it can't, it relies on a `pure` declaration without checking it.
 
 When you need mutable state, you can use a `let mut` variable, a
 `LIST` or a `public` property. A few things work differently from ML-family
@@ -148,8 +148,7 @@ read-only.
 
 ## pure functions
 
-A postfix `pure` modifier declares that a function doesn't store anything on the heap, and doesn't call anything that does. The compiler proves most functions
-store-free without it. If the compiler can't prove it, write `pure`, and the compiler relies on the declaration without checking it. The compiler does check that every
+A postfix `pure` modifier declares that a function doesn't store anything on the heap, and doesn't call anything that does. The compiler can work out that most functions are store-free without it. If it can't, write `pure`, and the compiler relies on the declaration without checking it. The compiler does check that every
 override or implementation of a pure member is pure too.
 
 A function type can be pure, so a function can require that the function it

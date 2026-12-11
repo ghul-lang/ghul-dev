@@ -14,7 +14,7 @@ A `case` takes a value apart and tests its shape in one step: which variant it h
 
 ## unions
 
-A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or no fields at all. You can read a variant's own fields only from a value that the compiler knows holds that variant: `case`, `if let` and `isa` each test which variant a value holds, and narrow it to the variant they find. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
+A union is a type whose values each hold one of a fixed set of variants. Each variant has a name and its own fields, or doesn't have any fields. You can read a variant's own fields only from a value that the compiler knows holds that variant: `case`, `if let` and `isa` each test which variant a value holds, and narrow it to the variant they find. The [definitions page](/definitions.html#unions) covers declaring unions: unit variants, the `default` variant, primary-constructor headers, and traits.
 
 ## matching with case
 
