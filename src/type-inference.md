@@ -109,7 +109,7 @@ Here the array is already known to hold `int`, so `filter` must be given a predi
 
 ## inference from later use sites
 
-In the sections above, the compiler infers a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration doesn't give a type on its own, the compiler can take one from a later use of the variable in the same body.
+So far, the compiler has inferred a type from a declaration's initializer or from a call argument. Because inference spans the whole function body, the compiler can also work the other way: when a declaration doesn't give a type on its own, the compiler can take one from a later use of the variable in the same body.
 
 <GhulExample name="type-inference-17" />
 

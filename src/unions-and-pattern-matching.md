@@ -22,7 +22,7 @@ A `case` tests one value, the scrutinee, against a series of `when` arms, and ru
 
 ### a missing arm
 
-If a `case` statement leaves out a variant, the compiler reports a `non-exhaustive-case` warning that lists the variants left out. In a `case` expression it is an error, because the expression wouldn't have a value to produce:
+If a `case` statement leaves out a variant, the compiler reports a `non-exhaustive-case` warning that lists the variants left out. In a `case` expression, leaving out a variant is an error, because the expression wouldn't have a value to produce:
 
 <GhulExample name="unions-and-pattern-matching-4" />
 
