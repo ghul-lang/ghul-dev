@@ -68,7 +68,7 @@ A type on the variable, as in `if let c: Cat = animal`, makes the clause a type 
 
 `case`, `if` and every loop are expressions. A loop's value is the value given to `break`, or null when the loop finishes. `while let` runs a loop for as long as its pattern matches.
 
-A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, a failed test narrows the value to the other variant. If a test's branch leaves the function, the compiler narrows the value in the code after the test. ghūl doesn't have `let ... else`; use a test like this instead:
+A match narrows more than its own variables. `isa Payment.CARD(p)` tests `p` and narrows `p` itself, without defining a new variable. On a union with two variants, if the test fails, the compiler narrows the value to the other variant. If a test's branch leaves the function, the compiler narrows the value in the code after the test. ghūl doesn't have `let ... else`; use a test like this instead:
 
 <GhulExample name="unions-and-pattern-matching-10" />
 

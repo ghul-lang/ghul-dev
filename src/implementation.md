@@ -513,7 +513,7 @@ object on one line, discriminated by a `command`{:text} field -
 `complete`{:text} and so on - and each response is a single object
 discriminated by a `kind`{:text} field. A JSON encoder escapes any newline inside a string, so either end can read one complete message by reading one line. At startup the analyzer responds to a `listen`{:text} request with the
 capabilities it supports, and a client sends a newer request only after
-seeing the matching capability, so either side can be upgraded first.
+seeing the matching capability, so you can upgrade either side first.
 
 The interesting work happens around two requests:
 

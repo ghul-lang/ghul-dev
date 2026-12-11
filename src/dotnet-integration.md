@@ -11,7 +11,7 @@ Programs built for the WebAssembly and native targets use ghūl's own library, [
 - `decimal`{:text}, which the compiler doesn't yet support on the other targets
 - in an interpolated number, any format other than the standard formats `D`, `E`, `F`, `G`, `N`, `R` and `X` and a custom pattern of `0`, `#`, `.` and `,`, and any format for an interpolated enum
 - the whole of reflection: the other targets support a subset if you build with `--rtti`{:sh}
-- the `IL.`{:text} pragmas and pointer types, which the compiler rejects in a WebAssembly build
+- the `IL.`{:text} pragmas and pointer types, which the compiler rejects on the other targets
 - `DllImport`{:text}: on the other targets, use `@extern`{:text}. You can pass a pointer through `@extern`{:text} only on .NET, and a `ref` argument only on .NET and native
 - the REPL's .NET session and the Jupyter kernel, which load each submission into the running process. `ghul repl --target llvm`{:sh} is the [native REPL](/native#the-repl)
 
