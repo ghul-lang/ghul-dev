@@ -430,7 +430,7 @@ The functions are `identity`, `trace`, `determinant`, `inverse` and `solve`:
 
 <GhulExample name="linear-algebra-functions" />
 
-Every operation returns a new array or two-dimensional array, and never changes its operands. An operation whose operands don't fit together throws an `ArgumentException` whose message gives both shapes. So does a function that needs a square matrix if you give it one that isn't square, and so do `inverse` and `solve` if you give them a singular matrix. The order in which `⋅` and the matrix products add up their terms isn't specified, so a floating-point result can differ in its last digits from one target to another.
+Every operation returns a new array or two-dimensional array, and never changes its operands. An operation whose operands don't fit together throws an `ArgumentException` whose message gives both shapes. A function that needs a square matrix also throws an `ArgumentException` if you give it one that isn't square, and `inverse` and `solve` throw it if you give them a singular matrix. The order in which `⋅` and the matrix products add up their terms isn't specified, so a floating-point result can differ in its last digits from one target to another.
 
 ## displaying values
 
