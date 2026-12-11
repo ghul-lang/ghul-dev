@@ -1,6 +1,6 @@
 # expressions
 
-Expressions in ghūl are constructs that evaluate to a value. They can be used to perform calculations, make comparisons, and combine values in various ways.
+Expressions in ghūl are constructs that evaluate to a value. You can use them to perform calculations, make comparisons, and combine values in various ways.
 
 ## literals
 
@@ -20,7 +20,7 @@ Integer literals consist of an optional radix (base), followed by a sequence of 
 <GhulExample name="expressions-4" />
 
 ### array
-Array literals are constructed from a comma separated list of element values enclosed in `[` and `]`. The array element type is inferred as the most specific type compatible with all elements (which may be `object` if no more specific ancestor type exists). The resulting type is `ARRAY[E]`, where `E` is the inferred element type. An array is a read-only list, so you can use it wherever an `E[]` is expected: `E[]` is `Collections.List[E]`, the type of anything with a `count` and a read-only indexer. 
+An array literal is a comma separated list of element values enclosed in `[` and `]`. The compiler infers the element type as the most specific type compatible with all elements, which is `object` if the elements don't share a more specific ancestor type. The resulting type is `ARRAY[E]`, where `E` is the inferred element type. An array is a read-only list, so you can use it wherever an `E[]` is expected: `E[]` is `Collections.List[E]`, the type of anything with a `count` and a read-only indexer. 
 
 <GhulExample name="expressions-5" />
 
@@ -92,7 +92,7 @@ A conditional expression uses `if`-`then`-`else` to choose which expression to e
 
 <GhulExample name="expressions-18" />
 
-Without an `else`, an `if` expression yields an optional: the branch's value when a branch runs, and the absent value when none does:
+Without an `else`, an `if` expression yields an optional: the branch's value when a branch runs, and the absent value when no branch runs:
 
 <GhulExample name="expressions-31" />
 
@@ -118,7 +118,7 @@ The `|>` operator threads its left side into the call on its right as that call'
 
 The right side must be call-shaped: a free function, a constructor, or a method call on a receiver. The left side always becomes the first argument; the call is otherwise resolved exactly as if it had been written without the `|>`. `|>` performs an ordinary call, and you use it to chain the sequence functions in `Ghul.Pipes` into a pipeline.
 
-`&|>` and `||>` are thread-first operators that look inside an optional or a union first, and skip the call when there isn't a value to pass to it. [Functional programming](/functional-programming#thread-first-operators) compares them with `|>`.
+`&|>` and `||>` are thread-first operators that take the value out of an optional or a union first, and skip the call when there isn't a value to pass to it. [Functional programming](/functional-programming#thread-first-operators) compares them with `|>`.
 
 ## property access
 
@@ -178,7 +178,7 @@ A `return E` inside a block yields from the block, not from the enclosing functi
 
 `val` ... `lav` is the historical spelling of the same construct, and will be removed. Write the parenthesised form.
 
-These are the main types of expressions in ghūl. They can be combined and nested to form more complex expressions and statements:
+These are the main types of expressions in ghūl. You can combine and nest them to form more complex expressions and statements:
 
 
 <GhulExample name="expressions-25" />

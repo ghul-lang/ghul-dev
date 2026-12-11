@@ -75,7 +75,7 @@ Choose a target according to where you want the program to run, and what you wan
 
 You can build the same program for more than one target. List the targets in the project's `ghul-project.json`{:text} (`ghul new`{:sh} writes a default list), and `ghul`{:sh} builds for the first one it can. `ghul run --target wasm`{:sh} builds and runs the program for a different target.
 
-The native and WebAssembly targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. The compiler itself is built on it, and so are nearly all the [Rosetta Code](/rosetta/) solutions on this site. It doesn't support HTTP, XML or culture-aware formatting, and the compiler doesn't support `decimal`{:text} on either target. Native programs can call C functions, and WebAssembly programs can call JavaScript functions, through `@extern`{:text} declarations. A WebAssembly program can call only the JavaScript functions that the script loading it provides. [WebAssembly](/webassembly#differences-from-net) and [native executables](/native#differences-from-net) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
+The native and WebAssembly targets use ghūl's own library, [ghul-runtime](https://github.com/ghul-lang/ghul-runtime), about 47,000 lines of ghūl, in place of .NET's. The compiler itself is built on it, and so are nearly all the [Rosetta Code](/rosetta/) solutions on this site. Native programs can call C functions, and WebAssembly programs can call JavaScript functions, through `@extern`{:text} declarations. A WebAssembly program can call only the JavaScript functions that the script loading it provides. [WebAssembly](/webassembly#differences-from-net) and [native executables](/native#differences-from-net) list how each target differs from .NET, and [.NET integration](/dotnet-integration#available-on-net-only) lists what only .NET provides.
 
 ### with the ghul command
 
@@ -97,7 +97,7 @@ ghul repl
 [Visual Studio Code](https://code.visualstudio.com) with the [ghūl language extension](https://marketplace.visualstudio.com/items?itemName=degory.ghul) gives you errors and warnings as you type, completion, hover, go to definition, rename and formatting. Any editor that can install VS Code extensions gets the same support; other editors can drive the underlying language server directly - see [other editors](/tooling.html#other-editors) on the tooling page.
 
 ::: info the first few seconds
-When you first open a project you'll see "loading" on hover and completion, and the ghūl icon in the status bar shows what's happening: the extension restores the project's NuGet packages, builds it, and starts the compiler in analysis mode, which reads the whole project before it can answer. Even a small project takes a few seconds. Once it's up, analysis is incremental - hover, completion and diagnostics respond in a few milliseconds even on a large project.
+When you first open a project you'll see "loading" on hover and completion, and the ghūl icon in the status bar shows what's happening: the extension restores the project's NuGet packages, builds it, and starts the compiler in analysis mode, which reads the whole project before it can respond. Even a small project takes a few seconds. Once it's up, analysis is incremental - hover, completion and diagnostics respond in a few milliseconds even on a large project.
 :::
 
 ::: tip ligatures
@@ -120,6 +120,6 @@ dotnet test
 dotnet pack
 ```
 
-A ghūl project can reference NuGet packages, produce libraries or executables, and be packed and published exactly like a C# project.
+A ghūl project can reference NuGet packages and produce libraries or executables, and you can pack and publish it exactly like a C# project.
 
 To set up a project from scratch, or for more on the template, see [creating a project](/tooling.html#creating-a-project) on the tooling page.

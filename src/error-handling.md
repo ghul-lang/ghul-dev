@@ -46,7 +46,7 @@ Inside a function that returns a `Result`, `!` on a `Result` with the same error
 
 `r ||> f()` is the mirror of `&|>`: it passes the error in an `ERROR` to `f`, and wraps what `f` returns in `ERROR`. When `r` holds `OK`, the call is skipped. Use it to turn one error type into another, typically to turn the errors of a lower layer into the errors of the code calling it. When `f` returns a `Result`, that is the result, so `load(path) ||> load_backup()` calls `load_backup` only when `load` fails.
 
-Write `!` after the call to convert the error and return it from the function in one step. When `r` holds `OK`, `r ||> f()!` gives the value and builds nothing:
+Write `!` after the call to convert the error and return it from the function in one step. When `r` holds `OK`, `r ||> f()!` gives the value and doesn't build anything:
 
 <GhulExample name="error-handling-4" />
 

@@ -1,7 +1,7 @@
 # control flow in ghūl
 
 ::: tip editable examples
-Every example on this page can be edited and run here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
+You can edit and run every example on this page here: click the pencil to open it in an editor, change it, and run it in your browser. Errors, hovers and completions come from the ghūl compiler as you type.
 
 The [control-flow examples](/examples/control-flow) are whole programs you can run here, or build from the [ghul-examples repository](https://github.com/ghul-lang/ghul-examples).
 :::
@@ -14,7 +14,7 @@ Variables defined within a block are only accessible within that block and any n
 
 ## assert statement
 
-In ghūl the `assert` statement is used to ensure an expected condition holds and to throw an exception if it does not. An assert statement starts with `assert`, followed by an expression that must evaluate to a bool, and optionally by `else` and a value to throw. If the value to throw is a string, it will be wrapped in a `Ghul.AssertFailedException`. Otherwise it must be of a throwable type.
+In ghūl the `assert` statement checks that an expected condition holds and throws an exception if it doesn't. An assert statement starts with `assert`, followed by an expression that must evaluate to a bool, and optionally by `else` and a value to throw. If the value to throw is a string, it will be wrapped in a `Ghul.AssertFailedException`. Otherwise it must be of a throwable type.
 
 <GhulExample name="control-flow-1" />
 
@@ -44,7 +44,7 @@ This form adds an alternative block of code, which runs if the condition is fals
 
 ### if-then-elif-fi
 
-This form is used for multiple conditions. If the initial condition is false, the `elif` conditions are checked in order. The corresponding block for the first true condition is executed.
+Use this form for multiple conditions. If the initial condition is false, the `elif` conditions are checked in order. The corresponding block for the first true condition is executed.
 
 <GhulExample name="control-flow-6" />
 
@@ -52,11 +52,11 @@ This form is used for multiple conditions. If the initial condition is false, th
 
 ### type narrowing
 
-An `if` condition that tests a value's type - an `isa` test on a class or union variant, a `?` presence test on an optional - narrows the value to the more specific type inside the branch, and a guard that leaves the block narrows the code after it. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
+An `if` condition that tests a value's type - an `isa` test on a class or union variant, a `?` presence test on an optional - narrows the value to the more specific type inside the branch, and when the branch of a guard leaves the block, the compiler narrows the value in the code after the `if`. [Type narrowing](/type-narrowing.html) covers this in full: locals, parameters, fields and properties, narrowing on assignment, and what happens to a narrowing across calls.
 
 ### if let
 
-`cast T?(x)` views `x` as type `T`, and yields the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: a value that is not a `T` raises `Ghul.InvalidCastException` there, and the compiler reports a `cast-may-throw` warning at the cast. See [type cast](/expressions.html#type-cast) for the other forms of cast.
+`cast T?(x)` gives `x` as type `T`, or the absent value (rather than throwing) when `x` is not a `T`. A cast followed by a presence test is therefore a safe, explicit type test. Written without the `?`, the cast is checked instead: a value that is not a `T` raises `Ghul.InvalidCastException` there, and the compiler reports a `cast-may-throw` warning at the cast. See [type cast](/expressions.html#type-cast) for the other forms of cast.
 
 <GhulExample name="control-flow-12" />
 
@@ -68,7 +68,7 @@ Give the variable a type (`c: Cat`) to make it a type test. Use `elif let` to ch
 
 <GhulExample name="control-flow-14" />
 
-With no type given for the local variable, `if let` tests that the value is present. This is the natural way to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so you don't need an explicit `!`.
+If you don't give the local variable a type, `if let` tests that the value is present. This is the natural way to consume an [optional type](/optional-types): the local variable has the non-optional type within the then-branch, so you don't need an explicit `!`.
 
 <GhulExample name="control-flow-15" />
 
@@ -126,7 +126,7 @@ This loop skips the call to `write_line` when counter is 3.
 
 ### while let
 
-`while let` is the loop form of `if let`: the loop runs while the refutable pattern matches, with the variables it defines fresh on each iteration. It accepts the same forms as `if let` - bare presence, type ascription, destructure, `/\` guards, and comma-separated clauses:
+`while let` is the loop form of `if let`: the loop runs while the refutable pattern matches, and the variables it defines are new on each iteration. It accepts the same forms as `if let` - bare presence, type ascription, destructure, `/\` guards, and comma-separated clauses:
 
 <GhulExample name="control-flow-52" />
 
@@ -154,7 +154,7 @@ The `..` and `::` operators construct integer ranges that can be iterated over b
 
 <GhulExample name="control-flow-25" />
 
-These operators are not for loop specific and can be used in any expression context
+These operators aren't specific to for loops, and you can use them in any expression context
 
 <GhulExample name="control-flow-26" />
 
@@ -167,7 +167,7 @@ The loop variable is in scope within the loop body but not within the expression
 
 ### do-od
 
-The do / od loop in ghūl is used to create an indefinite loop which will continue to execute until explicitly broken with a break statement.
+The do / od loop in ghūl is an indefinite loop: it keeps running until a break statement exits it.
 
 <GhulExample name="control-flow-29" />
 
@@ -188,7 +188,7 @@ A valued break delivers to the nearest enclosing loop *that consumes a value*, s
 
 <GhulExample name="control-flow-61" />
 
-A valued break with no consuming loop anywhere around it is a compile error, the same as returning a value from a void function.
+A valued break without a consuming loop anywhere around it is a compile error, the same as returning a value from a void function.
 
 ## case statement
 
@@ -216,7 +216,7 @@ Narrowing works like `if let`'s: an arm's type test narrows the scrutinee within
 
 ### sequence patterns
 
-A pattern in square brackets matches a list or an array by its length, and defines its elements by position. `[a, b]` matches exactly two elements. `..name` as the last element defines `name` as the rest, so `[x, ..rest]` matches one or more. The rest is a view onto the source, not a copy. A sequence pattern can be used anywhere a destructure can: in a `case` arm, an `if let`, a `while let`, a `let`, a `for` loop variable, a parameter, or the left side of an assignment:
+A pattern in square brackets matches a list or an array by its length, and defines its elements by position. `[a, b]` matches exactly two elements. `..name` as the last element defines `name` as the rest, so `[x, ..rest]` matches one or more. The rest is a view onto the source, not a copy. You can use a sequence pattern anywhere you can use a destructure: in a `case` arm, an `if let`, a `while let`, a `let`, a `for` loop variable, a parameter, or the left side of an assignment:
 
 <GhulExample name="control-flow-62" />
 
@@ -237,7 +237,7 @@ Each arm of the case statement, delimited by either a `when` clause or `else`, f
 
 ## throw statement
 
-The `throw` statement raises an exception. Control leaves the current block immediately and passes to the nearest enclosing `catch` that handles the exception's type. If there is no such `catch`, the exception propagates out through the calling functions, and out of the program if it is never caught.
+The `throw` statement raises an exception. Control leaves the current block immediately and passes to the nearest enclosing `catch` that handles the exception's type. If no enclosing `catch` handles it, the exception propagates out through the calling functions, and out of the program if it is never caught.
 
 <GhulExample name="control-flow-33" />
 
@@ -258,10 +258,10 @@ An exception is any class that derives from `Ghul.Exception`, or from a more spe
 
 The try-catch-finally-yrt block in ghūl consists of four parts:
 
-* try block: the block where code that might throw an exception is placed.
+* try block: the block where you place code that might throw an exception.
 * exception to catch: exceptions that are assignment compatible with this class will be caught and control will enter the catch block
 * catch block: this code block catches and handles exceptions. It declares an exception variable and a type.
-* finally block: this code block is executed after the try and catch blocks, regardless of whether an exception was thrown or not. It is typically used for clean-up code.
+* finally block: this code block is executed after the try and catch blocks, regardless of whether an exception was thrown or not. You typically use it for clean-up code.
 
 <GhulExample name="control-flow-36" />
 
@@ -295,7 +295,7 @@ A `finally` block runs whenever control leaves the `try` block, including when t
 
 ### return without value
 
-In functions of void return type, a bare `return` statement with no value returns control flow directly to the caller  
+In functions of void return type, a bare `return` statement without a value returns control flow directly to the caller  
 
 <GhulExample name="control-flow-43" />
 
@@ -313,4 +313,4 @@ If execution reaches the end of a non-void function without encountering a retur
 
 ## asynchronous code and generators
 
-`await` suspends a function until a task completes, and `yield` suspends a generator until the next element is asked for. Both are covered on [async and generators](/async-and-generators.html).
+`await` suspends a function until a task completes, and `yield` suspends a generator until the caller asks for the next element. Both are covered on [async and generators](/async-and-generators.html).

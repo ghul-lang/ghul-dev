@@ -46,7 +46,7 @@ Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `f
 
 ## built with ghūl
 
-- [the compiler](https://github.com/ghul-lang/ghul) - about 200,000 lines, which builds itself on all three targets
+- [the compiler](https://github.com/ghul-lang/ghul) - about 200,000 lines of ghūl; it builds itself on all three targets
 - [the runtime library](https://github.com/ghul-lang/ghul-runtime) - the library every program uses, which replaces .NET's on the native and WebAssembly targets
 - [the `ghul`{:sh} command](https://github.com/ghul-lang/ghul-cli) - builds and runs projects and scripts, and runs the REPL and the Jupyter kernel
 - [the test runner](https://github.com/ghul-lang/ghul-test) and an [MCP server](https://github.com/ghul-lang/ghul-mcp)

@@ -8,11 +8,11 @@ ghūl syntax is inspired by a number of non-brace languages, including ALGOL 68 
 
 Identifiers in ghūl follow the convention of `snake_case` for variables, functions, methods, and properties, `PascalCase` for namespaces, traits, abstract classes, exception classes, unions, and enums, and `UPPER_SNAKE_CASE` for union variants and enum members. A concrete class or struct can be either `PascalCase` or `UPPER_SNAKE_CASE`: the standard library uses `UPPER_SNAKE_CASE` for a type that has an abstract alternative you would normally program against (`LIST`, `MAP`, `SET`), and `PascalCase` for one that doesn't (`StringBuilder`, `Regex`). The examples on this site use `PascalCase` (`Order`, `Point`). ghūl keywords are lowercase.
 
-An identifier can be written in any script. An identifier starts with a letter, and each character after that is a letter, a digit, a combining mark or a connecting punctuation mark. The compiler reports a format character inside an identifier - a zero-width joiner, a bidirectional control - as an error, because such a character renders as nothing, and a name that contains one looks like a different name. The compiler accepts characters from the basic multilingual plane only: a character above that plane is written as a surrogate pair, and the compiler reads a surrogate pair as two characters.
+You can write an identifier in any script. An identifier starts with a letter, and each character after that is a letter, a digit, a combining mark or a connecting punctuation mark. The compiler reports a format character inside an identifier - a zero-width joiner, a bidirectional control - as an error, because such a character renders as nothing, and a name that contains one looks like a different name. The compiler accepts characters from the basic multilingual plane only: a character above that plane is written as a surrogate pair, and the compiler reads a surrogate pair as two characters.
 
 A letter is never a symbol, so a character can't be both an identifier character and an [operator](/definitions.html#operators) character. `×` is an operator and `naïve` is a name.
 
-The compiler checks the conventions above with Unicode case. The compiler checks any character that has an upper-case and a lower-case form, whatever script it is in, so `ТИП` is a concrete class and `μέγεθος` is a property. The compiler doesn't check the case of a character with neither form, so a name written entirely in a script that has no case - Chinese, Japanese, Arabic, Hebrew - is correct for any kind.
+The compiler checks the conventions above with Unicode case. The compiler checks any character that has an upper-case and a lower-case form, whatever script it is in, so `ТИП` is a concrete class and `μέγεθος` is a property. The compiler doesn't check the case of a character that doesn't have either form, so a name written entirely in a script that doesn't have case - Chinese, Japanese, Arabic, Hebrew - is correct for any kind.
 
 <GhulExample name="language-basics-identifiers" />
 
@@ -21,12 +21,12 @@ ghūl relies on keywords for block structure where other languages use braces or
 <GhulExample name="language-basics-1" />
 
 ### expressions and statements
-Expressions in ghūl are constructs that return a value, while statements perform actions. All expressions can be used where statements are allowed, and most statements can be used as expressions. In a function or method body, the value of the last statement is the value the body returns, if the type of that statement is assignable to the declared return type. See [expression oriented programming](/expression-oriented-programming.html) for examples of these forms used together.
+Expressions in ghūl are constructs that return a value, while statements perform actions. You can use any expression where a statement is allowed, and you can use most statements as expressions. In a function or method body, the value of the last statement is the value the body returns, if the type of that statement is assignable to the declared return type. See [expression oriented programming](/expression-oriented-programming.html) for examples of these forms used together.
 
 <GhulExample name="language-basics-2" />
 
 ### function declarations
-Functions in ghūl are declared with a name, a list of parameters in parentheses, an optional return type after `->`, and a body enclosed in `is` and `si` keywords.
+In ghūl, you declare a function with a name, a list of parameters in parentheses, an optional return type after `->`, and a body enclosed in `is` and `si` keywords.
 
 <GhulExample name="language-basics-3" />
 
@@ -40,10 +40,10 @@ ghūl supports various [control flow constructs](/control-flow.html) like `if`, 
 
 ### types
 
-ghūl is statically typed, with [type inference](/type-inference.html). Types can be explicitly specified using a colon `:` plus a type expression
+ghūl is statically typed, with [type inference](/type-inference.html). You can specify a type explicitly with a colon `:` plus a type expression
 
 <GhulExample name="language-basics-6" />
-[User types](/definitions.html#types) are defined using `class`, `struct`, `trait`, `enum`, and `union` keywords.
+You define [user types](/definitions.html#types) with the `class`, `struct`, `trait`, `enum`, and `union` keywords.
 
 ## built-in data types
 
@@ -65,7 +65,7 @@ ghūl provides the following primitive data types:
 <GhulExample name="language-basics-7" />
 These types are used to represent basic values in ghūl programs.
 
-`bigint` is an integer with no fixed width, so it never overflows. It is .NET's `System.Numerics.BigInteger` under a built-in name. A literal with an `n` suffix is a `bigint`, and you can convert a value of another integer type to one with `bigint(...)`:
+`bigint` is an integer without a fixed width, so it never overflows. It is .NET's `System.Numerics.BigInteger` under a built-in name. A literal with an `n` suffix is a `bigint`, and you can convert a value of another integer type to one with `bigint(...)`:
 
 <GhulExample name="language-basics-31" />
 
@@ -87,14 +87,14 @@ An [array literal](/expressions.html#array) builds an array:
 
 <GhulExample name="language-basics-9" />
 
-List and array elements can be read with indexer syntax:
+You can read list and array elements with indexer syntax:
 <GhulExample name="language-basics-10" />
 
 Indexing with a range takes a slice rather than a single element. `..` excludes its end and `::` includes it, as they do everywhere else. `..<` counts its end back from the end of the source, and `..<<` counts both ends back, so `..<0` runs to the end:
 
 <GhulExample name="language-basics-34" />
 
-A slice is a view onto the source, not a copy. Arrays, strings and lists can all be sliced; slicing a string gives back a string.
+A slice is a view onto the source, not a copy. You can slice arrays, strings and lists; slicing a string gives back a string.
 
 You can't assign to an array. For a table of fixed length that you assign by index, use `VECTOR`. Build one from a sequence to copy, or put `VECTOR` at the end of a pipeline with the length as its argument, and it reads only that many elements. A `VECTOR[E]` is an `E[]`, so you can pass it where a list is expected. Use it only for a table of fixed length assigned by index, and a `LIST` otherwise:
 
@@ -131,7 +131,7 @@ Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`)
 A .NET multidimensional array is a different type. You can't use a .NET member whose signature includes one, such as a method taking a C# `int[,]`, from ghūl.
 
 ### tuples
-Tuples in ghūl are lightweight, immutable data structures that can hold a fixed number of elements of different types. Tuple types use parentheses `(` `)`, with elements separated by commas. Tuple literals are similarly constructed with `(` `)` and comma delimited elements. Tuples compare by structural equality: two tuples are equal when their corresponding elements are.
+Tuples in ghūl are lightweight, immutable data structures that can hold a fixed number of elements of different types. Tuple types use parentheses `(` `)`, with elements separated by commas. You construct tuple literals the same way, with `(` `)` and comma delimited elements. Tuples compare by structural equality: two tuples are equal when their corresponding elements are.
 
 <GhulExample name="language-basics-11" />
 
@@ -139,11 +139,11 @@ Compare tuples with `=~`. The compiler rejects `==` on a tuple, as it does on an
 
 <GhulExample name="language-basics-35" />
 
-Tuple elements can be accessed using the dot `.` notation followed by the element name:
+You can access a tuple element with the dot `.` notation followed by the element name:
 
 <GhulExample name="language-basics-12" />
 
-Tuple elements can be given more descriptive names, either in the type or in the tuple literal:
+You can give tuple elements more descriptive names, either in the type or in the tuple literal:
 <GhulExample name="language-basics-13" />
 
 ghūl also supports tuple destructuring:
@@ -189,36 +189,36 @@ ghūl has three kinds of variables: locals declared within the body of a functio
 
 ### locals
 
-Local variables are declared with `let` followed by the variable name, an optional explicit type, and an initializer:
+Declare a local variable with `let` followed by the variable name, an optional explicit type, and an initializer:
 
 <GhulExample name="language-basics-21" />
 
 ### arguments
 
-Arguments will be covered in detail with functions and methods, but the basic form is the argument name followed by its type.
+The section on functions and methods describes arguments in detail, but the basic form is the argument name followed by its type.
 
 <GhulExample name="language-basics-22" />
 
 ### captured variables
-Variables captured by a function literal will be covered with [function literals](/expressions.html#capturing-and-closure). They are not declared: a function literal captures the variables its body uses.
+The section on [function literals](/expressions.html#capturing-and-closure) covers the variables a function literal captures. You don't declare them: a function literal captures the variables its body uses.
 
 ### scope
 
-The scope of all variable definitions is from the point of declaration to the end of the innermost block that contains the declaration. Blocks will be covered later, but generally a block is a control flow statement or a function or method body.
+The scope of all variable definitions is from the point of declaration to the end of the innermost block that contains the declaration. Generally, a block is a control flow statement or a function or method body.
 
 ### type inference and explicit types
-ghūl infers the type of a local variable from its initializer. An explicit type can be given alongside; it's a compile time error if the initializer is not assignment compatible with it.
+ghūl infers the type of a local variable from its initializer. You can also give an explicit type. If the initializer isn't assignment compatible with it, the compiler reports an error.
 
 ## literals
 Literal expressions represent fixed values of a specific type.
 
 <GhulExample name="language-basics-23" />
 
-An integer literal can be written in hexadecimal with a `0x` prefix, and can end with a suffix that sets its type: `123L` is a `long`, `0ub` is a `ubyte`, `65c` is a `char`. The compiler reads the digits first, as far as they go, so in a hex literal `b` and `c` are digits rather than suffixes. A backtick separates a suffix that would otherwise be read as a digit:
+You can write an integer literal in hexadecimal with a `0x` prefix, and you can end it with a suffix that sets its type: `123L` is a `long`, `0ub` is a `ubyte`, `65c` is a `char`. The compiler reads the digits first, as far as they go, so in a hex literal `b` and `c` are digits rather than suffixes. A backtick separates a suffix that would otherwise be read as a digit:
 
 <GhulExample name="language-basics-33" />
 
-In a string or character literal, you can write a character by its code with `\u` followed by exactly four hex digits. A character above `U+FFFF` is written as its two surrogate halves:
+In a string or character literal, you can write a character by its code with `\u` followed by exactly four hex digits. Write a character above `U+FFFF` as its two surrogate halves:
 
 <GhulExample name="language-basics-32" />
 
@@ -256,6 +256,6 @@ The unary `\` operator is the bitwise complement, which flips every bit of its o
 
 ## assignment
 
-variables and properties can be updated via assignment statements
+You can update variables and properties with assignment statements:
 
 <GhulExample name="language-basics-27" />

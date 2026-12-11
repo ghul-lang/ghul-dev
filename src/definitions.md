@@ -2,13 +2,13 @@
 
 ## variables
 
-In ghūl local variables are defined with the `let` keyword. A variable defined with a bare `let` cannot be reassigned: an initializer is required, and the compiler reports an error if the variable is assigned again. The type is inferred from the initializer:
+In ghūl, you define local variables with the `let` keyword. A variable defined with a bare `let` cannot be reassigned: an initializer is required, and the compiler reports an error if the variable is assigned again. The type is inferred from the initializer:
 
 <GhulExample name="definitions-1" />
 
 A bare `let` fixes the variable, not the value: after `let xs = LIST[int]();`, `xs` always refers to the same list, but the list itself can still be mutated. Whether the value can change is a property of its type: a tuple or an array cannot be modified, a `LIST` can.
 
-An explicit type can be given alongside the initializer. The initializer must be assignment compatible with the type:
+You can give an explicit type alongside the initializer. The initializer must be assignment compatible with the type:
 
 <GhulExample name="definitions-2" />
 
@@ -16,11 +16,11 @@ The explicit type can be wider than the initializer expression:
 
 <GhulExample name="definitions-3" />
 
-A trailing `mut` makes the variable reassignable: `let total mut = 0;` defines `total` with initial value 0, and `total` can be assigned again later. A `mut` variable can also be defined with no initializer, as in `let result: int mut;`. It then starts at the default value of its type: zero, `false`, or `null`.
+A trailing `mut` makes the variable reassignable: `let total mut = 0;` defines `total` with initial value 0, and `total` can be assigned again later. You can also define a `mut` variable without an initializer, as in `let result: int mut;`. It then starts at the default value of its type: zero, `false`, or `null`.
 
 Either form can take its value from `_`, the default-value expression: `let x = _;` initializes `x` to the default value of whatever type the context expects, and `_[T]` gives the type explicitly.
 
-Multiple variables can be defined in the same `let` statement, with each variable either taking its type from its initializer or given an explicit one:
+You can define multiple variables in the same `let` statement. Each variable either takes its type from its initializer or has an explicit type:
 
 <GhulExample name="definitions-4" />
 
@@ -28,7 +28,7 @@ The name `_` is a discard placeholder. It can stand in for any variable name, bu
 
 <GhulExample name="definitions-5" />
 
-`let` can be used only in a function, method or property body, or as a top-level statement in a file. Variable names should be in `snake_case`.
+You can use `let` only in a function, method or property body, or as a top-level statement in a file. Variable names should be in `snake_case`.
 
 ## functions
 
@@ -36,17 +36,17 @@ In ghūl functions consist of a name and a parenthesized formal arguments list, 
 
 <GhulExample name="definitions-6" />
 
-`=>` introduces a single-expression body, while the `is` and `si` keywords are used to delimit block bodies.
+`=>` introduces a single-expression body, while the `is` and `si` keywords delimit block bodies.
 
 To return a value from a block body, you can end the body on it instead of writing `return`. Any statement that produces a value works: an expression, an `if`, a `case`, a parenthesised block. See [block bodies return their tail](/expression-oriented-programming.html#block-bodies-return-their-tail) for the rule in full.
 
 <GhulExample name="definitions-53" />
 
-A function can also be written among the statements of a body, with a name. It's a local of that body: its argument and return types can be inferred as a function literal's are, and it can call itself by its own name:
+You can also write a named function among the statements of a body. It's a local of that body: its argument and return types can be inferred as a function literal's are, and it can call itself by its own name:
 
 <GhulExample name="definitions-54" />
 
-Nested functions can be written in any order: a body can call a nested function written below the call, and nested functions can call each other:
+You can write nested functions in any order: a body can call a nested function written below the call, and nested functions can call each other:
 
 <GhulExample name="definitions-61" />
 
@@ -54,15 +54,15 @@ If a nested function uses a local variable defined further down the body, the ne
 
 A function declared at namespace scope can be overloaded on its argument types, and the compiler resolves each call to the overload whose parameters fit its arguments best. When a generic and a non-generic overload fit equally well, the compiler chooses the non-generic one if each of its parameters is at least as specific as the generic's, once the generic's type arguments are known: `f(items: List[string])` is chosen over `f[T](items: T{})` for a `string[]`, and `f(items: object)` is not.
 
-Functions can be generic, which will be covered later. Function names should be in `snake_case`.
+Functions can be generic: see [generics](/generics.html). Function names should be in `snake_case`.
 
 ### the entry point
 
-A program starts at a function named `entry`, or at the statements written at the top level of a file with no namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, both, or neither, and returns either no value or an `int` exit status:
+A program starts at a function named `entry`, or at the statements written at the top level of a file without a namespace. `entry` can take the command-line arguments as a `string[]`, the process environment as a `Ghul.Environment`, both, or neither, and returns either no value or an `int` exit status:
 
 <GhulExample name="definitions-55" />
 
-An `entry` that awaits returns `Concurrency.Future`, or `Concurrency.Future[int]` to give an exit status. The program runs it until its task completes:
+An `entry` that awaits returns `Concurrency.Future`, or `Concurrency.Future[int]` to give an exit status. The program keeps running until the entry's task completes:
 
 <GhulExample name="definitions-63" />
 
@@ -91,32 +91,32 @@ Classes consist of a name optionally followed by a superclass name and the types
 
 A class defines a new reference type, instances of which are assignment compatible with its superclass type and any traits it implements.
 
-Instances of classes are created via a constructor expression, which consists of a type expression followed by a parenthesis delimited list of actual constructor arguments. For a class, the type expression is the class name, qualified with any namespaces if needed:
+You create instances of classes with a constructor expression, which consists of a type expression followed by a parenthesis delimited list of actual constructor arguments. For a class, the type expression is the class name, qualified with any namespaces if needed:
 <GhulExample name="definitions-9" />
 
-A class can also declare its constructor parameters directly in the header. Each parameter becomes a parameter of the synthesized constructor, and a synthesized same-named field or property holds the supplied value:
+A class can also declare its constructor parameters directly in the header. Each parameter becomes a parameter of the synthesized constructor, and the compiler synthesizes a field or property with the same name to hold the supplied value:
 <GhulExample name="definitions-8a" />
 
 The two forms are equivalent. The primary form is shorter when every field is initialized from a constructor argument; the classic form fits better when the class has fields or properties that aren't initialized from constructor arguments. See [constructors](#constructors) for more on primary constructors.
 
-Two postfix modifiers control the class hierarchy. Without `open`, a class can be subclassed only within the assembly that declares it; `open` allows subclassing from other assemblies. `abstract` means the class itself cannot be constructed: only its subclasses can. A class is also implicitly abstract when it declares an instance method with no body, because that method is a contract for subclasses to satisfy.
+Two postfix modifiers control the class hierarchy. Without `open`, a class can be subclassed only within the assembly that declares it; With `open`, other assemblies can subclass the class. `abstract` means the class itself cannot be constructed: only its subclasses can. A class is also implicitly abstract when it declares an instance method without a body, because that method is a contract for subclasses to satisfy.
 
-Because the compiler knows every subclass of a closed class, an `isa` test can narrow in the else branch too: ruling out the tested subclass leaves the others, and when an `abstract` root has exactly two subclasses, ruling out one leaves the other. See [type narrowing](/type-narrowing.html).
+Because the compiler knows every subclass of a closed class, it can narrow the type in the else branch of an `isa` test too: ruling out the tested subclass leaves the others, and when an `abstract` root has exactly two subclasses, ruling out one leaves the other. See [type narrowing](/type-narrowing.html).
 
 A class doesn't have `=~` unless you define one. Write `@equality()` before a class to have the compiler synthesize `=~` and a matching `get_hash_code`, comparing the members that hold the class's state, so .NET collections find an equal value as well as the same object:
 
 <GhulExample name="definitions-57" />
 
-Two values are equal only when they are the same class. If a class uses `@equality()`, each of its subclasses needs its own `@equality()`, or its own `=~` and `get_hash_code`. `@equality()` cannot be used on an `open` class, or on one that already defines any of `=~`, `<>`, `get_hash_code` or `equals`.
+Two values are equal only when they are the same class. If a class uses `@equality()`, each of its subclasses needs its own `@equality()`, or its own `=~` and `get_hash_code`. You can't use `@equality()` on an `open` class, or on one that already defines any of `=~`, `<>`, `get_hash_code` or `equals`.
 
-Classes can only be defined at global scope. Classes can be generic, which will be covered later. A concrete class name can be in `PascalCase` or `UPPER_SNAKE_CASE`. Abstract class and exception class names should be in `PascalCase`.
+You can define classes only at global scope. Classes can be generic: see [generics](/generics.html). A concrete class name can be in `PascalCase` or `UPPER_SNAKE_CASE`. Abstract class and exception class names should be in `PascalCase`.
 
 ### structs
 
 Structs consist of a name, then the types of any traits implemented, and then the struct body again enclosed in `is` / `si`. A struct can also use the primary-constructor header form:
 <GhulExample name="definitions-10" />
 
-Structs are constructed the same way as classes, with a constructor expression:
+You construct structs the same way as classes, with a constructor expression:
 <GhulExample name="definitions-11" />
 
 A struct defines a new value type. Assigning a struct copies all of its fields, so the copy and the original are independent afterwards:
@@ -128,7 +128,7 @@ A struct defines a new value type. Assigning a struct copies all of its fields, 
 
 The compiler doesn't synthesize these for a struct with a non-public member, or for one that declares any of `=~`, `<>`, `get_hash_code` or `equals`. Define that struct's equality as described under [defining operators](#operators) and, for the .NET side, under [making your own types work with .NET](/dotnet-integration.html#equality).
 
-Structs can only be defined at global scope. Structs can be generic, which will be covered later. A struct name can be in `PascalCase` or `UPPER_SNAKE_CASE`.
+You can define structs only at global scope. Structs can be generic: see [generics](/generics.html). A struct name can be in `PascalCase` or `UPPER_SNAKE_CASE`.
 
 ### traits
 
@@ -145,9 +145,9 @@ A trait method or property can provide a default body. Implementing classes inhe
 
 A class override can call the trait's default with `super.method()`.
 
-Traits can only be defined at global scope. Trait methods and properties can be abstract or have a default implementation. Trait names should be in `PascalCase`.
+You can define traits only at global scope. Trait methods and properties can be abstract or have a default implementation. Trait names should be in `PascalCase`.
 
-Like a class, a trait is closed to other assemblies unless it has the postfix `open` modifier. A closed trait can be implemented and derived from only within the assembly that declares it; `open` allows other assemblies to implement and derive from it.
+Like a class, a trait is closed to other assemblies unless it has the postfix `open` modifier. You can implement and derive from a closed trait only within the assembly that declares it; with `open`, other assemblies can implement and derive from it.
 
 ### unions
 
@@ -165,15 +165,15 @@ Unions support structural equality through the `=~` operator. Two union referenc
 
 <GhulExample name="definitions-19" />
 
-A variant with no fields is a *unit variant*. It is referenced by name, without parentheses, and all uses of a unit variant share one value. When exactly one variant of a union has fields, the union behaves as an option type: `u?` tests whether `u` holds that variant, and `u!` unwraps its value. If several variants have fields, mark one of them `default` to get the same behavior:
+A variant without fields is a *unit variant*. You refer to it by name, without parentheses, and all uses of a unit variant share one value. When exactly one variant of a union has fields, the union behaves as an option type: `u?` tests whether `u` holds that variant, and `u!` unwraps its value. If several variants have fields, mark one of them `default` to get the same behavior:
 
 <GhulExample name="definitions-41" />
 
-A union can declare a primary-constructor header for state shared across every variant. Each variant splices the shared parameters into its field list with `..`, and a variant with no extra fields drops the list entirely. A union can also implement traits after its header, with each trait member satisfied by a default or by a property the union supplies:
+A union can declare a primary-constructor header for state shared across every variant. Each variant splices the shared parameters into its field list with `..`, and for a variant without extra fields, you leave out the list entirely. A union can also implement traits after its header, with each trait member satisfied by a default or by a property the union supplies:
 
 <GhulExample name="definitions-42" />
 
-Unions can only be defined at global scope. Union names should be in `PascalCase` and variant names should be in `UPPER_SNAKE_CASE`.
+You can define unions only at global scope. Union names should be in `PascalCase` and variant names should be in `UPPER_SNAKE_CASE`.
 
 ### enums
 
@@ -181,7 +181,7 @@ An enum consists of a name and then an enum body, which contains one or more ele
 
 <GhulExample name="definitions-20" />
 
-Enums can only be defined at global scope. An enum type name should be in `PascalCase`, and its members in `UPPER_SNAKE_CASE`.
+You can define enums only at global scope. An enum type name should be in `PascalCase`, and its members in `UPPER_SNAKE_CASE`.
 
 Enum values compare for equality and order: `=~` and `==` compare by the underlying integer, and `<`, `<=`, `>` and `>=` order by it. `=~` works over an optional enum as it does over any other optional. You can import an individual member by name, as in `use Some.Namespace.Suit.HEARTS`, as well as reach it through the type.
 
@@ -197,7 +197,7 @@ A `partial` block adds members to a class, struct, or union declared elsewhere i
 
 <GhulExample name="definitions-43" />
 
-An `impl Trait for Type` block additionally makes the target implement a trait, so a type can satisfy a trait without listing it in its header. The trait's type arguments are written on the target after `for`, and inside the body `self` has the concrete target type, so a union's variants can be matched directly:
+An `impl Trait for Type` block also makes the target implement a trait, so a type can satisfy a trait without listing it in its header. You write the trait's type arguments on the target after `for`, and inside the body `self` has the concrete target type, so you can match a union's variants directly:
 
 <GhulExample name="definitions-44" />
 
@@ -211,15 +211,15 @@ A property consists of the property name followed by the property's type and, op
 
 <GhulExample name="definitions-21" />
 
-Public properties with no getter or setter are automatically backed by a hidden field. Private properties with no getter or setter are implemented as a plain field.
+Public properties without a getter or setter are automatically backed by a hidden field. Private properties without a getter or setter are implemented as a plain field.
 
-A property can take a postfix `stable` modifier. It addresses a problem specific to narrowing through a property: every read of the property calls the getter, so a narrowing like `if p.value? then ... p.value ...` is only sound if the second read agrees with the first. The compiler proves that from the getter's body where it can. When it can't, for example for a getter that fills a cache, you can declare the property `stable` to make the promise yourself. The promise is narrow: two reads with nothing between them agree on whether the value is present, and on its runtime type. It does not say the value never changes - other code can still write to what the getter reads, and the compiler treats a call between two reads the same way as for any other narrowing:
+A property can take a postfix `stable` modifier. It addresses a problem specific to narrowing through a property: every read of the property calls the getter, so a narrowing like `if p.value? then ... p.value ...` is only sound if the second read agrees with the first. The compiler proves that from the getter's body when it can. When it can't, for example for a getter that fills a cache, you can declare the property `stable` to make the promise yourself. The promise is narrow: two consecutive reads agree on whether the value is present, and on its runtime type. It does not say the value never changes - other code can still write to what the getter reads, and the compiler treats a call between two reads the same way as for any other narrowing:
 
 <GhulExample name="definitions-48" />
 
 `stable` is a contract like `pure`: every override must itself be stable, declared or proven from its body.
 
-Properties can be defined globally and within classes, structs and traits. Property names should be in `snake_case`.
+You can define properties globally and within classes, structs and traits. Property names should be in `snake_case`.
 
 ## methods
 
@@ -227,25 +227,25 @@ Methods are syntactically the same as functions, except they are defined within 
 
 <GhulExample name="definitions-22" />
 
-A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it assigns no field, property, or array element of any object. The compiler proves this from the body for most functions without needing the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for bodies the compiler cannot prove pure. The compiler trusts it as declared, and every override of a pure member must itself be pure:
+A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler proves this from the body for most functions without needing the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for bodies the compiler cannot prove pure. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
 
 <GhulExample name="definitions-45" />
 
-The compiler trusts a `pure` declaration and doesn't check it. You can declare a function `pure` if its writes are not observable to callers, such as a function that fills a cache or interns a value. The compiler does not track what a declared-pure function writes. If a write does turn out to be observable, narrowings are unsound across calls to the function: code can rely on a value being present, or having a type, that the write no longer supports, and the compiler doesn't report an error or warning. A property getter that fills a cache is a different case, because it writes to the state its result comes from, so declare it `stable`, described under [properties](#properties), rather than `pure`.
+The compiler relies on a `pure` declaration and doesn't check it. You can declare a function `pure` if its writes are not observable to callers, such as a function that fills a cache or interns a value. The compiler does not track what a declared-pure function writes. If a write does turn out to be observable, narrowings are unsound across calls to the function: code can rely on a value being present, or having a type, that the write no longer supports, and the compiler doesn't report an error or warning. A property getter that fills a cache is a different case, because it writes to the state its result comes from, so declare it `stable`, described under [properties](#properties), rather than `pure`.
 
-`pure` can also be written on a class, struct, or trait header. Every instance member of the type must then be pure: either the compiler must be able to prove from the member's own body that it assigns no field, property, or array element of any object - its own included - or the member must be declared `pure`. The compiler reports an error for a member that writes and is not declared pure. Writes that are part of a type's normal operation are exempt: constructors assign fields, and static members can keep their own state.
+`pure` can also be written on a class, struct, or trait header. Every instance member of the type must then be pure: either the compiler must be able to prove from the member's own body that it doesn't assign any field, property, or array element of any object - its own included - or the member must be declared `pure`. The compiler reports an error for a member that writes and is not declared pure. Writes that are part of a type's normal operation are exempt: constructors assign fields, and static members can keep their own state.
 
-A pure type also cannot expose a write to its callers. Declaring a property `public` would make its assign accessor callable from outside, so the compiler rejects it. It also rejects a getter that writes through an assign accessor, because a caller sees a getter as a read. A member declared with no body in a pure type is implicitly `pure`, so every type that implements a pure trait is held to the same rule.
+A pure type also cannot expose a write to its callers. Declaring a property `public` would make its assign accessor callable from outside, so the compiler rejects it. It also rejects a getter that writes through an assign accessor, because a caller sees a getter as a read. A member declared without a body in a pure type is implicitly `pure`, so every type that implements a pure trait is held to the same rule.
 
 `pure` on a union is an error. The compiler already requires the members that `partial` and `impl` blocks add to a union to be pure:
 
 <GhulExample name="definitions-52" />
 
-As with functions, methods should be named in `snake_case`.
+As with functions, name methods in `snake_case`.
 
 ## operators
 
-An operator is a function or method whose name is an operator symbol rather than a word; there is no `operator` keyword. As an instance method the receiver is the left operand, so a binary operator takes a single parameter for the right operand:
+An operator is a function or method whose name is an operator symbol rather than a word; ghūl doesn't have an `operator` keyword. When you define an operator as an instance method, the receiver is the left operand, so a binary operator takes a single parameter for the right operand:
 
 <GhulExample name="definitions-46" />
 
@@ -261,21 +261,21 @@ The comparison operators come from two backing operators. Define `<>`, a three-w
 
 <GhulExample name="definitions-47" />
 
-Operators can be defined globally, or as members of classes, structs and traits. An operator name is any run of symbol characters, such as `+`, `**`, `##`, or `∩`.
+You can define operators globally, or as members of classes, structs and traits. An operator name is any run of symbol characters, such as `+`, `**`, `##`, or `∩`.
 
 ## constructors
 
-In ghūl methods named `init` are constructors. When an object is constructed using a constructor expression, the corresponding `init` method overload will be called based on the actual argument types:
+In ghūl methods named `init` are constructors. When you construct an object with a constructor expression, the compiler calls the `init` method overload that matches the actual argument types:
 
 <GhulExample name="definitions-23" />
 
-Constructors can be defined in classes and structs.
+You can define constructors in classes and structs.
 
 A constructor must assign every member whose type is not optional before it finishes. The compiler tracks which members each constructor definitely assigns, and reports a `field-definite-assignment` warning on a constructor that can finish with one or more of them unassigned, listing each one: the object it produces would hold null in a member whose type does not allow it:
 
 <GhulExample name="definitions-49" />
 
-An assignment counts if it happens on every path through the constructor: either the constructor assigns the member itself, or it calls a method on `self` that does, and that call itself happens on every path. A method call that might not happen, or that a subclass could override, does not count, and neither does an assignment to another object's members. Optional members are allowed to be absent, and value-type members cannot hold null, so neither is checked. Suppress with `@suppress("field-definite-assignment")` on the constructor or the file, or project-wide.
+An assignment counts if it happens on every path through the constructor: either the constructor assigns the member itself, or it calls a method on `self` that does, and that call itself happens on every path. A method call that might not happen, or that a subclass could override, does not count, and neither does an assignment to another object's members. Optional members are allowed to be absent, and value-type members can't hold null, so the compiler doesn't check either kind. Suppress with `@suppress("field-definite-assignment")` on the constructor or the file, or project-wide.
 
 ### primary constructors
 
@@ -291,7 +291,7 @@ A trailing modifier on a primary parameter overrides the default visibility:
 - `_x: int` - private field, named `_x`.
 - `x: int init` - no field is generated; `x` is in scope only inside `init`.
 
-An explicit field or property declaration whose name matches a primary parameter, either exactly or as `_x` matching parameter `x`, replaces the synthesized member; the constructor assigns the parameter's value to it. Declaring `_x;` for a parameter `x` is also how to give the underlying storage a different name without a modifier suffix:
+An explicit field or property declaration whose name matches a primary parameter, either exactly or as `_x` matching parameter `x`, replaces the synthesized member; the constructor assigns the parameter's value to it. You can also declare `_x;` for a parameter `x` to give the underlying storage a different name without a modifier suffix:
 
 <GhulExample name="definitions-38" />
 
@@ -301,7 +301,7 @@ A class with a primary header can also include a `super(...)` body declaration t
 
 The compiler also synthesizes a `deconstruct` for a primary-constructor class or struct, built from its public-readable parameters, so `let (x, y) = Point(3, 4)` works without you writing a `deconstruct`.
 
-A class or struct with a primary header and no body declarations can end with a terminating `;` instead of `is ... si`:
+A class or struct that has a primary header but doesn't have any body declarations can end with a terminating `;` instead of `is ... si`:
 
 <GhulExample name="definitions-40" />
 
@@ -309,18 +309,18 @@ The classic form fits better when the class has fields or properties that aren't
 
 ## namespaces
 
-Namespaces are introduced with the `namespace` keyword followed by the namespace name and then the namespace body.
+Declare a namespace with the `namespace` keyword, followed by the namespace name and then the namespace body.
 
 <GhulExample name="definitions-24" />
 
-Namespaces can be nested inside other namespaces:
+You can nest namespaces inside other namespaces:
 <GhulExample name="definitions-25" />
 
 A dotted namespace name is shorthand for nesting namespaces:
 
 <GhulExample name="definitions-26" />
 
-A `namespace` declaration with no `is` after the name covers the rest of the file. It must be the first declaration in the file, and it can't be nested inside another namespace:
+A `namespace` declaration without an `is` after the name covers the rest of the file. It must be the first declaration in the file, and it can't be nested inside another namespace:
 
 <GhulExample name="definitions-62" />
 
@@ -336,10 +336,10 @@ A namespace definition is an instance of that namespace. Namespace instances are
 
 ### definitions outside any namespace
 
-If a source file contains no namespaces, then all definitions in the file are placed in a namespace the compiler synthesizes, private to that source file, and the file can have [top-level statements](/syntax.html#top-level-statements) that run as the program's entry point. This is useful for examples and tests:
+If a source file doesn't contain any namespaces, the compiler places all definitions in the file in a namespace that it synthesizes, private to that source file, and the file can have [top-level statements](/syntax.html#top-level-statements) that run as the program's entry point. This is useful for examples and tests:
 
 <GhulExample name="definitions-29" />
-For definitions to be visible from other files, they must be placed in an explicitly declared namespace.
+To make definitions visible from other files, place them in an explicitly declared namespace.
 
 ### namespace usage consistency
 
@@ -348,7 +348,7 @@ If a source file contains any explicitly declared namespaces, then all definitio
 <GhulExample name="definitions-30" />
 
 ## importing symbols with `use`
-Symbols can be brought into the current namespace instance's scope using the use keyword. Imported symbols can then be used without qualification:
+You can bring symbols into the current namespace instance's scope with the use keyword. You can then use imported symbols without qualification:
 
 <GhulExample name="definitions-31" />
 
@@ -365,11 +365,11 @@ Note that `use` only applies within the current `namespace` definition. It does 
 
 ## visibility of symbols
 
-In ghūl, the visibility of symbols outside their defining scope is controlled by a naming convention, which the compiler partially enforces. The compiler also warns when a declaration's name doesn't match the convention for its kind - `non-snake-case-name`, `non-pascal-case-name`, or `non-upper-snake-case-name` - each suppressible per declaration, per file, or project-wide. `non-upper-snake-case-name` also covers a concrete class or struct whose name is neither `PascalCase` nor `UPPER_SNAKE_CASE`. A name of more than one letter is `PascalCase` only if it has a lower-case letter, so the compiler reports `non-pascal-case-name` for an all-caps trait such as `TREE`.
+In ghūl, the visibility of symbols outside their defining scope is controlled by a naming convention, which the compiler partially enforces. The compiler also warns when a declaration's name doesn't match the convention for its kind - `non-snake-case-name`, `non-pascal-case-name`, or `non-upper-snake-case-name` - each suppressible per declaration, per file, or project-wide. `non-upper-snake-case-name` also covers a concrete class or struct whose name isn't `PascalCase` or `UPPER_SNAKE_CASE`. A name of more than one letter is `PascalCase` only if it has a lower-case letter, so the compiler reports `non-pascal-case-name` for an all-caps trait such as `TREE`.
 
 ### global symbols
 
-Classes, structs, traits, unions, global functions and global properties are accessible from any namespace. Prefixing their names with `_` makes them private to the assembly they are declared in: within the assembly they stay reachable from any namespace, but another assembly cannot see them, and a reference from one is a compile error:
+Classes, structs, traits, unions, global functions and global properties are accessible from any namespace. Prefixing their names with `_` makes them private to the assembly they are declared in: code in any namespace of the same assembly can still use them, but code in another assembly can't, and a reference from another assembly is a compile error:
 <GhulExample name="definitions-34" />
 
 ### methods
