@@ -227,7 +227,7 @@ Methods are syntactically the same as functions, except they are defined within 
 
 <GhulExample name="definitions-22" />
 
-A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler works this out from the body for most functions without the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for bodies the compiler cannot prove pure. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
+A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler works this out from the body for most functions without the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for functions whose purity the compiler can't work out from the body. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
 
 <GhulExample name="definitions-45" />
 

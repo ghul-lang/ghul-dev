@@ -190,7 +190,7 @@ Pairs elements of the source with elements of `other`, stopping when either side
 
 ## stages that buffer
 
-These return a sequence, like any other stage, but they can't work out their first element until they have read the last one. So they buffer the whole source
+These return a sequence, like any other stage, but they can't produce their first element until they have read the last one. So they buffer the whole source
 before producing anything, rather than passing elements along one at a time.
 `reverse` and the `sort` family read the source the moment they are called, and
 `transpose` and `permutations` read it each time their result is read.

@@ -38,7 +38,7 @@ A trait member can provide a default body. An implementing type inherits the def
 
 ## narrowing
 
-`isa` and `if let` test an object's runtime type and narrow the value to it inside the matching branch, and the compiler checks a `case` over a closed hierarchy for exhaustiveness. The [type narrowing](/type-narrowing.html) page covers it in full.
+`isa` and `if let` test an object's runtime type and narrow the value to it inside the matching branch, and the compiler checks a `case` over a closed hierarchy for exhaustiveness. For the details, see [type narrowing](/type-narrowing.html).
 
 ## a generic calculator
 
