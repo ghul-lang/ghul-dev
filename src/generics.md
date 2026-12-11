@@ -72,7 +72,7 @@ You can join several bounds with `/\`. A value of the type parameter then has th
 
 ### members of the bound itself
 
-Through a type parameter, you can use the *static* members of the type parameter's bound, written `T.member(...)`. This is how you use .NET's generic-math interfaces. These interfaces declare operators as static virtual members. Once you import one of those operators by name with `use`, it resolves as an ordinary operator:
+Through a type parameter, you can use the *static* members of the type parameter's bound, written `T.member(...)`. This is how you use .NET's generic-math interfaces. These interfaces declare operators as static virtual members. Once you import one of those operators by name with `use`, the compiler resolves it as an ordinary operator:
 
 <GhulExample name="generics-12" />
 

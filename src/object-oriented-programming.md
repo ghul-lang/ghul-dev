@@ -14,7 +14,7 @@ A [class](/definitions.html#classes) defines a reference type: fields and proper
 
 ## encapsulation
 
-ghūl doesn't have `public` or `private` keywords. A leading underscore on a name marks it non-public, and the compiler enforces it: Only code within the class that declares `_balance` can use it, while any code can read `balance`. A property is public to read but assignable only within its defining type, so state stays behind the methods that maintain it.
+ghūl doesn't have `public` or `private` keywords. A leading underscore on a name marks it non-public, and the compiler enforces it: only code within the class that declares `_balance` can use it, while any code can read `balance`. A property is public to read but assignable only within its defining type, so state stays behind the methods that maintain it.
 
 ## inheritance
 
