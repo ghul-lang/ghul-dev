@@ -80,7 +80,7 @@ try       typeof    union     use       val       when      while
 yield     yrt
 ```
 
-A few words are *contextual*: they look like identifiers to the tokenizer but the parser recognizes them in specific positions: `optional` as a type-parameter kind constraint, `out` as a type-parameter variance modifier, `open` as a class extensibility modifier.
+A few words are *contextual*: the tokenizer treats them as identifiers, but the parser recognizes them in specific positions: `optional` as a type-parameter kind constraint, `out` as a type-parameter variance modifier, `open` as a class extensibility modifier.
 
 ### numeric literals
 
@@ -232,9 +232,9 @@ SuperCallDeclaration ::= "super" "(" ExpressionList? ")" ";"
 
 A type parameter has zero or more constraints: a *type bound* (which the actual type argument must derive from), a *kind constraint* (`class` / `struct` / `optional`), a *constructor constraint* (`init`), and on a trait a *variance* modifier (`out` for covariant, `in` for contravariant) - in that order. You can join several type bounds with `/\`. Variance is only legal on a trait's type parameters.
 
-`PrimaryParameters` declare a class or struct's primary constructor inline. Each parameter becomes a parameter of the synthesized `init` and a synthesized field or property of the same name and declared type. A trailing modifier on a parameter overrides the default visibility - `public` for a public read-write property, `field` for a plain field, `init` to suppress field generation. A parameter named `_x` produces a private field; a body field or property declaration matching the parameter (under the same `_x`/`x` rule) replaces the synthesized member.
+`PrimaryParameters` declare a class or struct's primary constructor inline. Each parameter becomes a parameter of the synthesized `init` and a synthesized field or property of the same name and declared type. A trailing modifier on a parameter overrides the default visibility - `public` for a public read-write property, `field` for a plain field, `init` to suppress field generation. A parameter named `_x` produces a private field; if the class body declares a field or property that matches the parameter (under the same `_x`/`x` rule), that declaration replaces the synthesized member.
 
-A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. The compiler resolves each expression with the primary parameters in scope. The compiler doesn't synthesize a member for a primary parameter that `super(...)` consumes. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit chain to the primary `init` runs before the secondary's body.
+A `SuperCallDeclaration` is a class-body shorthand for calling the superclass `init` with the given expressions. The compiler resolves each expression with the primary parameters in scope. The compiler doesn't synthesize a member for a primary parameter that `super(...)` consumes. A secondary `init(.., extras)` overload uses `..` to splice the primary parameters into its argument list; an implicit call to the primary `init` runs before the body of the secondary `init`.
 
 ### union
 
@@ -321,7 +321,7 @@ StorageClass   ::= "static" | "field"
 TypeModifier   ::= "abstract" | "open"
 ```
 
-`abstract` and `open` are postfix modifiers on a class (`abstract` bars direct construction, `open` allows cross-assembly subclassing). `pure` is a postfix modifier that asserts store-freedom: the code only reads from the heap and never writes to it. You can use it on a function or method, on a function type, and on a class, struct or trait header. On a header, it requires every instance member to be pure. `stable` is a postfix modifier on a property asserting that two adjacent reads agree on presence and runtime type.
+`abstract` and `open` are postfix modifiers on a class (with `abstract`, you can't construct the class directly; with `open`, you can subclass the class from another assembly). `pure` is a postfix modifier that asserts store-freedom: the code only reads from the heap and never writes to it. You can use it on a function or method, on a function type, and on a class, struct or trait header. On a header, it requires every instance member to be pure. `stable` is a postfix modifier on a property. It asserts that two adjacent reads of the property agree on presence and runtime type.
 
 ### pragmas
 
@@ -471,8 +471,7 @@ Continue ::= "continue" Identifier?
 Labelled ::= Identifier ":" Statement
 ```
 
-A `Labelled` statement can be targeted by `break` or `continue` with the matching
-label.
+You can target a `Labelled` statement with `break` or `continue` by using the matching label.
 
 ### assignment and expression statements
 
@@ -616,8 +615,7 @@ Binary operators are left-associative, except those that start with `?`, such
 as `??`, which are right-associative. Prefix unary operators, member access,
 calls and indexing bind more tightly than any binary operator.
 
-A user-defined operator (any operator not in the table above) is assigned a
-precedence from its **first character**, modeled on OCaml and F#: operators
+The compiler assigns a user-defined operator (any operator not in the table above) a precedence based on its **first character**, modeled on OCaml and F#: operators
 starting with `**` bind as power, those starting with any other `*`, or with `/` `%`, as multiplication, `+` `-` as addition, and so on;
 an operator whose first character isn't recognized defaults to user&#8209;5. The
 `@precedence("op", "level")` pragma overrides the precedence of a named operator.

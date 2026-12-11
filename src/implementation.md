@@ -357,7 +357,7 @@ Runs after `compile-expressions`{:text}, re-walking every function body
 with the types that pass resolved. For each function it records what the body reads and writes: which members, and whether it stores to the heap at all. It then solves those facts across the whole program's call graph, including overrides and invoked function values, so that for any call the compiler can work out which members the call might write.
 
 The answers feed the *reliance judge*. The compiler narrows
-optimistically: a call doesn't discard any narrowing facts. Instead, the compiler records each call that could store against the facts that are live across that call, and this pass then checks every later use that relies on a fact against what the recorded calls can actually write. If the solver can't prove a use safe, the compiler
+optimistically: a call doesn't discard any narrowing facts. Instead, for each call that could store, the compiler records the facts that are live across that call, and this pass then checks every later use that relies on a fact against what the recorded calls can actually write. If the solver can't prove a use safe, the compiler
 reports it at the use site. The same pass verifies `pure` declarations
 whose bodies the earlier walk could not settle.
 
@@ -467,8 +467,7 @@ compile request.
 ## type inference
 
 Type inference runs inside `compile-expressions`{:text} and stays within
-function bodies; every signature visible outside a body is written out, so
-inference never changes anything visible from outside the body it runs in. The [type inference](/type-inference) page describes what the compiler infers; this section describes how.
+function bodies; you write out every signature visible outside a body, so inference never changes anything visible from outside the body it runs in. For what the compiler infers, see the [type inference](/type-inference) page.
 
 It is bidirectional. Bottom-up, an expression's type is computed from its
 sub-expressions. Top-down, the compiler takes an expected type from the
@@ -523,8 +522,7 @@ The interesting work happens around two requests:
   over it, keeping the rest of the project's syntax trees untouched.
   This is fast enough to keep up with typing, and it is what produces the
   squiggles and hovers that appear as the user types. A client can send
-  `edit_delta`{:text} instead, carrying just the changed span of the file
-  rather than its whole text.
+  `edit_delta`{:text} instead, carrying only the changed span of the file rather than its whole text.
 - **`compile`{:text}** - sent during a longer pause in typing. Runs the
   full pass sequence over the whole project so that any consequences of
   the edit ripple through the rest of the analysis.
@@ -536,9 +534,7 @@ annotations and the symbol-use map.
 
 A query that arrives while a compile is running is answered during it:
 the compile pauses at the next per-file boundary of its walk, answers
-what is queued, and resumes. An edit that arrives while a compile is
-running cuts the compile short instead - the rest of the walk would
-compute diagnostics the edit has already made stale.
+what is queued, and resumes. If an edit arrives while a compile is running, the analyzer cuts the compile short instead, because the rest of the walk would compute diagnostics that the edit has already made stale.
 
 ### incremental analysis
 
@@ -582,8 +578,7 @@ schedules recycles during idle periods so the user rarely notices. The
 analyzer also exits of its own accord after half an hour without a
 request: a warm analyzer retains the whole symbol table, so an editor
 window left open overnight would otherwise hold hundreds of megabytes while it isn't handling any requests. Rebuilding from cold on the next request costs
-less than that. Even with the recycles, the long-lived shape
-is much cheaper than starting a fresh compiler for every request.
+less than that. Even with the recycles, keeping one compiler process running costs much less than starting a fresh compiler for every request.
 
 ## bootstrap and self-hosting
 

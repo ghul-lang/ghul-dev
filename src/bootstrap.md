@@ -21,13 +21,13 @@ Getting to this point required [bootstrapping](https://en.wikipedia.org/wiki/Boo
 
 Bootstrapping it now is routine: it's done by the CI/CD pipeline on every PR merge and release. However, the initial bootstrap was much more complex.
 
-The initial bootstrap of a self-hosting compiler for a new programming language is a complex and challenging task due to the paradoxical nature of the process: the compiler, which translates code written in the new language into executable machine code, needs to be written in the new language it's supposed to compile, but no compiler exists that can compile it. This creates a "chicken-and-egg" problem where the first version of the compiler must be written in a different, already established language. Bootstrapping is the process of taking this initial non-self-hosting compiler and somehow translating it into a new compiler written in the new language and capable of compiling itself.
+The initial bootstrap of a self-hosting compiler for a new programming language is a complex and challenging task due to the paradoxical nature of the process: the compiler, which translates code written in the new language into executable machine code, needs to be written in the new language it's supposed to compile, but there isn't a compiler that can compile it. This creates a "chicken-and-egg" problem where the first version of the compiler must be written in a different, already established language. Bootstrapping is the process of taking this initial non-self-hosting compiler and somehow translating it into a new compiler written in the new language and capable of compiling itself.
 
 The initial bootstrap of ghūl involved several stages.
 
 ## bootstrapping the L compiler
 
-The original basis for the compiler was written many years ago. I was a compiler for a language quite different from ghūl - a language I called L. This L compiler was originally written in C++, and compiled the L language to x64 assembly language. I manually bootstrapped the L compiler by hand translating its C++ source code into L. This was made easier (if no less tedious) by carefully sticking to an L-compatible subset of C++ when writing the L compiler.
+The original basis for the compiler was written many years ago. I was a compiler for a language quite different from ghūl - a language I called L. This L compiler was originally written in C++, and compiled the L language to x64 assembly language. I manually bootstrapped the L compiler by hand translating its C++ source code into L. I made this easier (if no less tedious) by carefully sticking to an L-compatible subset of C++ when writing the L compiler.
 
 ![bootstrapping the L compiler](/bootstrap-L-compiler-bootstrap-from-C++.drawio.svg)
 
@@ -46,7 +46,7 @@ A few years later, when I decided to design the ghūl programming language, I ne
 
 Because this simple 'ghūl compiler' didn't perform semantic analysis and generated L source code as its 'object code', it relied on the L compiler for semantic error detection and reporting and for x64 code generation.
 
-The combination of this L to L transpiler plus the self hosting L compiler was an L compiler that produced x64 executables with an intermediate step of transpiled L as an intermediate language. 
+Together, this L to L transpiler and the self hosting L compiler made an L compiler that produced x64 executables. Transpiled L was the intermediate language between the two steps. 
 
 ![L compiler and the L to L transpiling 'ghul compiler'](/bootstrap-L-to-L-transpiler-with-L-compiler.drawio.svg)
 
@@ -54,7 +54,7 @@ Note we are running the transpiler and the compiler together in sequence as if t
 
 This L-to-L transpiler was temporary scaffolding to support bootstrapping the ghūl compiler. It could in principle have been written any language with a compiler for the target architecture, but since I wrote the L compiler, choosing L meant I could make changes to the L language and compiler if needed to support the ghūl bootstrap.
 
-The reason the initial transpiler translated L to L is that I needed it to be able to transpile itself, and to produce a language that a compiler already existed for. The plan was to use the transpiler to bootstrap itself from an existing language to the new language ghūl by re-writing its own source code in ghūl. I couldn't start with a transpiler written in ghūl, as no compiler would be able to compile it. Nor would there be any point in having the transpiler emit ghūl as again, no compiler would be able to compile this output. Once the transpiler was up and running, it could be modified to support ghūl input and output.
+The reason the initial transpiler translated L to L is that I needed it to be able to transpile itself, and to produce a language that a compiler already existed for. The plan was to use the transpiler to bootstrap itself from an existing language to the new language ghūl by re-writing its own source code in ghūl. I couldn't start with a transpiler written in ghūl, as there wouldn't be a compiler able to compile it. Nor would there be any point in having the transpiler emit ghūl as again, there wouldn't be a compiler able to compile this output. Once the transpiler was up and running, I could modify it to support ghūl input and output.
 
 ### ghūl to L transpiler written in L
 

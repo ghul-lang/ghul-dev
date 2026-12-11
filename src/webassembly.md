@@ -1,6 +1,6 @@
 # WebAssembly
 
-You can compile a ghūl program to WebAssembly as well as to .NET. The compiler writes a WasmGC module and a small JavaScript loader beside it. The program runs under [Node.js](https://nodejs.org) 22.19 or later on the 22 line, 24.15 or later on the 24 line, or 25 or later, or in a browser that supports WasmGC. Node 23 can't run it. The same source builds for the [native target](/native) as well.
+You can compile a ghūl program to WebAssembly as well as to .NET. The compiler writes a WasmGC module and a small JavaScript loader beside it. The program runs under [Node.js](https://nodejs.org) 22.19 or later on the 22 line, 24.15 or later on the 24 line, or 25 or later, or in a browser that supports WasmGC. Node 23 can't run it. You can build the same source for the [native target](/native) as well.
 
 ## installing
 
@@ -121,7 +121,7 @@ If a program calls a .NET API that the core library doesn't declare, the compile
 main.ghul: 11,23..11,34: error: member 'Environment' not found in 'System'
 ```
 
-The compiler reports something the WebAssembly target can't support at all, such as a pointer type or an `IL.`{:text} pragma, where it's written:
+If the WebAssembly target can't support something at all, such as a pointer type or an `IL.`{:text} pragma, the compiler reports it where it's written:
 
 ```text
 main.ghul: 20,15..20,22: error: pointer types not supported on the 'wasm' target
