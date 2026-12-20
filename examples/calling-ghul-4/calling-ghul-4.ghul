@@ -1,0 +1,5 @@
+use default
+
+@export()
+sum_of_squares(count: int) -> int =>
+    1::count |> map(n => n * n) |> sum()

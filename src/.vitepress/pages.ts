@@ -43,6 +43,7 @@ export const SECTIONS = [
       { text: 'WebAssembly', link: '/webassembly' },
       { text: 'native executables', link: '/native' },
       { text: 'calling C libraries', link: '/calling-c' },
+      { text: 'calling ghūl from C', link: '/calling-ghul-from-c' },
       { text: 'tooling', link: '/tooling' },
     ],
   },

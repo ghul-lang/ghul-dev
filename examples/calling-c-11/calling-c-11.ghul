@@ -1,0 +1,16 @@
+@@suppress("unsafe-pointer")
+
+use default
+
+@extern("libc", "qsort")
+sort(base: word, count: word, size: word, compare: (int ptr, int ptr) -> int)
+
+descending(a: int ptr, b: int ptr) -> int => b! <> a!
+
+let numbers = [42, 7, 19, 3, 25] |> ARRAY()
+
+let use pins = Ghul.Interop.PINNER()
+
+sort(pins.pin(numbers), 5w, 4w, descending)
+
+write_line(numbers |> join(", "))

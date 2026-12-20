@@ -55,6 +55,10 @@ jobs:
     - name: Compile and run every example
       run: dotnet ghul-test example-tests
 
+    # Some native examples build C of their own, and the image has no C compiler.
+    - name: Install a C compiler
+      run: apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev
+
     # The native examples are ghul-cli projects for the llvm target. The
     # pinned ghul-cli fetches the compiler, ghul-runtime and ghul-llvm they
     # need, and each is built and run here as a native executable. Only what

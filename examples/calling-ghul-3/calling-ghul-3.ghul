@@ -1,0 +1,44 @@
+use default
+
+class Average is
+    _sum: double
+    _count: int
+
+    // every average C has asked for, by the number it knows each one by
+    all: MAP[int, Average] static
+
+    init() static is
+        all = MAP[int, Average]()
+    si
+
+    init() is si
+
+    add(value: double) is
+        _sum = _sum + value
+        _count = _count + 1
+    si
+
+    value: double => _sum / double(_count)
+si
+
+@export()
+average_new() -> int is
+    let id = Average.all.count + 1
+    Average.all[id] = Average()
+
+    id
+si
+
+// returns 0, or -1 if average_new didn't return id
+@export()
+average_add(id: int, value: double) -> int is
+    try
+        Average.all[id].add(value)
+        return 0
+    catch e: Ghul.Exception
+        return -1
+    yrt
+si
+
+@export()
+average_value(id: int) -> double => Average.all[id].value

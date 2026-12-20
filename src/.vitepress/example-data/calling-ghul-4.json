@@ -1,0 +1,40 @@
+{
+  "name": "calling-ghul-4",
+  "snippet": false,
+  "wasm": false,
+  "native": true,
+  "code": "use default\n\n@export()\nsum_of_squares(count: int) -> int =>\n    1::count |> map(n => n * n) |> sum()",
+  "fullSource": "use default\n\n@export()\nsum_of_squares(count: int) -> int =>\n    1::count |> map(n => n * n) |> sum()\n",
+  "hiddenBefore": false,
+  "hiddenAfter": false,
+  "hiddenGapsAfterLine": [],
+  "output": "30\n",
+  "diagnostics": [],
+  "hovers": [
+    { "startLine": 4, "startColumn": 1, "endLine": 4, "endColumn": 14, "text": "sum_of_squares(count: int) -> int", "signature": "sum_of_squares(count: int) -> int", "kindLabel": "pure global function" },
+    { "startLine": 4, "startColumn": 16, "endLine": 4, "endColumn": 20, "text": "count: int", "signature": "count: int", "kindLabel": "local argument" },
+    { "startLine": 4, "startColumn": 23, "endLine": 4, "endColumn": 25, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
+    { "startLine": 4, "startColumn": 31, "endLine": 4, "endColumn": 33, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
+    { "startLine": 5, "startColumn": 21, "endLine": 5, "endColumn": 21, "text": "n: int", "signature": "n: int", "kindLabel": "local argument" },
+    { "startLine": 5, "startColumn": 36, "endLine": 5, "endColumn": 38, "text": "Ghul.Pipes.sum[int](source: int{}) -> int", "signature": "Ghul.Pipes.sum[int](source: int{}) -> int", "kindLabel": "pure global function" },
+    { "startLine": 5, "startColumn": 17, "endLine": 5, "endColumn": 19, "text": "Ghul.Pipes.map[int,int](\n    source: int{},\n    mapper: int.. -> int pure\n) -> int{}", "signature": "Ghul.Pipes.map[int,int](\n    source: int{},\n    mapper: int.. -> int pure\n) -> int{}", "kindLabel": "pure global function" },
+    { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 12, "text": "count: int", "signature": "count: int", "kindLabel": "local argument" },
+    { "startLine": 5, "startColumn": 26, "endLine": 5, "endColumn": 26, "text": "n: int", "signature": "n: int", "kindLabel": "local argument" },
+    { "startLine": 5, "startColumn": 30, "endLine": 5, "endColumn": 30, "text": "n: int", "signature": "n: int", "kindLabel": "local argument" },
+    { "startLine": 5, "startColumn": 28, "endLine": 5, "endColumn": 28, "text": "int.*(a: int, b: int) -> int", "signature": "int.*(a: int, b: int) -> int", "kindLabel": "innate function arithmetic.mul" }
+  ],
+  "inlayHints": [],
+  "semanticTokens": [
+    { "startLine": 4, "startColumn": 1, "endLine": 4, "endColumn": 14, "tokenType": "function" },
+    { "startLine": 4, "startColumn": 16, "endLine": 4, "endColumn": 20, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 4, "startColumn": 23, "endLine": 4, "endColumn": 25, "tokenType": "struct" },
+    { "startLine": 4, "startColumn": 31, "endLine": 4, "endColumn": 33, "tokenType": "struct" },
+    { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 12, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 5, "startColumn": 17, "endLine": 5, "endColumn": 19, "tokenType": "function" },
+    { "startLine": 5, "startColumn": 21, "endLine": 5, "endColumn": 21, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 5, "startColumn": 26, "endLine": 5, "endColumn": 26, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 5, "startColumn": 28, "endLine": 5, "endColumn": 28, "tokenType": "operator" },
+    { "startLine": 5, "startColumn": 30, "endLine": 5, "endColumn": 30, "tokenType": "variable", "modifiers": "readonly" },
+    { "startLine": 5, "startColumn": 36, "endLine": 5, "endColumn": 38, "tokenType": "function" }
+  ]
+}

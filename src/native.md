@@ -51,7 +51,9 @@ ghul repl --target llvm
 
 ## calling C
 
-To declare a C function, write `@extern("libc", "abs")`{:text} before a function without a body. The ghūl signature is the whole declaration, and the program is linked with the C function. You can link a native program statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) describes declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, and linking.
+To declare a C function, write `@extern("libc", "abs")`{:text} before a function without a body. The ghūl signature is the whole declaration, and the program is linked with the C function. You can link a native program statically against a C library built for musl, or dynamically against the system's shared libraries. [Calling C libraries](/calling-c) describes declaring C functions, strings, out-parameters, buffers, C structs, memory C keeps, callbacks, and linking.
+
+A C program can also call ghūl functions. [Calling ghūl from C](/calling-ghul-from-c) describes building a ghūl project as an object file that a C or C++ program links.
 
 ## debugging
 

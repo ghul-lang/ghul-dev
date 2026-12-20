@@ -1,0 +1,21 @@
+@@suppress("unsafe-pointer")
+
+use default
+use Ghul.Interop
+
+// writes the words of text in order into buffer, and returns the length of
+// the result, or -1 if buffer is too small
+@export()
+sort_words(text: byte ptr, buffer: byte ptr, size: uword) -> int is
+    let words = read_utf8(cast word(text))!.split([' '])
+    let sorted = Text.Encoding.utf8.get_bytes(words |> sort() |> join(" "))
+
+    if uword(sorted.count) >= size then
+        return -1
+    fi
+
+    copy_bytes(sorted, cast word(buffer))
+    (buffer + word(sorted.count))! = 0b
+
+    sorted.count
+si

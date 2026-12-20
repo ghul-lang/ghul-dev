@@ -32,6 +32,21 @@ test('a native example is not marked as running on WebAssembly', () => {
   }
 })
 
+// The calling-ghul-from-c page shows each example's C beside its ghūl, and some
+// of their manifests.
+test('the C and the manifests on the page are the ones the examples build', () => {
+  const page = readFileSync(new URL('../src/calling-ghul-from-c.md', import.meta.url), 'utf8')
+  const shown = language => [...page.matchAll(new RegExp('```' + language + '\\n([\\s\\S]*?)```', 'g'))].map(match => match[1])
+  const names = readdirSync(examples).filter(name => name.startsWith('calling-ghul-'))
+  const held = file => names.map(name => readFileSync(new URL(`${name}/${file}`, examples), 'utf8'))
+
+  assert.deepEqual(shown('c').sort(), held('main.c').sort())
+
+  for (const manifest of shown('json')) {
+    assert.ok(held('ghul-project.json').includes(manifest), manifest)
+  }
+})
+
 test('every native example is tested', () => {
   const tests = new URL('../native-example-tests/', import.meta.url)
 
