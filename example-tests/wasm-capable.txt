@@ -120,6 +120,9 @@ language-basics-36
 language-basics-37
 language-basics-5
 language-basics-identifiers
+language-basics-linked-list
+language-basics-priority-queue
+language-basics-queue
 language-basics-scalar-constructors
 object-oriented-programming-2
 optionals-narrowing

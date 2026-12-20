@@ -130,6 +130,22 @@ Write `E[,]` for a value that is only read, and `MATRIX_2[E]` (or `MATRIX_3[E]`)
 
 A .NET multidimensional array is a different type. You can't use a .NET member whose signature includes one, such as a method taking a C# `int[,]`, from ghūl.
 
+### queues, stacks and linked lists
+
+`Collections` has three more mutable collections for keeping elements in order, and you can use them on every target. A `QUEUE[T]` gives its elements back in the order you add them: `enqueue` adds one at the back, `dequeue` removes and returns the one at the front, and `peek` returns the front one without removing it. A `STACK[T]` gives them back in the opposite order, with `push`, `pop` and `peek`. `dequeue`, `pop` and `peek` throw an `InvalidOperationException` if the collection is empty, so check `count` first if the collection can be empty:
+
+<GhulExample name="language-basics-queue" />
+
+A `PriorityQueue[E, P]` gives back its elements in order of priority, lowest first. `enqueue` takes the element and its priority. Elements with equal priorities come out in no particular order. A `PriorityQueue` isn't a sequence, so you can't loop over it with `for` or pass it to a pipeline: read it one element at a time with `dequeue` until `count` is zero:
+
+<GhulExample name="language-basics-priority-queue" />
+
+A `LINKED_LIST[T]` adds and removes elements at either end without moving the others, with `add_first`, `add_last`, `remove_first` and `remove_last`. `remove(value)` removes the first element that is `=~` to `value` and returns whether it found one. Like a queue or a stack, a linked list is a sequence, so you can loop over it and pass it to a pipeline, but it doesn't have an indexer:
+
+<GhulExample name="language-basics-linked-list" />
+
+On .NET, these are the .NET types `Queue<T>`, `Stack<T>`, `PriorityQueue<TElement, TPriority>` and `LinkedList<T>`, so they also have the .NET members, such as a linked list's nodes. On WebAssembly and native targets, the runtime library implements them, with the members shown here.
+
 ### tuples
 Tuples in ghūl are lightweight, immutable data structures that can hold a fixed number of elements of different types. Tuple types use parentheses `(` `)`, with elements separated by commas. You construct tuple literals the same way, with `(` `)` and comma delimited elements. Tuples compare by structural equality: two tuples are equal when their corresponding elements are.
 

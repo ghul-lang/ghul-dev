@@ -1,0 +1,13 @@
+use IO.Std.write_line
+use Collections.PriorityQueue
+
+// >>>
+let jobs = PriorityQueue[string, int]()
+jobs.enqueue("write report", 3)
+jobs.enqueue("fix outage", 1)
+jobs.enqueue("answer email", 2)
+
+while jobs.count > 0 do
+    write_line(jobs.dequeue())
+od
+// <<<

@@ -92,6 +92,9 @@ Some commonly used namespace and type names are re-mapped in line with ghūl con
 | `System.Collections.Generic.Comparer`                | `Collections.ComparerBase`          |
 | `System.Collections.Generic.EqualityComparer`        | `Collections.EqualityComparerBase`  |
 | `System.Collections.Generic.Stack`                   | `Collections.STACK`                 |
+| `System.Collections.Generic.Queue`                   | `Collections.QUEUE`                 |
+| `System.Collections.Generic.PriorityQueue`           | `Collections.PriorityQueue`         |
+| `System.Collections.Generic.LinkedList`              | `Collections.LINKED_LIST`           |
 | `System.Threading.Tasks.Task`                        | `Concurrency.Future`                      |
 | `System.Threading.Tasks.Task<T>`                     | `Concurrency.Future[T]`                   |
 
