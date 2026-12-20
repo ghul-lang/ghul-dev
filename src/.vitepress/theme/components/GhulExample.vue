@@ -271,8 +271,10 @@ function record(action) {
 // How the run ended, one event per run, named by outcome rather than by example:
 // which example was run is already the run event's business, and a path per
 // example per outcome would multiply the two for nothing.
+// `notStarted` says why the browser could not start the program, in the
+// playground's own fixed words.
 function recordResult(state, detail) {
-  if (state === 'done') countEvent(`mini-ide-result/docs-code-example/${detail?.threw ? 'threw' : 'ok'}`, 'mini-ide-result')
+  if (state === 'done') countEvent(`mini-ide-result/docs-code-example/${detail?.notStarted ? `not-started/${detail.notStarted}` : detail?.threw ? 'threw' : 'ok'}`, 'mini-ide-result')
   else if (state === 'failed') countEvent(`mini-ide-result/docs-code-example/${detail?.timedOut ? 'timeout' : detail?.tooBig ? 'too-big' : 'compile-error'}`, 'mini-ide-result')
   else if (state === 'error') countEvent('mini-ide-result/docs-code-example/error', 'mini-ide-result')
 }
