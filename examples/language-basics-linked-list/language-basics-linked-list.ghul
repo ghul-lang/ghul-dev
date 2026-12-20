@@ -1,0 +1,15 @@
+use IO.Std.write_line
+use Collections.LINKED_LIST
+
+// >>>
+let route = LINKED_LIST(["b", "c"])
+route.add_first("a")
+route.add_last("d")
+route.remove("c")
+
+write_line("{route} {route.count} {route.contains("b")}")
+
+route.remove_first()
+route.remove_last()
+write_line("{route}")
+// <<<

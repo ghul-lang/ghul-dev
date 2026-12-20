@@ -1,0 +1,19 @@
+use IO.Std.write_line
+use Collections.QUEUE
+use Collections.STACK
+
+// >>>
+let waiting = QUEUE[string]()
+waiting.enqueue("alice")
+waiting.enqueue("bob")
+waiting.enqueue("carol")
+
+write_line("next: {waiting.peek()}")
+write_line("served: {waiting.dequeue()}, {waiting.count} still waiting")
+
+let undo = STACK[string]()
+undo.push("type")
+undo.push("delete")
+
+write_line("undo: {undo.pop()}, then {undo.peek()}")
+// <<<
