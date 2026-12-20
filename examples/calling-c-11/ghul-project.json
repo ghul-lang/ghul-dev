@@ -1,0 +1,8 @@
+{
+    "name": "calling-c-11",
+    "kind": "program",
+    "requires": { "compiler": ">=96.11.0" },
+    "targets": ["llvm"],
+    "sources": ["calling-c-11.ghul"],
+    "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } }
+}

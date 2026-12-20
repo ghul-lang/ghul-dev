@@ -8,7 +8,7 @@ A [native](/native) ghūl program can call a C function directly. To declare the
 The compiler doesn't read C headers, so it can't check that a declaration matches the C function it refers to. A wrong parameter type, a buffer shorter than the length passed with it, or a pointer used after the memory it points to is released is undefined behavior, as it is in C. The program can crash, or carry on with corrupted memory.
 :::
 
-Everything on this page works on the native target only. Each example here was built and run as a native executable, and the output shown is what it printed.
+The examples here are for the native target. Each one was built and run as a native executable, and the output shown is what it printed. You can also use `@extern` on .NET, which loads the library as it does for `DllImport`. The compiler's documentation lists [what differs between the targets](https://github.com/ghul-lang/ghul/blob/main/docs/targets.md#foreign-functions).
 
 ## declaring a C function
 
@@ -63,6 +63,30 @@ Write `@layout("c")` before a struct to lay out its fields as C lays out a struc
 <GhulExample name="calling-c-7" />
 
 The reads are unchecked: an address that isn't readable, or memory that doesn't hold what is read, is undefined behavior. `Ghul.Interop.elements` returns the address of an array's first element, which is valid while the array is kept alive.
+
+## pointers
+
+You can also declare a C pointer as a pointer type, such as `int ptr`. `p!` is the value at the address, and `p! = v` writes it. `p + n` is a pointer `n` elements further on, and `n` must be a `word`. `p - q` is the number of elements between two pointers:
+
+<GhulExample name="calling-c-12" />
+
+The compiler reports a warning, `unsafe-pointer`, for each read or write through a pointer, and for each cast that makes one. `@@suppress("unsafe-pointer")` at the top of the file turns the warning off.
+
+`cast (int) -> int(address)` makes a function value from the address of a C function. The type must match the C function, because the compiler can't check it.
+
+`dlsym` finds a function in the libraries a running program has loaded, so this example is [linked dynamically](#linking-against-a-system-library).
+
+## callbacks
+
+If a C function takes a pointer to a function, declare that parameter with a function type, and pass the name of a ghūl function. `qsort` calls `descending` to compare two elements of the array:
+
+<GhulExample name="calling-c-11" />
+
+The parameters and the result of the function must be numbers, `word`s or pointers. Pass a global function or a static method by its name. The compiler reports an error for a function literal, an instance method, or a function value in a variable. If the C function takes an argument to hand back to the callback, use it to pass what the callback needs.
+
+C can keep the pointer and call the function later, on any thread. An exception can't pass through C code, so if one leaves the callback, the program reports it and ends with exit status 134.
+
+To have a C program call ghūl, rather than ghūl call C, see [calling ghūl from C](/calling-ghul-from-c).
 
 ## memory C keeps
 
@@ -130,4 +154,4 @@ To link a C library statically, so that the program runs on any Linux, build the
 
 ## what doesn't cross
 
-The compiler reports an error for a parameter that is a class, a tuple, an array of anything but `ubyte`, a function value, or a struct passed by value. C code can't call back into ghūl yet, so you can't call an API that takes a callback, such as `qsort`.
+The compiler reports an error for a parameter that is a class, a tuple, an array of anything but `ubyte`, or a struct passed by value.

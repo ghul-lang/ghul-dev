@@ -12,6 +12,8 @@ You normally install the compiler as a *local* .NET tool, pinned per project in 
 
 `ghul build`{:sh} and `ghul run`{:sh} build and run a `ghul-project.json`{:text} project for any of the targets listed in its manifest; [getting started](/getting-started#with-the-ghul-command) and the [ghul-cli README](https://github.com/ghul-lang/ghul-cli#projects) describe the manifest.
 
+To run other programs when you build a project, such as a C compiler, list them in the manifest as [build commands](#build-commands).
+
 A `.ghulproj`{:text} project is a normal .NET SDK project, so you can use all the standard `dotnet`{:text} commands:
 
 ```sh
@@ -22,6 +24,21 @@ dotnet test    # run a test project
 ```
 
 As with a C# project, you can reference NuGet packages from a `.ghulproj`{:text} project, build it as a library or an executable, and pack and publish it.
+
+### build commands
+
+A `ghul-project.json`{:text} manifest can list commands to run before and after the project is built:
+
+```json
+"pre-build": [["cc", "-c", "query.c"]],
+"post-build": [["cp", "out/llvm/greeter", "dist/greeter"]]
+```
+
+Each command is a list of a program and its arguments. `ghul build`{:sh}, `ghul run`{:sh} and `ghul test`{:sh} run the `pre-build` commands first, so a command can write one of the project's source files. They run the `post-build` commands after the build succeeds. If a command fails, the build stops.
+
+Commands run in the project's directory. `ghul`{:sh} starts each program directly, without a shell, so you can't use pipes, wildcards or variables in a command. To use those, write a script and name it as the program.
+
+`ghul`{:sh} prints each command before running it, and runs only the commands of the project you are building, not those of the libraries it depends on. Read the commands in a project you didn't write before you build it.
 
 ## running a script
 

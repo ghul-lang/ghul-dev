@@ -14,3 +14,7 @@ native-example-tests/*/out/
 # test-run artifacts left beside an example test
 example-tests/**/compiler.trim
 native-example-tests/**/warn.sort
+
+# C compiled by a native example's build commands
+examples/*/*.o
+native-example-tests/*/*.o

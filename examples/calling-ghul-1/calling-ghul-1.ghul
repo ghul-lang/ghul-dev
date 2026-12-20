@@ -1,0 +1,9 @@
+use default
+
+@export()
+sum_of_squares(count: int) -> int =>
+    1::count |> map(n => n * n) |> sum()
+
+@export("is_prime")
+check(n: int) -> int =>
+    if n > 1 /\ 2::int(sqrt(n)) |> all(d => n % d != 0) then 1 else 0 fi

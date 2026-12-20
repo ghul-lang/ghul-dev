@@ -1,0 +1,29 @@
+@@suppress("unsafe-pointer")
+
+use default
+
+@extern("libc", "malloc")
+allocate(size: word) -> int ptr
+
+@extern("libc", "free")
+release(address: int ptr)
+
+@extern("libc", "dlsym")
+find_symbol(library: word, name: string) -> word
+
+let numbers = allocate(12w)
+
+for i in 0..3 do
+    (numbers + word(i))! = i * 10
+od
+
+let last = numbers + 2w
+
+write_line("last {last!}, {last - numbers} after the first")
+
+release(numbers)
+
+// a function value from the address of C's abs
+let absolute = cast (int) -> int(find_symbol(0w, "abs"))
+
+write_line("absolute {absolute(-42)}")
