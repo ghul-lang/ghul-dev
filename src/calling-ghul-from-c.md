@@ -45,11 +45,14 @@ An object project has the kind `object` in its manifest, `ghul-project.json`{:te
     "targets": ["llvm"],
     "sources": ["calling-ghul-1.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } },
-    "post-build": [["cc", "-Iout/llvm", "main.c", "out/llvm/calling-ghul-1.o", "-lm", "-o", "out/llvm/calling-ghul-1"]]
+    "post-build": [["cc", "-Iout/llvm", "main.c", "out/llvm/calling-ghul-1.o", "-lm", "-o", "out/llvm/calling-ghul-1"]],
+    "runs": "out/llvm/calling-ghul-1"
 }
 ```
 
-The `post-build` command links the C program each time you build the project, so you don't need to run `cc`{:sh} yourself. [Build commands](/tooling#build-commands) describes `pre-build` and `post-build`. Leave `post-build` out if you build the C program in another way, such as with `make`{:sh}.
+The `post-build` command links the C program each time you build the project, so you don't need to run `cc`{:sh} yourself. [Build commands](/tooling#build-commands) describes `pre-build` and `post-build`. `runs` names the program that the command links, so that `ghul run`{:sh} and `ghul test`{:sh} run it. If `post-build` doesn't write that program, the build fails.
+
+If you build the C program in another way, such as with `make`{:sh}, leave out `post-build` and `runs`. `ghul run`{:sh} then reports an error, because it can't run an object.
 
 An object project doesn't have an entry point, so the compiler reports an error for top-level statements or a function named `entry`.
 
