@@ -40,6 +40,8 @@ Commands run in the project's directory. `ghul`{:sh} starts each program directl
 
 `ghul`{:sh} prints each command before running it, and runs only the commands of the project you are building, not those of the libraries it depends on. Read the commands in a project you didn't write before you build it.
 
+If a project builds an [object file for a C program](/calling-ghul-from-c), name the program that its `post-build` commands link in `runs`, as `"runs": "out/llvm/query"`{:text}. `ghul run`{:sh} and `ghul test`{:sh} then run that program.
+
 ## running a script
 
 The `ghul`{:sh} command runs a single `.ghul`{:text} file without a project file, including as an executable with a `#!`{:text} line on Linux. See [scripts, the REPL and notebooks](/scripts-and-repl#running-a-script).
