@@ -262,7 +262,7 @@ export default defineConfig({
     // events.ts sends it what it sends GoatCounter, under the same rules, and
     // it keeps nothing on the device. The id is the site it reports to.
     ['script', {
-      id: 'umami',
+      id: 'umami-script',
       defer: '',
       src: 'https://ghul.dev/umami/script.js',
       'data-website-id': '1fa964e5-1534-422e-82a7-0e2bbc33939c',

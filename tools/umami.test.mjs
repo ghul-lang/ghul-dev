@@ -24,7 +24,7 @@ function page({ loaded }) {
   const tracked = []
   const win = loaded ? { umami: { track: (...args) => tracked.push(args) } } : {}
   const script = { addEventListener: (type, fn) => { listeners[type] = fn } }
-  const doc = { getElementById: id => (id === 'umami' ? script : null) }
+  const doc = { getElementById: id => (id === 'umami-script' ? script : null) }
 
   return { win, doc, tracked, listeners }
 }

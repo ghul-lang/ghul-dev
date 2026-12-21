@@ -17,7 +17,7 @@ const FIELDS = {
   'mini-ide-target': ['host', 'target'],
   'mini-ide-analyser': ['host', 'state'],
   'mini-ide-error': ['host', 'class', 'detail'],
-  'mini-ide-time': ['band'],
+  'mini-ide-time': ['host', 'band'],
   'repl-open': [],
   'repl-cell': ['outcome'],
   'repl-cells-in-session': ['band'],
@@ -88,7 +88,9 @@ export function umamiSender(win, doc, limit = 20) {
       return
     }
 
-    const script = doc.getElementById('umami')
+    // Not id="umami": an element with that id is window.umami, and the
+    // tracker would take it for an instance of itself already loaded.
+    const script = doc.getElementById('umami-script')
 
     if (!script) return
 
