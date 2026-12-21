@@ -13,7 +13,7 @@ Programs built for the WebAssembly and native targets use ghūl's own library, [
 - the whole of reflection: the other targets support a subset if you build with `--rtti`{:sh}
 - the `IL.`{:text} pragmas and pointer types, which the compiler rejects on the other targets
 - `DllImport`{:text}: on the other targets, use `@extern`{:text}. You can pass a pointer through `@extern`{:text} only on .NET, and a `ref` argument only on .NET and native
-- the REPL's .NET session and the Jupyter kernel, which load each submission into the running process. `ghul repl --target llvm`{:sh} is the [native REPL](/native#the-repl)
+- the REPL's .NET session and the Jupyter kernel, which load each cell into the running process. `ghul repl --target llvm`{:sh} is the [native REPL](/native#the-repl)
 
 The [WebAssembly](/webassembly#differences-from-net) and [native](/native#differences-from-net) pages describe how each target differs from .NET.
 

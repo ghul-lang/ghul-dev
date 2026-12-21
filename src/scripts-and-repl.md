@@ -6,10 +6,9 @@ A session at a terminal:
 
 ```plaintext
 $ ghul repl
-ghūl repl. :help for commands.
-1> let names = ["ada", "grace", "barbara"]
- | names |> map(n => n.length)
-[3, 5, 7]
+ghūl repl; :help for commands
+1> ["ada", "grace", "barbara"] |> map(n => n.length)
+int{}: [3, 5, 7]
 ```
 
 ## installing
@@ -40,8 +39,8 @@ You can run scripts and build projects with either install. To use the .NET REPL
 
 ```plaintext
 $ ghul version
-ghul 9.2.0
-ghul.compiler 66.11.0
+ghul 12.1.0
+ghul.compiler 97.4.0
 ```
 
 `dotnet tool update -g ghul.cli`{:sh} updates a `ghul`{:sh} installed as a .NET tool.
@@ -87,46 +86,63 @@ your shell is /bin/bash
 
 ## the REPL
 
-`ghul repl`{:sh} starts an interactive session. Each submission is compiled and run as soon as it is complete, and what it defines stays available to every later one. You can run the same sessions in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/). The prompt shows the number the next submission will take, and a line that doesn't end the submission is followed by a `|`{:text} prompt.
+`ghul repl`{:sh} starts an interactive session. You type a cell, the session compiles and runs it, and everything the cell defines stays available to the cells after it. If you installed `ghul`{:sh} with the install script on Linux x64 or arm64, the session compiles each cell to native code. If you installed `ghul`{:sh} as a .NET tool, it runs the cells on .NET. `ghul repl --target llvm`{:sh} and `ghul repl --target dotnet`{:sh} choose the session. You can also run a session in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/).
 
-A line that finishes an expression or a call ends the submission and shows its value. A line that finishes a `let`, an assignment or a definition doesn't, since those set something up for what follows: the `|`{:text} prompt stays, and the next line joins the same submission. So you can type a definition and its first use as one submission, and you end a definition typed on its own with a blank line:
+The REPL as described here needs `ghul`{:sh} 12.1.0 and `ghul.compiler`{:text} 97.3.0 or later. `ghul update`{:sh} installs both.
+
+### submitting a cell
+
+The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type:
 
 ```plaintext
-1> let names = ["ada", "grace", "barbara"]
- | names |> map(n => n.length)
-[3, 5, 7]
+1> ["ada", "grace", "barbara"] |> map(n => n.length)
+int{}: [3, 5, 7]
+```
+
+A definition, `if`, `case`, loop or `try` written over several lines keeps the cell open after it closes, and a `|`{:text} prompt follows. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
+
+```plaintext
 2> greet(name: string) -> string =>
  |     "hello, {name}"
  |
-3> names |> map(greet)
-["hello, ada", "hello, grace", "hello, barbara"]
-```
-
-An `if`, `case`, loop or `try` written over several lines doesn't end the submission at its closing keyword. Nor does a line that leaves something open, such as an open bracket or a block without a closing keyword. A blank line ends the submission where it stands and doesn't show a value. A line holding only `.`{:text} ends it and shows the value it ends on:
-
-```plaintext
-4> if names.count > 2 then
+3> greet("ada")
+string: hello, ada
+4> if 3 > 2 then
  |     "several"
  | else
  |     "few"
  | fi
  | .
-several
+string: several
 ```
 
-A line ending in a `\`{:text} on its own keeps the submission open whatever it holds, and the `\`{:text} is dropped. Alt-Enter ends the submission from any line and shows its value.
+A line that leaves something open, such as an open bracket or a block without its closing keyword, also keeps the cell open. A line ending in a `\`{:text} on its own keeps the cell open whatever it holds, and the session drops the `\`{:text}. Alt-Enter submits the cell from any line and shows its value. `:types off`{:text} shows values without their types, and `:types on`{:text} shows them again.
 
-Defining a name again replaces it for later submissions, and the new definition can read the value it replaces:
+The compiler's default imports (`use default`) are in force in every cell, and a `use` you type stays in force for the rest of the session. `ghul repl --no-default-use`{:sh} leaves the default imports out.
+
+### redefining a name
+
+A new definition of a name replaces it for the cells that follow, and can read the value it replaces. A function that takes other arguments adds an overload instead, and the earlier function stays:
 
 ```plaintext
-9> let limit = 4
+5> describe(n: int) -> string =>
+ |     "the number {n}"
  |
-10> let limit = limit * 10
-  | limit
-40
+6> describe(s: string) -> string =>
+ |     "the text {s}"
+ |
+7> describe(3)
+string: the number 3
+8> describe("abc")
+string: the text abc
+9> describe(n: int) -> string =>
+ |     "number {n}"
+ |
+10> describe(3)
+string: number 3
 ```
 
-You define types the same way, and the REPL reports a mistake with the line it points at:
+You define types the same way, and the session reports a mistake with the line it points at:
 
 ```plaintext
 11> union Shape is
@@ -141,24 +157,75 @@ You define types the same way, and the REPL reports a mistake with the line it p
   |     esac
   |
 13> [Shape.CIRCLE(1.0), Shape.RECT(3.0, 4.0)] |> map(area)
-[3.14159, 12]
+double{}: [3.14159, 12]
 14> area(Shape.SQUARE(2.0))
-cell-14: 1,12..1,18: error: member 'SQUARE' not found in 'Shape'
+cell-14: 1,12..1,18: error: [member-not-found] member 'SQUARE' not found in 'Shape'
  1 | area(Shape.SQUARE(2.0))
    |            ^^^^^^
 ```
 
-The compiler's default imports (`use default`) are in force in every submission, and a `use` you type stays in force for the rest of the session. `ghul repl --no-default-use`{:sh} leaves the default imports out.
+A cell that doesn't compile still takes a number, and it doesn't change the session.
+
+### cells as a notebook
+
+The session keeps every cell you submit, numbered, like a notebook. When you run a cell again or edit it, it keeps its number. `:cells`{:text} lists the cells, each with how it last ended, and `:cells 3`{:text} shows the whole of cell 3.
+
+`:edit 3`{:text} puts the text of cell 3 at the prompt for you to change. When you submit it, it replaces cell 3 and runs on the session as it is, and the cells after it aren't run again. `:run 3`{:text} runs cell 3 again as it now stands. `:run 3..`{:text} runs cell 3, then every later cell whose last run went to the end, and stops at the first cell that doesn't. Use it after you change something that later cells used:
+
+```plaintext
+1> let rate = 2; rate
+int: 2
+2> rate * 10
+int: 20
+3> :edit 1
+1> let rate = 3; rate
+int: 3
+3> :run 2..
+2> rate * 10
+int: 30
+3> :cells
+1  ok          let rate = 3; rate  (edited)
+2  ok          rate * 10
+```
+
+`:save FILE`{:text} writes every cell, as it now stands, to a file, and `:load FILE`{:text} submits the cells in a file in order, each as a new cell.
+
+### an earlier cell's value
+
+When a cell ends on a value, later cells can use the value as `` `N ``. N is the number of the cell:
+
+```plaintext
+3> `2 + 1
+int: 31
+```
+
+`` `N `` is the value cell N ended on the last time it ran, so after `:edit`{:text}, `:run`{:text} or `:replay`{:text} it's the value from that run. A cell that ends on a statement doesn't have a value, so `` `N `` isn't defined for it. If you define `` `N `` yourself, the session uses your definition. The session holds each value until you use `:reset`{:text}, as it holds the variables a cell defines.
+
+### going back, in the native session
+
+The native session keeps its state after each of the last 20 cells, and can go back to one of them:
+
+- When a cell crashes, the session tells you, goes back to how it was before that cell, and carries on with everything the earlier cells defined.
+- Ctrl-C while a cell is running ends the cell and goes back to how it was before the cell ran, so the session doesn't keep anything the interrupted cell did.
+- `:replay 3`{:text} goes back to how the session was before cell 3, then runs cell 3 and the later cells as `:run 3..`{:text} does. If the session doesn't have the state from before cell 3, it goes back to the latest state it has from before that cell and names the cells that run again first.
+
+A cell that calls `exit` ends the session with the status it gave, as it would end a program.
+
+The session can't keep its state while a thread that a cell started is still running. After such a cell it tells you, for example `a thread is still running after cell 7, so until it ends the session can only go back to how it was before cell 7`{:text}. `Net` and `Process` start a thread the first time a cell uses them, and that thread doesn't end, so the session can't go back past that cell.
+
+Going back doesn't undo what a cell did to a file: the file stays as the later cells left it. If a cell that runs again writes to a file the session still has open, it writes after what is already there. If you open a file, write it and close it in one cell, running that cell again writes the file afresh.
+
+The .NET session doesn't keep earlier states, so `:replay`{:text} is for the native session only. Ctrl-C in the .NET session brings the prompt back and keeps everything the session has defined, including the definitions of the interrupted cell. .NET can't stop a running thread from outside, so the interrupted cell can go on running in the background until it finishes or the session ends.
 
 ### editing
 
-At a terminal you edit the whole submission in place, however many lines it has. Enter on the last line ends the submission or waits for more as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines. Pressing Up or Down past the first or last line brings back earlier submissions, including those of earlier sessions. The REPL indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
+At a terminal you edit the whole cell in place, however many lines it has. Enter on the last line submits the cell or waits for more, as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines, and past the first or last line they bring back earlier cells, including those of earlier sessions. The session indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
 
-Tab completes the name being typed from everything the session has defined; if more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what was typed. Shift-Tab shows what the name at the cursor is. Home and End, or Ctrl-A and Ctrl-E, go to either end of a line; Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word; Ctrl-U and Ctrl-K delete to either end of the line and Ctrl-W the word before the cursor; Ctrl-L clears the screen.
+Tab completes the name being typed from everything the session has defined. If more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what you typed. Shift-Tab shows what the name at the cursor is. Home and End, or Ctrl-A and Ctrl-E, go to either end of a line. Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word. Ctrl-U and Ctrl-K delete to either end of the line, and Ctrl-W deletes the word before the cursor. Ctrl-L clears the screen.
 
-Ctrl-C while a submission is running interrupts it and brings the prompt back with the session intact. At the prompt, Ctrl-C sets aside what you have typed: it stays on the screen marked `^C`{:text}, a new prompt with the same number takes its place, and Up brings it back from history. Ctrl-D in an empty submission exits the REPL.
+At the prompt, Ctrl-C sets aside what you have typed: it stays on the screen marked `^C`{:text}, a new prompt with the same number takes its place, and Up brings it back from history. Ctrl-D in an empty cell exits the REPL.
 
-What you type is colored as you type it, in the same colors as the examples on this site, and so is the line an error points at. Choose the colors with `ghul repl --theme dark`{:sh}, `--theme light`{:sh} or `--theme none`{:sh}, or set `NO_COLOR`{:text} to turn them off.
+The session colors what you type as you type it, in the same colors as the examples on this site, and colors the line an error points at. Choose the colors with `ghul repl --theme dark`{:sh}, `--theme light`{:sh} or `--theme none`{:sh}, or set `NO_COLOR`{:text} to turn them off.
 
 ### commands
 
@@ -166,97 +233,59 @@ A line starting with `:`{:text} is a command:
 
 | command | what it does |
 | --- | --- |
-| `:cells`{:text} | lists the submissions so far, each with how it ended |
-| `:cells 3`{:text} | shows the whole of submission 3 |
-| `:rerun 3`{:text} | submits submission 3 again, as a new submission |
-| `:rerun 3..`{:text} | submits 3 again, then every later one that ran to the end |
-| `:edit 3`{:text} | brings back submission 3 to change and submit as a new one |
+| `:cells`{:text} | lists the cells, each with how it last ended |
+| `:cells 3`{:text} | shows the whole of cell 3 |
+| `:run 3`{:text} | runs cell 3 again, as it now stands |
+| `:run 3..`{:text} | runs cell 3, then every later cell that ran to the end |
+| `:edit 3`{:text} | changes the text of cell 3, then runs it |
+| `:replay 3`{:text} | goes back to before cell 3, then runs it and the later cells (native session) |
 | `:type EXPRESSION`{:text} | shows the type of an expression without running it |
+| `:types off`{:text}, `:types on`{:text} | shows values without or with their types |
 | `:complete TEXT`{:text} | lists what could follow some text |
 | `:hover TEXT`{:text} | shows what the end of some text refers to |
-| `:ref FILE`{:text} | references an assembly in every later submission |
-| `:nuget PACKAGE [VERSION]`{:text} | references a NuGet package and what it depends on, the latest stable release without a version |
-| `:save FILE`{:text} | writes the submissions that ran to the end to a file |
-| `:load FILE`{:text} | submits each part of a file `:save` wrote, in order |
-| `:reset`{:text} | starts a fresh session |
+| `:ref FILE`{:text} | references an assembly in every later cell (.NET session) |
+| `:nuget PACKAGE [VERSION]`{:text} | references a NuGet package and what it depends on, the latest stable release without a version (.NET session) |
+| `:save FILE`{:text} | writes every cell to a file |
+| `:load FILE`{:text} | submits each cell in a file, in order |
+| `:reset`{:text} | starts a new session |
 | `:help`{:text} | lists the commands and keys |
 | `:quit`{:text} | exits the REPL |
-
-`:rerun 3..`{:text} brings a session up to date after a change to something an earlier submission used. Here `names` is defined again, and every submission from 3 on runs again with it, including the new definition itself:
-
-```plaintext
-5> :cells
-1  ok          let names = ["ada", "grace", "barbara"]  (2 lines)
-2  ok          greet(name: string) -> string =>  (2 lines)
-3  ok          names |> map(greet)
-4  ok          if names.count > 2 then  (5 lines)
-5> let names = ["alan", "edsger"]
- |
-6> :rerun 3..
-6> names |> map(greet)
-["hello, alan", "hello, edsger"]
-7> if names.count > 2 then
- |     "several"
- | else
- |     "few"
- | fi
-few
-8> let names = ["alan", "edsger"]
-```
-
-It stops at the first submission that no longer runs to the end.
 
 Call a C# extension method as the static method it is, through its class, and pass `_` for an optional argument to use its default:
 
 ```plaintext
 1> :nuget Humanizer.Core 2.14.1
-restoring Humanizer.Core...
+restoring Humanizer.Core
 referenced Humanizer
 1> Humanizer.NumberToWordsExtension.to_words(1234, _)
-one thousand two hundred and thirty-four
+string: one thousand two hundred and thirty-four
 ```
 
 ### how a session differs from a file
 
-Each submission is compiled as a small library of its own. Compiler messages refer to the third submission as `cell-3`{:text}, and code can refer to what it defined as `cell3`, as in `cell3.x`.
+The session compiles each cell as a small library of its own. Compiler messages refer to the third cell as `cell-3`{:text}.
 
-Defining something again replaces it for later submissions rather than editing what has already run: code compiled earlier keeps what it was compiled against. A `partial` or `impl` block in a later submission defines the type again, so a function taking the earlier type still takes that one, and the REPL reports this:
+A new definition replaces a name for later cells rather than changing what has already run: code compiled earlier keeps what it was compiled against. A `partial` or `impl` block in a later cell defines the type again, so a function that takes the earlier type still takes that one until you define the function again.
 
-```plaintext
-15> trait Named is
-  |     name() -> string
-  | si
-  |
-16> impl Named for Shape is
-  |     name() -> string =>
-  |         if isa Shape.CIRCLE(self) then "circle" else "rectangle" fi
-  | si
-  |
-ghul: area still takes the earlier Shape; redefine it to use the new one
-17> Shape.CIRCLE(1.0).name()
-circle
-```
+A later cell can extend a class or trait that an earlier cell defined, since each cell is another assembly. The compiler still treats the hierarchy as closed, so a `case` that covers every subclass doesn't need an `else`. If a later cell adds a subclass, code compiled before it raises an exception when it gets a value of the new type, rather than treating it as one of the types it was compiled against.
 
-A later submission can extend a class or trait defined in a session, since that submission is another assembly. The compiler still treats the hierarchy as closed, so a `case` that covers every subclass doesn't need an `else`. If a later submission adds a subclass, code compiled before it raises an exception when it gets a value of the new type, rather than treating it as one of the types it was compiled against.
+A cell's top-level statements can't `await`, because the session runs each cell and shows its value before it reads the next one. Inside a cell, `Concurrency.run(() => ...)` runs asynchronous code until it completes and returns its result.
 
-A submission's top-level statements can't `await`, because the session runs each submission and shows its value before it reads the next one. Inside a submission, `Concurrency.run(() => ...)` runs asynchronous code until it completes and returns its result.
-
-A name that begins with `_` is visible to later submissions, as it is to the rest of a file:
+A name that begins with `_` is visible to later cells, as it is to the rest of a file:
 
 ```plaintext
-18> let _hidden = 42
+15> _helper() -> int =>
+  |     42
   |
-19> _hidden + 1
-43
+16> _helper() + 1
+int: 43
 ```
 
-.NET cannot stop a running thread from outside, so an interrupted submission is abandoned rather than ended: it keeps its definitions, and can go on running in the background until it finishes or the session ends.
-
-`ghul repl --no-server`{:sh} starts the compiler for each submission instead of keeping one running, which takes about a second a submission rather than tens of milliseconds.
+`ghul repl --no-server`{:sh} starts a new compiler for each cell in the .NET session instead of keeping one running. Starting it each time takes about a second a cell, rather than tens of milliseconds.
 
 ## notebooks
 
-`ghul jupyter install`{:sh} installs a [Jupyter](https://jupyter.org) kernel for ghūl, so you can run ghūl in a notebook. Each notebook cell is a submission to the same kind of session the REPL runs:
+`ghul jupyter install`{:sh} installs a [Jupyter](https://jupyter.org) kernel for ghūl, so you can run ghūl in a notebook. Each notebook cell is a cell of the same kind of session the REPL runs:
 
 ```sh
 ghul jupyter install
@@ -268,6 +297,8 @@ To use it in VS Code, install the Jupyter extension, then reload the window (**D
 
 A cell's value shows as text, with an image beside it if the value has one, such as a ghul.raster image. [`display` and `update_display`](/runtime-library#displaying-values) show values the same way while a cell runs. A line of output written as `<<image path>>` shows that PNG, JPEG or GIF file. The .NET kernel shows a sequence of tuples as a table, and the native kernel shows it as text.
 
-The notebook's stop button interrupts a running cell, as Ctrl-C does in the REPL. Hover is not available in a notebook cell.
+A later cell can use the value a cell ended on as `` `N ``, where N is the execution count the notebook shows beside it, as in `Out[N]`.
+
+The notebook's stop button interrupts a running cell, as Ctrl-C does in the REPL: the native kernel goes back to how it was before the cell, and the .NET kernel keeps what the cell defined. Hover isn't available in a notebook cell.
 
 The kernel compiles cells with the compiler `ghul`{:sh} installs, and installs one the first time it needs it.

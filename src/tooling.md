@@ -48,7 +48,7 @@ The `ghul`{:sh} command runs a single `.ghul`{:text} file without a project file
 
 ## the REPL
 
-`ghul repl`{:sh} starts an interactive session that compiles and runs each submission as you type it. See [the REPL](/scripts-and-repl#the-repl).
+`ghul repl`{:sh} starts an interactive session that compiles and runs each cell as you type it. See [the REPL](/scripts-and-repl#the-repl).
 
 ## notebooks
 
