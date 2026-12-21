@@ -11,6 +11,7 @@
 
 import { pageTimer } from './time-on-page.js'
 import { reachTracker, partOf, isInSite } from './reach.js'
+import { umamiSender } from './umami.js'
 
 // Three ways to not be counted. Two are the reader's rather than ours.
 //
@@ -98,8 +99,29 @@ function hold(path: string, title: string) {
   script.addEventListener('error', () => settle(false), { once: true })
 }
 
+// The Umami trial's counter gets everything GoatCounter gets, and nothing
+// else: see umami.js.
+let umami: ((entry: { path: string, event?: boolean }) => void) | null = null
+
+function toUmami(entry: { path: string, event?: boolean }) {
+  umami ??= umamiSender(window, document)
+  umami(entry)
+}
+
+// A pageview for the Umami trial's counter. GoatCounter counts the first view
+// of a page load by itself and each later one when theme/index.ts tells it to;
+// Umami's script is told to count nothing by itself, so that its views follow
+// the same rules as everything else here.
+export function countPageview(path: string) {
+  if (suppressed()) return
+
+  toUmami({ path })
+}
+
 export function countEvent(path: string, title = path) {
   if (suppressed()) return
+
+  toUmami({ path, event: true })
 
   if ((window as any).goatcounter?.count) {
     send(path, title)
@@ -113,7 +135,13 @@ export function countEvent(path: string, title = path) {
 // abandons those. sendBeacon is the one request a browser promises to finish,
 // and the counter accepts a POST to its endpoint for exactly this.
 function beacon(path: string, title: string) {
-  if (suppressed() || !navigator.sendBeacon) return
+  if (suppressed()) return
+
+  // Umami's script sends with a keepalive fetch, which a browser also
+  // finishes after the page has gone.
+  toUmami({ path, event: true })
+
+  if (!navigator.sendBeacon) return
 
   const endpoint = document.querySelector<HTMLElement>('script[data-goatcounter]')?.dataset.goatcounter
 

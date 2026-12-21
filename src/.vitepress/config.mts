@@ -257,6 +257,19 @@ export default defineConfig({
     // automated, matching events.ts, which sends such a browser nothing.
     ['script', {}, 'if (typeof navigator !== "undefined" && navigator.webdriver) window.goatcounter = { no_onload: true }'],
     ['script', { 'data-goatcounter': 'https://ghul.dev/stats/count', async: '', src: 'https://ghul.dev/stats/count.js' }],
+    // The Umami trial's counter, proxied at /umami/ (ghul-playground's
+    // deploy/README.md, "the Umami trial"). It counts nothing by itself:
+    // events.ts sends it what it sends GoatCounter, under the same rules, and
+    // it keeps nothing on the device. The id is the site it reports to.
+    ['script', {
+      id: 'umami-script',
+      defer: '',
+      src: 'https://ghul.dev/umami/script.js',
+      'data-website-id': '1fa964e5-1534-422e-82a7-0e2bbc33939c',
+      'data-auto-track': 'false',
+      'data-exclude-search': 'true',
+      'data-exclude-hash': 'true',
+    }],
   ],
 
   markdown: {
