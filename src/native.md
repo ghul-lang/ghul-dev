@@ -43,7 +43,7 @@ ghul run
 
 ## the REPL
 
-`ghul repl --target llvm`{:sh} starts an interactive session that compiles each submission to native code and runs it in a process that keeps every earlier submission loaded. Ctrl-C stops a running submission without ending the session, and completion and hover work as they do in the [.NET session](/scripts-and-repl#the-repl).
+`ghul repl --target llvm`{:sh} starts an interactive session that compiles each cell to native code and runs it in a process that keeps every earlier cell loaded. The session keeps its state after each of the last 20 cells, so when a cell crashes, or you press Ctrl-C while it runs, the session goes back to how it was before that cell. `:replay`{:text} runs cells again from an earlier state. Completion and hover work as they do in the .NET session. See [the REPL](/scripts-and-repl#the-repl) for the commands, and [going back](/scripts-and-repl#going-back-in-the-native-session) for what the session can and can't undo.
 
 ```sh
 ghul repl --target llvm
