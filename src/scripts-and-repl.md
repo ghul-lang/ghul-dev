@@ -88,18 +88,19 @@ your shell is /bin/bash
 
 `ghul repl`{:sh} starts an interactive session. You type a cell, the session compiles and runs it, and everything the cell defines stays available to the cells after it. If you installed `ghul`{:sh} with the install script on Linux x64 or arm64, the session compiles each cell to native code. If you installed `ghul`{:sh} as a .NET tool, it runs the cells on .NET. `ghul repl --target llvm`{:sh} and `ghul repl --target dotnet`{:sh} choose the session. You can also run a session in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/).
 
-The REPL as described here needs `ghul`{:sh} 12.1.0 and `ghul.compiler`{:text} 97.3.0 or later. `ghul update`{:sh} installs both.
+The REPL as described here needs `ghul`{:sh} 12.3.0 and `ghul.compiler`{:text} 97.5.0 or later. `ghul update`{:sh} installs both.
 
 ### submitting a cell
 
-The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type:
+A cell is finished when its last line produces a value, or when you say so. The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type. A line that finishes a `let`, an assignment or a definition keeps the cell open, and a `|`{:text} prompt follows, so the lines after it join the same cell:
 
 ```plaintext
-1> ["ada", "grace", "barbara"] |> map(n => n.length)
+1> let names = ["ada", "grace", "barbara"]
+ | names |> map(n => n.length)
 int{}: [3, 5, 7]
 ```
 
-A definition, `if`, `case`, loop or `try` written over several lines keeps the cell open after it closes, and a `|`{:text} prompt follows. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
+An `if`, `case`, loop or `try` written over several lines also keeps the cell open after it closes. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
 
 ```plaintext
 2> greet(name: string) -> string =>
