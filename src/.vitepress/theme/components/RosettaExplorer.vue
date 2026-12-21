@@ -8,6 +8,7 @@ import RosettaList from './RosettaList.vue'
 import { countEvent, suppressed, watchReach } from '../events'
 import { tokenise } from '../rosetta-highlight'
 import { shownSlug, shownFilter, showAt, replaceAt } from '../rosetta-route'
+import { watchShownTask } from '../rosetta-count'
 import { corpus, query, chosen, toggleTag } from '../rosetta-filter'
 import { loadCorpus, taskBySlug, matching, draw, addressOf, filterFromSearch, platformLabel } from '../rosetta-corpus'
 
@@ -142,9 +143,7 @@ watch(shown, async task => {
 // chosen on the page is counted here, or the section reads as one visit however many tasks
 // somebody works through. The task a reader arrived at is the page load's own count, which
 // records its address rather than the section's.
-watch([() => shownSlug.value, shown], ([slug, task], previous) => {
-  if (!slug) return
-
+watchShownTask(() => shownSlug.value, shown, (slug, task, { opened, pageview }) => {
   document.title = `${task?.title ?? 'Rosetta Code'} | ghūl programming language`
 
   // What a search result shows under the title, so a task's address does not describe itself as
@@ -153,14 +152,12 @@ watch([() => shownSlug.value, shown], ([slug, task], previous) => {
     ? `${task.title} in ghūl. ${task.summary || 'A solution to the Rosetta Code task.'} Runnable in your browser.`
     : 'ghūl solutions to Rosetta Code tasks, runnable in your browser.')
 
-  if (slug !== previous?.[0]) {
-    if (previous && !suppressed()) window.goatcounter?.count?.()
+  if (pageview && !suppressed()) window.goatcounter?.count?.()
 
-    // The task as well as the pageview: every task answers from this one page,
-    // and the slug is the only thing that says which one a reader was shown.
-    if (slug) countEvent(`rosetta-open/${slug}`, 'rosetta task opened')
-  }
-}, { immediate: true })
+  // The task as well as the pageview: every task answers from this one page,
+  // and the slug is the only thing that says which one a reader was shown.
+  if (opened) countEvent(`rosetta-open/${slug}`, 'rosetta task opened')
+})
 
 // --- choosing ----------------------------------------------------------------------------------
 
