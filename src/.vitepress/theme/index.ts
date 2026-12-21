@@ -8,7 +8,7 @@ import PlaygroundFrame from './components/PlaygroundFrame.vue'
 import Layout from './Layout.vue'
 import { installRosettaRouting } from './rosetta-route'
 import { refreshPackageVersions } from './package-versions'
-import { beginReach, countHomeLinks, countOutboundLinks, countTimeOnPages, suppressed } from './events'
+import { beginReach, countHomeLinks, countOutboundLinks, countPageview, countTimeOnPages, suppressed } from './events'
 import './style.css'
 
 export default {
@@ -34,6 +34,7 @@ export default {
     let page_changed = (_path: string) => {}
 
     onMounted(() => {
+      countPageview(location.pathname)
       page_changed = countTimeOnPages(location.pathname)
       beginReach(location.pathname)
     })
@@ -43,6 +44,7 @@ export default {
         if (location.pathname === counted_path) return
         counted_path = location.pathname
         if (!suppressed()) window.goatcounter?.count?.()
+        countPageview(location.pathname)
         page_changed(location.pathname)
         beginReach(location.pathname)
       }))

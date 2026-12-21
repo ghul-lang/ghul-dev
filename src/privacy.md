@@ -10,6 +10,14 @@ It also counts what happens on a page: which examples are opened, edited and run
 
 Page views from one visit share a random value, held for at most eight hours, so that we can see a path through the site. This doesn't write anything to your browser. Counts are kept for 180 days.
 
+## a second counter, on trial
+
+From December 2026, for a few weeks, the site also sends its counts to a second counter, [Umami](https://umami.is), running on this site's own server. The trial is to see whether it shows the path a visit takes through the site, the playground and the REPL more clearly. The site sends Umami exactly what it sends GoatCounter, and Umami doesn't count anything by itself.
+
+For each page view Umami records the page, the page you came from, your browser, operating system, screen size and language, and the country, region and city worked out from your address. It doesn't store the address. To group the page views of one visit, it works out a value from your address, your browser and a salt that changes every day, so it can't connect a visit on one day with a visit on another. It doesn't use cookies and doesn't write anything to your browser.
+
+Turning off counting, below, turns off Umami as well. Ending the trial deletes everything Umami recorded.
+
 ## server logs
 
 The web server logs each request with the address it came from, and keeps that log for 14 days. A second log keeps only the network part of the address (the first three numbers of an IPv4 address, the first 48 bits of an IPv6 one) for 180 days. The compile and analysis services log how each request ended and how long it took, never the code or the address.
