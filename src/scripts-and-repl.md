@@ -34,7 +34,7 @@ dotnet tool install -g ghul.cli
 
 .NET installs global tools in `~/.dotnet/tools`{:text}, and that directory must be on your `PATH`{:text}; if it isn't, the first `dotnet tool install -g`{:sh} tells you how to add it.
 
-You can run scripts and build projects with either install. To use the .NET REPL or the Jupyter kernel, you need the .NET SDK. `ghul repl --target llvm`{:sh} starts the [native REPL](/native#the-repl).
+You can run scripts and build projects with either install. To use the .NET REPL, you need the .NET SDK. `ghul repl --target llvm`{:sh} starts the [native REPL](/native#the-repl), and the [Jupyter kernel](#notebooks) can run cells natively too.
 
 `ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh} and the compiler to the newest release; the compiler is always the newest. `ghul version`{:sh} shows both versions:
 
@@ -256,15 +256,18 @@ A name that begins with `_` is visible to later submissions, as it is to the res
 
 ## notebooks
 
-The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) tool is a [Jupyter](https://jupyter.org) kernel for ghūl: each notebook cell is a submission to the same kind of session the REPL runs. Install it and register it with Jupyter:
+`ghul jupyter install`{:sh} installs a [Jupyter](https://jupyter.org) kernel for ghūl, so you can run ghūl in a notebook. Each notebook cell is a submission to the same kind of session the REPL runs:
 
 ```sh
-dotnet tool install -g ghul.jupyter
-ghul-jupyter install
+ghul jupyter install
 ```
+
+On Linux x64 and arm64, the kernel compiles cells to native code, as the [native REPL](/native#the-repl) does, and doesn't need .NET. If you installed `ghul`{:sh} as a .NET tool, the kernel runs cells on .NET instead, and `ghul jupyter --target llvm install`{:sh} installs the native kernel. `ghul jupyter uninstall`{:sh} removes the kernel. The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) .NET tool installs the .NET kernel on its own, with `ghul-jupyter install`{:sh}.
 
 To use it in VS Code, install the Jupyter extension, then reload the window (**Developer: Reload Window**), since the Jupyter extension only looks for kernels when it starts. Open or create a `.ipynb`{:text} file, choose **Jupyter Kernel...** from the kernel picker, and pick **ghūl**. The ghūl extension highlights the cells. A cell keeps the language it was created with, so cells made before the ghūl kernel was chosen stay in their earlier language until you change it from the language indicator at the cell's bottom right.
 
+A cell's value shows as text, with an image beside it if the value has one, such as a ghul.raster image. [`display` and `update_display`](/runtime-library#displaying-values) show values the same way while a cell runs. A line of output written as `<<image path>>` shows that PNG, JPEG or GIF file. The .NET kernel shows a sequence of tuples as a table, and the native kernel shows it as text.
+
 The notebook's stop button interrupts a running cell, as Ctrl-C does in the REPL. Hover is not available in a notebook cell.
 
-The kernel compiles cells with the compiler `ghul`{:sh} installs, or the `ghul-compiler`{:text} on the path. The simplest way to get one is to install `ghul.cli`{:text} and run any script once.
+The kernel compiles cells with the compiler `ghul`{:sh} installs, and installs one the first time it needs it.
