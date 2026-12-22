@@ -95,7 +95,7 @@ The REPL as described here needs `ghul`{:sh} 12.3.0 and `ghul.compiler`{:text} 9
 
 ### submitting a cell
 
-A cell is finished when its last line produces a value, or when you say so: a blank line, `.`{:text} or Alt-Enter. The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type. A line that finishes a `let`, an assignment or a definition keeps the cell open, and a `|`{:text} prompt follows, so the lines after it join the same cell:
+A cell is finished when its last line produces a value, or when you say so: a blank line, `.`{:text} or Alt-Enter. The prompt shows the number of the next cell. When a line finishes an expression or a call, the session runs the cell and shows the value with its type. When a line finishes a `let`, an assignment or a definition, the session keeps the cell open and shows a `|`{:text} prompt, so the lines after it join the same cell:
 
 ```plaintext
 1> let names = ["ada", "grace", "barbara"]
@@ -103,7 +103,7 @@ A cell is finished when its last line produces a value, or when you say so: a bl
 int{}: [3, 5, 7]
 ```
 
-An `if`, `case`, loop or `try` written over several lines also keeps the cell open after it closes. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
+When you write an `if`, `case`, loop or `try` over several lines, the session also keeps the cell open after it closes. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
 
 ```plaintext
 2> greet(name: string) -> string =>
