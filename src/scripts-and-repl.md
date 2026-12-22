@@ -33,14 +33,16 @@ dotnet tool install -g ghul.cli
 
 .NET installs global tools in `~/.dotnet/tools`{:text}, and that directory must be on your `PATH`{:text}; if it isn't, the first `dotnet tool install -g`{:sh} tells you how to add it.
 
+`ghul`{:sh} needs [git](https://git-scm.com), which it uses to fetch the libraries it builds with.
+
 You can run scripts and build projects with either install. To use the .NET REPL, you need the .NET SDK. `ghul repl --target llvm`{:sh} starts the [native REPL](/native#the-repl), and the [Jupyter kernel](#notebooks) can run cells natively too.
 
-`ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh} and the compiler to the newest release; the compiler is always the newest. `ghul version`{:sh} shows both versions:
+`ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh}, the compiler and the libraries that scripts use to the newest release. `ghul version`{:sh} shows both versions:
 
 ```plaintext
 $ ghul version
-ghul 12.1.0
-ghul.compiler 97.4.0
+ghul 12.4.0
+ghul.compiler 97.6.3
 ```
 
 `dotnet tool update -g ghul.cli`{:sh} updates a `ghul`{:sh} installed as a .NET tool.
@@ -62,7 +64,6 @@ To run a script, give `ghul`{:sh} the file's name: `ghul`{:sh} compiles and runs
 
 ```plaintext
 $ ghul greet.ghul ada
-*** succeeded ***
 hello, ada
 your shell is /bin/bash
 ```
@@ -78,7 +79,9 @@ hello, grace
 your shell is /bin/bash
 ```
 
-`ghul`{:sh} compiles each script once for each combination of its text and the compiler version, and keeps the result under `~/.cache/ghul-cli/scripts`{:text}. Running an unchanged script again starts it straight away, without the compiler's `*** succeeded ***`{:text} line. `ghul cache clear`{:sh} empties the cache, and `ghul --no-cache greet.ghul`{:sh} compiles again regardless.
+`ghul`{:sh} compiles a script the first time you run it and keeps the result under `~/.cache/ghul-cli/scripts`{:text}. If you run the script again without changing it, `ghul`{:sh} starts that result straight away. It doesn't use the network or look for a newer compiler, so the script keeps running the same build after you update `ghul`{:sh} or the compiler.
+
+When you change a script, `ghul`{:sh} compiles it with the compiler and libraries already on your machine, and uses the network only to fetch one that is missing. `ghul update`{:sh} fetches newer versions for later compiles. `ghul --no-cache greet.ghul`{:sh} compiles an unchanged script again, and `ghul cache clear`{:sh} empties the cache. Scripts need `ghul`{:sh} 12.4.0 or later to work this way.
 
 `ghul -`{:sh} reads the script from standard input, and `ghul compile greet.ghul`{:sh} compiles a script without running it and prints the path of the result.
 
@@ -88,18 +91,19 @@ your shell is /bin/bash
 
 `ghul repl`{:sh} starts an interactive session. You type a cell, the session compiles and runs it, and everything the cell defines stays available to the cells after it. If you installed `ghul`{:sh} with the install script on Linux x64 or arm64, the session compiles each cell to native code. If you installed `ghul`{:sh} as a .NET tool, it runs the cells on .NET. `ghul repl --target llvm`{:sh} and `ghul repl --target dotnet`{:sh} choose the session. You can also run a session in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/).
 
-The REPL as described here needs `ghul`{:sh} 12.1.0 and `ghul.compiler`{:text} 97.3.0 or later. `ghul update`{:sh} installs both.
+The REPL as described here needs `ghul`{:sh} 12.3.0 and `ghul.compiler`{:text} 97.5.0 or later. `ghul update`{:sh} installs both.
 
 ### submitting a cell
 
-The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type:
+A cell is finished when its last line produces a value, or when you say so: a blank line, `.`{:text} or Alt-Enter. The prompt shows the number of the next cell. When a line finishes an expression or a call, the session runs the cell and shows the value with its type. When a line finishes a `let`, an assignment or a definition, the session keeps the cell open and shows a `|`{:text} prompt, so the lines after it join the same cell:
 
 ```plaintext
-1> ["ada", "grace", "barbara"] |> map(n => n.length)
+1> let names = ["ada", "grace", "barbara"]
+ | names |> map(n => n.length)
 int{}: [3, 5, 7]
 ```
 
-A definition, `if`, `case`, loop or `try` written over several lines keeps the cell open after it closes, and a `|`{:text} prompt follows. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
+When you write an `if`, `case`, loop or `try` over several lines, the session also keeps the cell open after it closes. A blank line submits the cell. A line holding only `.`{:text} submits it and shows the value it ends on:
 
 ```plaintext
 2> greet(name: string) -> string =>
