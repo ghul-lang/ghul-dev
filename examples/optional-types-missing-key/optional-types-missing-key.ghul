@@ -1,0 +1,17 @@
+use default
+
+// >>>
+let scores = MAP([("alice", 1), ("bob", 2)])
+
+write_line("{scores[?"alice"] ?? 0}")
+write_line("{scores[?"carol"] ?? 0}")
+
+if let bob = scores[?"bob"] then
+    write_line("bob scored {bob}")
+fi
+
+// add one to a count that may not be there yet
+scores["carol"] = (scores[?"carol"] ?? 0) + 1
+
+write_line("{scores["carol"]}")
+// <<<

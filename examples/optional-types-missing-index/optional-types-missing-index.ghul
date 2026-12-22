@@ -1,0 +1,9 @@
+use default
+
+// >>>
+let primes = [2, 3, 5]
+
+write_line("{primes[?2]}")
+write_line("{primes[?9]}")
+write_line("{primes[?9] ?? 0}")
+// <<<

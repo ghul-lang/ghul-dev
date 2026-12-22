@@ -90,6 +90,8 @@ An [array literal](/expressions.html#array) builds an array:
 You can read list and array elements with indexer syntax:
 <GhulExample name="language-basics-10" />
 
+An index out of range throws. To get an optional instead, write [`xs[?i]`](/optional-types.html#keys-and-indexes-that-may-be-missing).
+
 Indexing with a range takes a slice rather than a single element. `..` excludes its end and `::` includes it, as they do everywhere else. `..<` counts its end back from the end of the source, and `..<<` counts both ends back, so `..<0` runs to the end:
 
 <GhulExample name="language-basics-34" />

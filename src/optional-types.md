@@ -20,6 +20,22 @@ The postfix `!` asserts presence and reads the value out; applied to an absent o
 
 <GhulExample name="language-basics-29" />
 
+## keys and indexes that may be missing
+
+`map[key]` throws if the map doesn't have the key. To read a key that may be missing, write `map[?key]`. It gives an optional, which is absent if the map doesn't have the key:
+
+<GhulExample name="optional-types-missing-key" />
+
+`[?` works on `MAP`, `Map`, and any other type with an indexer and a matching `try_get_value`, including the map types in .NET libraries.
+
+`xs[?i]` does the same for a list, an array, a `VECTOR` or a string. It is absent if `i` is negative or past the end:
+
+<GhulExample name="optional-types-missing-index" />
+
+You can only read with `[?`: `map[?key] = value` is an error. If a map's values are optional themselves, a stored `null` is present and a missing key is absent.
+
+`map[key]?` is a different test. It reads the key, throws if the key is missing, and then tests whether the value is present.
+
 ## the warnings
 
 Reading a member through an optional that is not known to be present is an error; to read it, use `x?.y`, `x.has_value`, `x!`, or `if let`. If you apply `!`, `?`, or `?.` to a value already known to be present, the compiler warns that the operator is redundant, and `!` on a value that was never optional is an error. Each warning has a slug you can silence with `@suppress("<slug>")` per declaration, per file, or across the project.

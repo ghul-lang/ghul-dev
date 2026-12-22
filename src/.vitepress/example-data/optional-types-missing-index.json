@@ -1,0 +1,38 @@
+{
+  "name": "optional-types-missing-index",
+  "snippet": false,
+  "wasm": false,
+  "native": false,
+  "code": "let primes = [2, 3, 5]\n\nwrite_line(\"{primes[?2]}\")\nwrite_line(\"{primes[?9]}\")\nwrite_line(\"{primes[?9] ?? 0}\")",
+  "fullSource": "use default\n\nlet primes = [2, 3, 5]\n\nwrite_line(\"{primes[?2]}\")\nwrite_line(\"{primes[?9]}\")\nwrite_line(\"{primes[?9] ?? 0}\")\n",
+  "hiddenBefore": true,
+  "hiddenAfter": false,
+  "hiddenGapsAfterLine": [],
+  "output": "5\nnull\n0\n",
+  "diagnostics": [],
+  "hovers": [
+    { "startLine": 1, "startColumn": 5, "endLine": 1, "endColumn": 10, "text": "primes: ARRAY[int]", "signature": "primes: ARRAY[int]", "kindLabel": "global variable" },
+    { "startLine": 3, "startColumn": 1, "endLine": 3, "endColumn": 10, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 3, "startColumn": 14, "endLine": 3, "endColumn": 19, "text": "primes: ARRAY[int]", "signature": "primes: ARRAY[int]", "kindLabel": "global variable" },
+    { "startLine": 3, "startColumn": 20, "endLine": 3, "endColumn": 23, "text": "int[].get_Item(index: int) -> int", "signature": "int[].get_Item(index: int) -> int", "kindLabel": "pure abstract method" },
+    { "startLine": 4, "startColumn": 1, "endLine": 4, "endColumn": 10, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 4, "startColumn": 14, "endLine": 4, "endColumn": 19, "text": "primes: ARRAY[int]", "signature": "primes: ARRAY[int]", "kindLabel": "global variable" },
+    { "startLine": 4, "startColumn": 20, "endLine": 4, "endColumn": 23, "text": "int[].get_Item(index: int) -> int", "signature": "int[].get_Item(index: int) -> int", "kindLabel": "pure abstract method" },
+    { "startLine": 5, "startColumn": 1, "endLine": 5, "endColumn": 10, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 5, "startColumn": 14, "endLine": 5, "endColumn": 19, "text": "primes: ARRAY[int]", "signature": "primes: ARRAY[int]", "kindLabel": "global variable" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 23, "text": "int[].get_Item(index: int) -> int", "signature": "int[].get_Item(index: int) -> int", "kindLabel": "pure abstract method" }
+  ],
+  "inlayHints": [],
+  "semanticTokens": [
+    { "startLine": 1, "startColumn": 5, "endLine": 1, "endColumn": 10, "tokenType": "property" },
+    { "startLine": 3, "startColumn": 1, "endLine": 3, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 3, "startColumn": 14, "endLine": 3, "endColumn": 19, "tokenType": "property" },
+    { "startLine": 3, "startColumn": 20, "endLine": 3, "endColumn": 23, "tokenType": "method" },
+    { "startLine": 4, "startColumn": 1, "endLine": 4, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 4, "startColumn": 14, "endLine": 4, "endColumn": 19, "tokenType": "property" },
+    { "startLine": 4, "startColumn": 20, "endLine": 4, "endColumn": 23, "tokenType": "method" },
+    { "startLine": 5, "startColumn": 1, "endLine": 5, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 5, "startColumn": 14, "endLine": 5, "endColumn": 19, "tokenType": "property" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 23, "tokenType": "method" }
+  ]
+}
