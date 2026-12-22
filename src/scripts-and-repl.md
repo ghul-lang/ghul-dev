@@ -33,14 +33,16 @@ dotnet tool install -g ghul.cli
 
 .NET installs global tools in `~/.dotnet/tools`{:text}, and that directory must be on your `PATH`{:text}; if it isn't, the first `dotnet tool install -g`{:sh} tells you how to add it.
 
+`ghul`{:sh} needs [git](https://git-scm.com), which it uses to fetch the libraries it builds with.
+
 You can run scripts and build projects with either install. To use the .NET REPL, you need the .NET SDK. `ghul repl --target llvm`{:sh} starts the [native REPL](/native#the-repl), and the [Jupyter kernel](#notebooks) can run cells natively too.
 
-`ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh} and the compiler to the newest release; the compiler is always the newest. `ghul version`{:sh} shows both versions:
+`ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh}, the compiler and the libraries that scripts use to the newest release. `ghul version`{:sh} shows both versions:
 
 ```plaintext
 $ ghul version
-ghul 12.1.0
-ghul.compiler 97.4.0
+ghul 12.4.0
+ghul.compiler 97.6.3
 ```
 
 `dotnet tool update -g ghul.cli`{:sh} updates a `ghul`{:sh} installed as a .NET tool.
@@ -62,7 +64,6 @@ To run a script, give `ghul`{:sh} the file's name: `ghul`{:sh} compiles and runs
 
 ```plaintext
 $ ghul greet.ghul ada
-*** succeeded ***
 hello, ada
 your shell is /bin/bash
 ```
@@ -78,7 +79,9 @@ hello, grace
 your shell is /bin/bash
 ```
 
-`ghul`{:sh} compiles each script once for each combination of its text and the compiler version, and keeps the result under `~/.cache/ghul-cli/scripts`{:text}. Running an unchanged script again starts it straight away, without the compiler's `*** succeeded ***`{:text} line. `ghul cache clear`{:sh} empties the cache, and `ghul --no-cache greet.ghul`{:sh} compiles again regardless.
+`ghul`{:sh} compiles a script the first time you run it and keeps the result under `~/.cache/ghul-cli/scripts`{:text}. If you run the script again without changing it, `ghul`{:sh} starts that result straight away. It doesn't use the network or look for a newer compiler, so the script keeps running the same build after you update `ghul`{:sh} or the compiler.
+
+When you change a script, `ghul`{:sh} compiles it with the compiler and libraries already on your machine, and uses the network only to fetch one that is missing. `ghul update`{:sh} fetches newer versions for later compiles. `ghul --no-cache greet.ghul`{:sh} compiles an unchanged script again, and `ghul cache clear`{:sh} empties the cache. Scripts need `ghul`{:sh} 12.4.0 or later to work this way.
 
 `ghul -`{:sh} reads the script from standard input, and `ghul compile greet.ghul`{:sh} compiles a script without running it and prints the path of the result.
 
@@ -92,7 +95,7 @@ The REPL as described here needs `ghul`{:sh} 12.3.0 and `ghul.compiler`{:text} 9
 
 ### submitting a cell
 
-A cell is finished when its last line produces a value, or when you say so. The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type. A line that finishes a `let`, an assignment or a definition keeps the cell open, and a `|`{:text} prompt follows, so the lines after it join the same cell:
+A cell is finished when its last line produces a value, or when you say so: a blank line, `.`{:text} or Alt-Enter. The prompt shows the number of the next cell. A line that finishes an expression or a call submits the cell, and the session shows the value with its type. A line that finishes a `let`, an assignment or a definition keeps the cell open, and a `|`{:text} prompt follows, so the lines after it join the same cell:
 
 ```plaintext
 1> let names = ["ada", "grace", "barbara"]
