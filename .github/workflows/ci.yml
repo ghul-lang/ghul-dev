@@ -59,7 +59,7 @@ jobs:
     - name: Install a C compiler
       run: apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev
 
-    # The native examples are ghul-cli projects for the llvm target. The
+    # The native examples are ghul-cli projects for the native target. The
     # pinned ghul-cli fetches the compiler, ghul-runtime and ghul-llvm they
     # need, and each is built and run here as a native executable. Only what
     # they print reaches the site, recorded in the example data.

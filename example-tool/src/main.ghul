@@ -15,7 +15,7 @@ namespace ExampleTool is
     // directory under the given root. An example directory holds a single
     // `<dirname>.ghul` source file, and beside it either a `.ghulproj`, for
     // an example built against .NET packages, or a `ghul-project.json`, for a
-    // native example: a ghul-cli project for the llvm target.
+    // native example: a ghul-cli project for the native target.
     //
     // Per example, driving the pinned compiler directly (no ghul-test, no
     // MSBuild): compile it, run the compiled binary capturing its output,
@@ -262,15 +262,15 @@ namespace ExampleTool is
         let native = File.exists(Path.combine(example_dir, "ghul-project.json"))
 
         if native then
-            // A native example: a ghul-cli project for the llvm target, built
+            // A native example: a ghul-cli project for the native target, built
             // with ghul-cli as a reader would build it, run here for the
             // output the artifact records, and analysed as an editor analyses
             // it, through the compiler and the response file ghul-cli names
             // for the project.
-            let build = run_process("dotnet", "ghul build --target llvm", example_dir)
+            let build = run_process("dotnet", "ghul build --target native", example_dir)
             let full_output = "{build.standard_error}\n{build.standard_output}"
             let source_path = Path.get_full_path(Path.combine(example_dir, source_file))
-            let executable = Path.combine(example_dir, "out", "llvm", _manifest_name(example_dir))
+            let executable = Path.combine(example_dir, "out", "native", _manifest_name(example_dir))
 
             raw_diagnostics = _parse_diagnostics(full_output, source_path)
             compiled = build.exit_code == 0 /\ File.exists(executable)
@@ -279,8 +279,8 @@ namespace ExampleTool is
             output = if compiled then run_process(executable, "", example_dir).standard_output else "" fi
 
             let response_file = Path.combine(Path.get_temp_path(), "example-tool-{name}-{System.Environment.process_id}.rsp")
-            let written = run_process("dotnet", "ghul project response-file --target llvm --output \"{response_file}\"", example_dir)
-            let compiler = run_process("dotnet", "ghul project compiler --target llvm", example_dir)
+            let written = run_process("dotnet", "ghul project response-file --target native --output \"{response_file}\"", example_dir)
+            let compiler = run_process("dotnet", "ghul project compiler --target native", example_dir)
 
             if written.exit_code != 0 \/ compiler.exit_code != 0 then
                 Std.error.write_line("FAILED example '{name}': ghul-cli could not say how to analyse it")
@@ -542,7 +542,7 @@ namespace ExampleTool is
     si
 
     // The name a native example's manifest gives its program, which names
-    // the executable ghul-cli writes to out/llvm/.
+    // the executable ghul-cli writes to out/native/.
     _manifest_name(example_dir: string) -> string is
         let text = File.read_all_text(Path.combine(example_dir, "ghul-project.json"))
         let use document = System.Text.Json.JsonDocument.parse(text, _)

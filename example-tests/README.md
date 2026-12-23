@@ -80,11 +80,11 @@ would then arrive as a failing test rather than as a better example.
 ## native examples
 
 An example whose directory holds a `ghul-project.json` beside its source is
-native: a ghul-cli project for the llvm target, for pages about what only a
+native: a ghul-cli project for the native target, for pages about what only a
 native build can do, such as calling C. The example tool builds it with the
-pinned ghul-cli, runs the executable, and records what it printed, and it
-analyses the example for the llvm target, through the compiler and the
-response file ghul-cli gives for the project, for its hovers. The embedded
+pinned ghul-cli, runs the executable, and records what it printed. For its
+hovers, the tool analyses the example for the native target, through the
+compiler and the response file ghul-cli gives for the project. The embedded
 editor doesn't open a native example: the page shows the recorded output.
 
 Native examples are tested in `native-example-tests/`, under the `native`

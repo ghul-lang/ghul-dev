@@ -413,7 +413,7 @@ const edited = ref(retainedEdit(props.name) !== null)
 // placeholders (`if condition then`, `catch e: SomeExceptionType`) rather
 // than a program, so opening one in the editor would only produce a wall of
 // errors about the placeholders. A native example is built and run for the
-// llvm target, which the playground doesn't compile for: it shows the output
+// native target, which the playground doesn't compile for: it shows the output
 // its build recorded, and isn't opened in the playground at all.
 const isNative = computed(() => example.value?.native === true)
 

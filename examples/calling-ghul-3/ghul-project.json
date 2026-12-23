@@ -2,9 +2,9 @@
     "name": "calling-ghul-3",
     "kind": "object",
     "requires": { "compiler": ">=96.11.0" },
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["calling-ghul-3.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } },
-    "post-build": [["cc", "-Iout/llvm", "main.c", "out/llvm/calling-ghul-3.o", "-lm", "-o", "out/llvm/calling-ghul-3"]],
-    "runs": "out/llvm/calling-ghul-3"
+    "post-build": [["cc", "-Iout/native", "main.c", "out/native/calling-ghul-3.o", "-lm", "-o", "out/native/calling-ghul-3"]],
+    "runs": "out/native/calling-ghul-3"
 }

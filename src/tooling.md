@@ -31,7 +31,7 @@ A `ghul-project.json`{:text} manifest can list commands to run before and after 
 
 ```json
 "pre-build": [["cc", "-c", "query.c"]],
-"post-build": [["cp", "out/llvm/greeter", "dist/greeter"]]
+"post-build": [["cp", "out/native/greeter", "dist/greeter"]]
 ```
 
 Each command is a list of a program and its arguments. `ghul build`{:sh}, `ghul run`{:sh} and `ghul test`{:sh} run the `pre-build` commands first, so a command can write one of the project's source files. They run the `post-build` commands after the build succeeds. If a command fails, the build stops.
@@ -40,7 +40,7 @@ Commands run in the project's directory. `ghul`{:sh} starts each program directl
 
 `ghul`{:sh} prints each command before running it, and runs only the commands of the project you are building, not those of the libraries it depends on. Read the commands in a project you didn't write before you build it.
 
-If a project builds an [object file for a C program](/calling-ghul-from-c), name the program that its `post-build` commands link in `runs`, as `"runs": "out/llvm/query"`{:text}. `ghul run`{:sh} and `ghul test`{:sh} then run that program.
+If a project builds an [object file for a C program](/calling-ghul-from-c), name the program that its `post-build` commands link in `runs`, as `"runs": "out/native/query"`{:text}. `ghul run`{:sh} and `ghul test`{:sh} then run that program.
 
 ## running a script
 

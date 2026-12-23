@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/ghul-lang/ghul-cli/main/install.sh 
 
 If the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is installed, you can also install `ghul`{:sh} as the [`ghul.cli`{:text}](https://www.nuget.org/packages/ghul.cli) .NET tool. The native target is released for Linux only, so you can't build native programs on macOS or Windows.
 
-On the first native build, `ghul`{:sh} fetches the compiler and `ghul-llvm`{:text} into `~/.cache/ghul-cli`{:text}. `ghul-llvm`{:text} contains the linker and the runtime library that native programs are linked against. `ghul install llvm`{:sh} fetches `ghul-llvm`{:text} ahead of time, and `ghul update`{:sh} keeps the tools at their newest releases. On x64 the executables need an x86-64-v3 processor (AVX2 and BMI2, from about 2013 on).
+On the first native build, `ghul`{:sh} fetches the compiler and `ghul-llvm`{:text} into `~/.cache/ghul-cli`{:text}. `ghul-llvm`{:text} contains the linker and the runtime library that native programs are linked against. `ghul install llvm`{:sh} fetches `ghul-llvm`{:text} ahead of time, and `ghul update`{:sh} keeps the tools at their newest releases. In versions of `ghul`{:sh} before 13, the native target is called `llvm`{:text}. On x64 the executables need an x86-64-v3 processor (AVX2 and BMI2, from about 2013 on).
 
 ## hello world
 
@@ -23,7 +23,7 @@ ghul new hello
 cd hello
 ```
 
-The new directory holds a `ghul-project.json`{:text} manifest, which lists the `llvm`{:text} and `wasm`{:text} targets, native first, and declares ghul-runtime. It also holds a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
+The new directory holds a `ghul-project.json`{:text} manifest, which lists the `native`{:text} and `wasm`{:text} targets, native first, and declares ghul-runtime. It also holds a `.gitignore`{:text} for the build output in `out/`{:text}, and the program, as `src/main.ghul`{:text}:
 
 ```ghul
 use IO.Std.write_line
@@ -33,20 +33,20 @@ entry() is
 si
 ```
 
-`ghul run`{:sh} builds for the first target listed, into `out/llvm/`{:text}, and runs the executable it built:
+`ghul run`{:sh} builds for the first target listed, into `out/native/`{:text}, and runs the executable it built:
 
 ```sh
 ghul run
 ```
 
-`ghul build`{:sh} builds without running, and `out/llvm/hello`{:text} is then an ordinary executable that you can copy to another Linux machine of the same architecture and run there. To build for another target listed in the manifest, name it with `--target`{:sh}: `ghul run --target wasm`{:sh} builds and runs the same program as WebAssembly. `ghul new hello --target llvm`{:sh} makes a project that lists only the native target.
+`ghul build`{:sh} builds without running, and `out/native/hello`{:text} is then an ordinary executable that you can copy to another Linux machine of the same architecture and run there. To build for another target listed in the manifest, name it with `--target`{:sh}: `ghul run --target wasm`{:sh} builds and runs the same program as WebAssembly. `ghul new hello --target native`{:sh} makes a project that lists only the native target.
 
 ## the REPL
 
-`ghul repl --target llvm`{:sh} starts an interactive session that compiles each cell to native code and runs it in a process that keeps every earlier cell loaded. The session keeps its state after each of the last 20 cells, so when a cell crashes, or you press Ctrl-C while it runs, the session goes back to how it was before that cell. `:replay`{:text} runs cells again from an earlier state. Completion and hover work as they do in the .NET session. See [the REPL](/scripts-and-repl#the-repl) for the commands, and [going back](/scripts-and-repl#going-back-in-the-native-session) for what the session can and can't undo.
+`ghul repl --target native`{:sh} starts an interactive session that compiles each cell to native code and runs it in a process that keeps every earlier cell loaded. The session keeps its state after each of the last 20 cells, so when a cell crashes, or you press Ctrl-C while it runs, the session goes back to how it was before that cell. `:replay`{:text} runs cells again from an earlier state. Completion and hover work as they do in the .NET session. See [the REPL](/scripts-and-repl#the-repl) for the commands, and [going back](/scripts-and-repl#going-back-in-the-native-session) for what the session can and can't undo.
 
 ```sh
-ghul repl --target llvm
+ghul repl --target native
 ```
 
 ## calling C
@@ -57,7 +57,7 @@ A C program can also call ghūl functions. [Calling ghūl from C](/calling-ghul-
 
 ## debugging
 
-`--debug`{:sh} builds with debug information, into `out/llvm-debug/`{:text} beside the ordinary build:
+`--debug`{:sh} builds with debug information, into `out/native-debug/`{:text} beside the ordinary build:
 
 ```sh
 ghul build --debug
@@ -66,11 +66,11 @@ ghul build --debug
 A debug build is unoptimized and has line tables and variables, so debuggers and crash backtraces show ghūl file names, lines and variables. `objdump`{:sh} shows the source beside the machine code, and `gdb`{:sh} steps through it:
 
 ```sh
-objdump -d -S out/llvm-debug/hello
-gdb out/llvm-debug/hello
+objdump -d -S out/native-debug/hello
+gdb out/native-debug/hello
 ```
 
-`--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. `ghul`{:sh} puts a build at another level in a separate directory, such as `out/llvm-O3/`{:text}, or `out/llvm-debug-O2/`{:text} for an optimized build with debug information. You can set a default level in the manifest's `options`{:text}, as `"optimise": 3`{:text}.
+`--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. `ghul`{:sh} puts a build at another level in a separate directory, such as `out/native-O3/`{:text}, or `out/native-debug-O2/`{:text} for an optimized build with debug information. You can set a default level in the manifest's `options`{:text}, as `"optimise": 3`{:text}.
 
 ## differences from .NET
 
@@ -109,7 +109,7 @@ target_name() -> string => "native"
 If a program calls a .NET API that the core library doesn't declare, the compiler reports it in the same way as any other missing name. If the native target will support something but the compiler can't compile it yet, the compiler reports it at the function that contains it, but only in code the program reaches:
 
 ```text
-main.ghul: 3,1..3,6: error: code generation for a decimal literal is not supported on the llvm target
+main.ghul: 3,1..3,6: error: code generation for a decimal literal is not supported on the native target
 ```
 
 LLVM reserves names starting `llvm.`, so the compiler reports a namespace named `llvm` at the root of a program as an error. To use the name, nest it inside another namespace, as `Outer.llvm`.

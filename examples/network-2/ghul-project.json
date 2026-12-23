@@ -1,7 +1,7 @@
 {
     "name": "network-2",
     "kind": "program",
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["network-2.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=57.0.0" } }
 }

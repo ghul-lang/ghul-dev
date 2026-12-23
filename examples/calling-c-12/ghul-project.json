@@ -2,8 +2,8 @@
     "name": "calling-c-12",
     "kind": "program",
     "requires": { "compiler": ">=96.11.0" },
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["calling-c-12.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } },
-    "llvm": { "link-mode": "dynamic" }
+    "native": { "link-mode": "dynamic" }
 }

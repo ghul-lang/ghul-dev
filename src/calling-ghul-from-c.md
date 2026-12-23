@@ -16,11 +16,11 @@ int main(void) {
 }
 ```
 
-`ghul build`{:sh} writes the object file and a C header that declares the functions. Both are in `out/llvm/`{:text}, and you link the object as you link any other:
+`ghul build`{:sh} writes the object file and a C header that declares the functions. Both are in `out/native/`{:text}, and you link the object as you link any other:
 
 ```sh
 ghul build
-cc -Iout/llvm main.c out/llvm/calling-ghul-1.o -lm
+cc -Iout/native main.c out/native/calling-ghul-1.o -lm
 ```
 
 Everything on this page works on the native target only. The compiler reports an error for `@export` in a program for .NET or WebAssembly.
@@ -42,11 +42,11 @@ An object project has the kind `object` in its manifest, `ghul-project.json`{:te
     "name": "calling-ghul-1",
     "kind": "object",
     "requires": { "compiler": ">=96.11.0" },
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["calling-ghul-1.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } },
-    "post-build": [["cc", "-Iout/llvm", "main.c", "out/llvm/calling-ghul-1.o", "-lm", "-o", "out/llvm/calling-ghul-1"]],
-    "runs": "out/llvm/calling-ghul-1"
+    "post-build": [["cc", "-Iout/native", "main.c", "out/native/calling-ghul-1.o", "-lm", "-o", "out/native/calling-ghul-1"]],
+    "runs": "out/native/calling-ghul-1"
 }
 ```
 
@@ -137,18 +137,18 @@ C can call an exported function on any thread, including one that the C program 
 
 ## building a program around C
 
-You can also have `ghul`{:sh} link the executable. Give the project the kind `program`, leave out the entry point, compile the C in a `pre-build` command, and name its object file in `llvm.link`{:text}:
+You can also have `ghul`{:sh} link the executable. Give the project the kind `program`, leave out the entry point, compile the C in a `pre-build` command, and name its object file in `native.link`{:text}:
 
 ```json
 {
     "name": "calling-ghul-4",
     "kind": "program",
     "requires": { "compiler": ">=96.11.0" },
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["calling-ghul-4.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=63.11.0" } },
     "pre-build": [["cc", "-c", "main.c"]],
-    "llvm": { "link-mode": "dynamic", "link": ["main.o"] }
+    "native": { "link-mode": "dynamic", "link": ["main.o"] }
 }
 ```
 

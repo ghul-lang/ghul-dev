@@ -35,7 +35,7 @@ dotnet tool install -g ghul.cli
 
 `ghul`{:sh} needs [git](https://git-scm.com), which it uses to fetch the libraries it builds with.
 
-You can run scripts and build projects with either install. To use the .NET REPL, you need the .NET SDK. `ghul repl --target llvm`{:sh} starts the [native REPL](/native#the-repl), and the [Jupyter kernel](#notebooks) can run cells natively too.
+You can run scripts and build projects with either install. To use the .NET REPL, you need the .NET SDK. `ghul repl --target native`{:sh} starts the [native REPL](/native#the-repl), and the [Jupyter kernel](#notebooks) can run cells natively too.
 
 `ghul`{:sh} installs its own copy of the compiler the first time it needs one. `ghul install compiler`{:sh} installs it ahead of time, and `ghul update`{:sh} brings `ghul`{:sh}, the compiler and the libraries that scripts use to the newest release. `ghul version`{:sh} shows both versions:
 
@@ -89,7 +89,7 @@ When you change a script, `ghul`{:sh} compiles it with the compiler and librarie
 
 ## the REPL
 
-`ghul repl`{:sh} starts an interactive session. You type a cell, the session compiles and runs it, and everything the cell defines stays available to the cells after it. If you installed `ghul`{:sh} with the install script on Linux x64 or arm64, the session compiles each cell to native code. If you installed `ghul`{:sh} as a .NET tool, it runs the cells on .NET. `ghul repl --target llvm`{:sh} and `ghul repl --target dotnet`{:sh} choose the session. You can also run a session in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/).
+`ghul repl`{:sh} starts an interactive session. You type a cell, the session compiles and runs it, and everything the cell defines stays available to the cells after it. If you installed `ghul`{:sh} with the install script on Linux x64 or arm64, the session compiles each cell to native code. If you installed `ghul`{:sh} as a .NET tool, it runs the cells on .NET. `ghul repl --target native`{:sh} and `ghul repl --target dotnet`{:sh} choose the session. You can also run a session in the browser, without installing anything, in the [online REPL](https://ghul.dev/repl/).
 
 The REPL as described here needs `ghul`{:sh} 12.3.0 and `ghul.compiler`{:text} 97.5.0 or later. `ghul update`{:sh} installs both.
 
@@ -295,7 +295,7 @@ int: 43
 ghul jupyter install
 ```
 
-On Linux x64 and arm64, the kernel compiles cells to native code, as the [native REPL](/native#the-repl) does, and doesn't need .NET. If you installed `ghul`{:sh} as a .NET tool, the kernel runs cells on .NET instead, and `ghul jupyter --target llvm install`{:sh} installs the native kernel. `ghul jupyter uninstall`{:sh} removes the kernel. The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) .NET tool installs the .NET kernel on its own, with `ghul-jupyter install`{:sh}.
+On Linux x64 and arm64, the kernel compiles cells to native code, as the [native REPL](/native#the-repl) does, and doesn't need .NET. If you installed `ghul`{:sh} as a .NET tool, the kernel runs cells on .NET instead, and `ghul jupyter --target native install`{:sh} installs the native kernel. `ghul jupyter uninstall`{:sh} removes the kernel. The [`ghul.jupyter`{:text}](https://www.nuget.org/packages/ghul.jupyter) .NET tool installs the .NET kernel on its own, with `ghul-jupyter install`{:sh}.
 
 To use it in VS Code, install the Jupyter extension, then reload the window (**Developer: Reload Window**), since the Jupyter extension only looks for kernels when it starts. Open or create a `.ipynb`{:text} file, choose **Jupyter Kernel...** from the kernel picker, and pick **ghūl**. The ghūl extension highlights the cells. A cell keeps the language it was created with, so cells made before the ghūl kernel was chosen stay in their earlier language until you change it from the language indicator at the cell's bottom right.
 

@@ -1,7 +1,7 @@
 # network connections
 
 ::: tip not in the browser
-You can open connections with `Net` on the [native target](/native), on .NET, and in WebAssembly under Node. A program in a browser can't open a network connection, so in a browser every operation returns `IO.Error.UNSUPPORTED`, and you can't run the examples on this page there: build them with `ghul build --target llvm`, or read the output shown beside each one.
+You can open connections with `Net` on the [native target](/native), on .NET, and in WebAssembly under Node. A program in a browser can't open a network connection, so in a browser every operation returns `IO.Error.UNSUPPORTED`, and you can't run the examples on this page there: build them with `ghul build --target native`, or read the output shown beside each one.
 :::
 
 `Tcp.connect(host, port)` looks `host` up and connects to the first of its addresses that answers. `send_line` sends a line, and `receive_line` waits for the next one:

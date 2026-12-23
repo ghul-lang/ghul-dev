@@ -108,7 +108,7 @@ A `Ghul.Interop.HANDLE` subclass holds a resource the C library owns, by its add
 
 ## linking against a system library
 
-By default, `ghul`{:sh} links a program statically against musl, so any library it calls must be a static archive built for musl. To link the program against the system's glibc and shared libraries instead, set `"link-mode": "dynamic"` in the `llvm` section of the manifest, and declare the C libraries the program uses under `"native"`:
+By default, `ghul`{:sh} links a program statically against musl, so any library it calls must be a static archive built for musl. To link the program against the system's glibc and shared libraries instead, set `"link-mode": "dynamic"` in the `native` section of the manifest, and declare the C libraries the program uses under `"system-libraries"`:
 
 <GhulExample name="calling-c-10" />
 
@@ -118,12 +118,12 @@ The example's manifest, `ghul-project.json`{:text}:
 {
     "name": "calling-c-10",
     "kind": "program",
-    "targets": ["llvm"],
+    "targets": ["native"],
     "sources": ["calling-c-10.ghul"],
     "dependencies": { "ghul-runtime": { "version": ">=42.7.0" } },
-    "llvm": {
+    "native": {
         "link-mode": "dynamic",
-        "native": {
+        "system-libraries": {
             "zlib": { "soname": "libz.so.1", "version": "^1.2.11", "libraries": ["z"], "install": { "debian": "zlib1g" } }
         }
     }
@@ -136,21 +136,21 @@ The example's manifest, `ghul-project.json`{:text}:
 
 ## a library of bindings
 
-In a library project, you can declare the C libraries the library binds under `llvm.native` in its manifest. `ghul`{:sh} then checks and links every program that depends on the library against them, and the program's manifest doesn't need to mention the C library. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one such library, `ghul-zlib`. Another project can depend on it from git, pointing at a branch and a directory of the repository:
+In a library project, you can declare the C libraries the library calls under `native.system-libraries` in its manifest. `ghul`{:sh} then checks and links every program that depends on the library against them, and the program's manifest doesn't need to mention the C library. The [zlib example](https://github.com/ghul-lang/ghul-examples/tree/main/zlib) in ghul-examples is one such library, `ghul-zlib`. Another project can depend on it from git, pointing at a branch and a directory of the repository:
 
 ```json
 "dependencies": {
     "ghul-runtime": { "version": ">=42.7.0" },
     "ghul-zlib": { "git": "https://github.com/ghul-lang/ghul-examples", "branch": "main", "directory": "zlib/ghul-zlib" }
 },
-"llvm": { "link-mode": "dynamic" }
+"native": { "link-mode": "dynamic" }
 ```
 
 It keeps zlib's `z_stream` in a `PINNER` across calls to `deflate` and `inflate`, and pins the input and output buffers that the stream points into on the same `PINNER`.
 
 ## linking statically
 
-To link a C library statically, so that the program runs on any Linux, build the library for musl and name the archive in the manifest's `llvm.link`{:text}, or its directory in `llvm.library-paths`{:text}. `ghul build`{:sh} refuses the distribution's own archives, such as `/usr/lib/x86_64-linux-gnu/libz.a`{:text}, which are built for glibc.
+To link a C library statically, so that the program runs on any Linux, build the library for musl and name the archive in the manifest's `native.link`{:text}, or its directory in `native.library-paths`{:text}. `ghul build`{:sh} refuses the distribution's own archives, such as `/usr/lib/x86_64-linux-gnu/libz.a`{:text}, which are built for glibc.
 
 ## what doesn't cross
 
