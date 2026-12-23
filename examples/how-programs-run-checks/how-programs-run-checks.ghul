@@ -1,0 +1,25 @@
+use default
+use Ghul
+
+attempt(what: string, operation: () -> string) is
+    try
+        write_line("{what}: {operation()}")
+    catch e: Exception
+        write_line("{what}: {e.get_type().name}")
+    yrt
+si
+
+let numbers = [1, 2, 3]
+let index = numbers.count
+let zero = index - 3
+let largest = 2_147_483_647 + zero
+let huge = 10_000_000_000.0 + double(zero)
+let absent = ["one", "two"] |> find(s => s =~ "three")
+
+attempt("index past the end", () => "{numbers[index]}")
+attempt("division by zero", () => "{1 / zero}")
+attempt("absent value", () => absent!)
+
+attempt("largest int plus 1", () => "{largest + 1}")
+attempt("300 as a ubyte", () => "{ubyte(300 + zero)}")
+attempt("ten billion as an int", () => "{int(huge)}")

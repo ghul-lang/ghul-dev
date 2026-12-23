@@ -1,0 +1,24 @@
+use IO.Std.write_line
+
+trait Counter is
+    increment() -> int
+si
+
+struct Tally(count: int field public): Counter is
+    increment() -> int is
+        count = count + 1
+        return count
+    si
+si
+
+let tally = Tally(0)
+
+// converting to a trait copies the struct into a box
+let counter: Counter = tally
+let same_box = counter
+
+counter.increment()
+same_box.increment()
+
+write_line("in the box: {counter.increment()}")
+write_line("the original: {tally.count}")

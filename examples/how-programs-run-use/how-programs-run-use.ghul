@@ -1,0 +1,24 @@
+use default
+
+class Connection(name: string): Ghul.Disposable is
+    dispose() is write_line("closed {name}") si
+si
+
+transfer(fail: bool) is
+    let source = use Connection("source")
+    let target = use Connection("target")
+
+    if fail then
+        throw Ghul.Exception("transfer failed")
+    fi
+
+    write_line("transferred")
+si
+
+transfer(false)
+
+try
+    transfer(true)
+catch e: Ghul.Exception
+    write_line("caught: {e.message}")
+yrt

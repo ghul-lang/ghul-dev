@@ -1,0 +1,27 @@
+use IO.Std.write_line
+
+struct Point(x: int field public, y: int field public)
+
+class Marker(x: int public, y: int public)
+
+move_point(p: Point) is
+    // a parameter can't be changed, so copy it first
+    let copy mut = p
+    copy.x = 99
+si
+
+move_marker(m: Marker) is m.x = 99 si
+
+let a = Point(1, 2)
+let b mut = a
+b.x = 50
+move_point(a)
+write_line("struct: a.x = {a.x}, b.x = {b.x}")
+
+let c = Marker(1, 2)
+let d = c
+d.x = 50
+write_line("class: c.x = {c.x}, d.x = {d.x}")
+
+move_marker(c)
+write_line("after move_marker: c.x = {c.x}, d.x = {d.x}")
