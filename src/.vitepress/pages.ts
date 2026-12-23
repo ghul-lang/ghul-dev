@@ -38,6 +38,7 @@ export const SECTIONS = [
   {
     text: 'guides',
     items: [
+      { text: 'how programs run', link: '/how-programs-run' },
       { text: 'runtime library', link: '/runtime-library' },
       { text: 'scripts, the REPL and notebooks', link: '/scripts-and-repl' },
       { text: 'WebAssembly', link: '/webassembly' },

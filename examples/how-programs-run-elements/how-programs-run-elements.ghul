@@ -1,0 +1,12 @@
+use default
+
+struct Point(x: int field public, y: int field public);
+
+let points = [Point(1, 1), Point(2, 2)] |> LIST()
+
+let first mut = points[0]
+first.x = 10
+write_line("{points[0].x}")
+
+points[0] = first
+write_line("{points[0].x}")

@@ -104,6 +104,13 @@ generics-7
 generics-8
 generics-9
 hello-world
+how-programs-run-boxing
+how-programs-run-checks
+how-programs-run-copies
+how-programs-run-elements
+how-programs-run-field
+how-programs-run-ref
+how-programs-run-use
 language-basics-1
 language-basics-16
 language-basics-19

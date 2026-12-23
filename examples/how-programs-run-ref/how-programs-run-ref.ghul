@@ -1,0 +1,9 @@
+use IO.Std.write_line
+
+struct Point(x: int field public, y: int field public);
+
+move_right(p: Point ref) is p!.x = p!.x + 1 si
+
+let point mut = Point(1, 2)
+move_right(point ref)
+write_line("{point.x}")

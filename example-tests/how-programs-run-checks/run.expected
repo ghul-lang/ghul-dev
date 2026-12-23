@@ -1,0 +1,6 @@
+index past the end: IndexOutOfRangeException
+division by zero: DivideByZeroException
+absent value: InvalidOperationException
+largest int plus 1: -2147483648
+300 as a ubyte: 44
+ten billion as an int: 2147483647

@@ -1,0 +1,27 @@
+use IO.Std.write_line
+
+struct Point(x: int field public, y: int field public) is
+    move_right() is x = x + 1 si
+si
+
+class Sprite is
+    position: Point field public
+    target: Point public
+
+    init(start: Point) is
+        position = start
+        target = start
+    si
+si
+
+let sprite = Sprite(Point(0, 0))
+
+// changes the sprite's own struct
+sprite.position.x = 5
+sprite.position.move_right()
+
+// changes the copy that reading the property returns
+sprite.target.move_right()
+
+write_line("position.x = {sprite.position.x}")
+write_line("target.x = {sprite.target.x}")
