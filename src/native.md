@@ -86,7 +86,7 @@ If you build with `--rtti`{:sh}, reflection supports a subset of .NET's. Without
 
 ## code for one target
 
-Write `@IF.llvm()` before a definition or a statement to keep it only in a native build, and `@IF.source_core()` to keep it in both a native and a WebAssembly build. These are the two targets whose core library is compiled from source rather than taken from .NET:
+Write `@IF.native()` before a definition or a statement to keep it only in a native build, and `@IF.source_core()` to keep it in both a native and a WebAssembly build. These are the two targets whose core library is compiled from source rather than taken from .NET:
 
 ```ghul
 use IO.Std.write_line
@@ -98,7 +98,7 @@ si
 @IF.dotnet()
 target_name() -> string => "dotnet"
 
-@IF.llvm()
+@IF.native()
 target_name() -> string => "native"
 ```
 
