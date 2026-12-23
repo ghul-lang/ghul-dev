@@ -6,6 +6,7 @@ import { createHighlighter } from 'shiki'
 import { FALLBACK_VERSIONS, fetchLatestStable } from './nuget-versions'
 import { SECTIONS } from './pages'
 import { renderText } from './render-text'
+import { countingGuard } from './theme/junk-referrers.js'
 import { INDEX_URL } from './theme/rosetta-corpus.js'
 
 // src/, the directory the pages live in: this file sits in src/.vitepress/.
@@ -254,8 +255,9 @@ export default defineConfig({
     // out of the data attribute, and pointing one at a host that is not
     // serving the other silently records nothing. The inline script before
     // it tells the counter not to count the pageview when the browser is
-    // automated, matching events.ts, which sends such a browser nothing.
-    ['script', {}, 'if (typeof navigator !== "undefined" && navigator.webdriver) window.goatcounter = { no_onload: true }'],
+    // automated or the referrer is junk, matching events.ts, which sends
+    // nothing for either.
+    ['script', {}, countingGuard()],
     ['script', { 'data-goatcounter': 'https://ghul.dev/stats/count', async: '', src: 'https://ghul.dev/stats/count.js' }],
     // The Umami trial's counter, proxied at /umami/ (ghul-playground's
     // deploy/README.md, "the Umami trial"). It counts nothing by itself:

@@ -12,8 +12,9 @@
 import { pageTimer } from './time-on-page.js'
 import { reachTracker, partOf, isInSite } from './reach.js'
 import { umamiSender } from './umami.js'
+import { JUNK_REFERRERS, isJunkReferrer } from './junk-referrers.js'
 
-// Three ways to not be counted. Two are the reader's rather than ours.
+// Four ways to not be counted. Two are the reader's rather than ours.
 //
 // `skipgc` is the counter's own opt-out, set by visiting #toggle-goatcounter, and
 // count.js honours it by itself; reading it here only avoids the call.
@@ -25,12 +26,19 @@ import { umamiSender } from './umami.js'
 // browser that is being driven rather than used, and never in one a person is
 // sitting at, so what it does is not counted at all. A driver that clears the
 // flag gets around this, as it gets around every such check; this only keeps
-// the default headless browsers out of the figures. The initial pageview is
-// the counter's own business, and it is told not to count it in config.mts.
+// the default headless browsers out of the figures.
+//
+// A crawler that hides that is not a reader either, and one that names the same
+// junk referrer on every page is known by it: see junk-referrers.js.
+//
+// The initial pageview is the counter's own business, and for these last two it
+// is told not to count it in config.mts.
 export function suppressed() {
   if (typeof window === 'undefined') return true
 
   if (typeof navigator !== 'undefined' && navigator.webdriver) return true
+
+  if (isJunkReferrer(document.referrer, JUNK_REFERRERS)) return true
 
   try {
     if (new URLSearchParams(location.search).has('notrack')) return true
