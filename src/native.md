@@ -57,13 +57,23 @@ A C program can also call ghūl functions. [Calling ghūl from C](/calling-ghul-
 
 ## debugging
 
+If a program ends with an unhandled exception, it writes the exception and a backtrace to standard error:
+
+```text
+Unhandled exception. Ghul.ArgumentOutOfRangeException: index
+   at Collections.LIST.get_Item[int] in ghul-runtime/ghul-core/src/list.ghul:line 76
+   at outer in src/main.ghul:line 9
+```
+
+Each line gives a function, and the file and line it had reached. The names of your own files are relative to the project's directory, so the program doesn't contain paths from the machine that you built it on.
+
 `--debug`{:sh} builds with debug information, into `out/native-debug/`{:text} beside the ordinary build:
 
 ```sh
 ghul build --debug
 ```
 
-A debug build is unoptimized and has line tables and variables, so debuggers and crash backtraces show ghūl file names, lines and variables. `objdump`{:sh} shows the source beside the machine code, and `gdb`{:sh} steps through it:
+A debug build is unoptimized and records variables as well as lines, so a debugger can show both. It also contains the full path of each source file, because a debugger uses the path to find the source. `objdump`{:sh} shows the source beside the machine code, and `gdb`{:sh} steps through it:
 
 ```sh
 objdump -d -S out/native-debug/hello
