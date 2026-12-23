@@ -154,6 +154,8 @@ An object stays in memory for as long as the program can reach it. Don't rely on
 
 The Boehm collector is *conservative*: if a number in memory looks like the address of an object, the collector treats it as a reference. So a native program can occasionally keep an object that it can't reach.
 
+You can build a native program with [an experimental collector written in ghūl](/native#the-experimental-garbage-collector) instead.
+
 ### releasing files and connections
 
 To release something other than memory, such as a file, a connection or a lock, implement `Ghul.Disposable`, and write `use` when you create the object. The program then calls `dispose` at the end of the scope, even if an exception is thrown. It disposes the objects in reverse order:
