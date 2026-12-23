@@ -59,7 +59,7 @@ A C program can also call ghūl functions. [Calling ghūl from C](/calling-ghul-
 
 If a program ends with an unhandled exception, it writes the exception and a backtrace to standard error:
 
-```text
+```plaintext
 Unhandled exception. Ghul.ArgumentOutOfRangeException: index
    at Collections.LIST.get_Item[int] in ghul-runtime/ghul-core/src/list.ghul:line 76
    at outer in src/main.ghul:line 9
