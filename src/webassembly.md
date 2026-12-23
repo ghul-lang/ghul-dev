@@ -90,7 +90,7 @@ Strings, numbers and dates behave as they do in a .NET program configured for in
 
 ## code for one target
 
-Write `@IF.dotnet()` before a definition or a statement to keep it only in a .NET build, `@IF.wasm()` to keep it only in a `wasm` build, and `@IF.llvm()` to keep it only in a [native](/native) build. When the targets need different code, you can write a separate version for each:
+Write `@IF.dotnet()` before a definition or a statement to keep it only in a .NET build, `@IF.wasm()` to keep it only in a `wasm` build, and `@IF.native()` to keep it only in a [native](/native) build. When the targets need different code, you can write a separate version for each:
 
 ```ghul
 use IO.Std.write_line
@@ -111,7 +111,7 @@ target_name() -> string => "wasm"
 
 `@IF.not.wasm()` keeps what it marks in every build except a `wasm` build. The compiler doesn't compile anything that a pragma leaves out of the build, so a `@IF.dotnet()` declaration can call a .NET API the `wasm` target doesn't have. To leave a whole file out of one target, mark its namespace.
 
-The same pragma works with names of your own, which you turn on with the compiler's `--define <name>`{:sh} option. A name you don't turn on is off. The compiler always sets `dotnet`, `wasm` and `llvm` according to the target being built.
+The same pragma works with names of your own, which you turn on with the compiler's `--define <name>`{:sh} option. A name you don't turn on is off. The compiler always sets `dotnet`, `wasm` and `native` according to the target being built.
 
 ## errors
 
