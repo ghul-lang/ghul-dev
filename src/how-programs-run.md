@@ -118,7 +118,9 @@ Memory is the only thing the collector is responsible for. To release anything e
 
 <GhulExample name="how-programs-run-use" />
 
-ghūl doesn't have a way to write a finalizer, a method that the collector calls when it frees an object. On .NET and native, the library's own file objects have one, which closes a file that you forgot about at some later time. On WebAssembly they don't, so the file stays open until the program ends. Write `use`, and you don't depend on either.
+A finalizer is a method that the collector calls before it frees an object. On .NET, a method named `finalize` that doesn't have any arguments is a finalizer, as it is in any .NET class. A WebAssembly or native program never calls it, and .NET doesn't call it for an object that is still there when the program ends, so don't rely on one to release anything.
+
+On .NET and native, the library's own file objects have a finalizer, which closes a file that you forgot to close at some later time. On WebAssembly they don't, so the file stays open until the program ends. If you write `use`, the file is closed at the end of the scope on every target.
 
 ## libraries
 
@@ -162,7 +164,7 @@ An operation that can't succeed throws an exception that you can catch. Arithmet
 ### not checked
 
 - **Fields that aren't assigned yet.** If a constructor calls a method, or passes `self` to other code, before it has assigned every field, that code can read a null from a field whose type isn't optional.
-- **`pure` and `stable`.** When you declare a function `pure` or a property `stable`, the compiler relies on it to keep a [narrowed type](/type-narrowing), and doesn't check that it's true. The compiler also assumes that `get_hash_code` doesn't change anything. If one of these is wrong, the program can treat an object as a type it isn't. The result depends on the target: an exception, a crash, or a wrong value without any error.
+- **`pure` and `stable`.** When you declare a function `pure` or a property `stable`, the compiler relies on it to keep a [narrowed type](/type-narrowing), and doesn't check that it's true. The library also assumes that calling members such as `to_string` and `get_hash_code` doesn't change anything, so don't assign to a field in your own version of one. If one of these is wrong, the program can treat an object as a type it isn't. The result depends on the target: an exception, a crash, or a wrong value without any error.
 - **Threads.** If two threads use the same variable, and at least one changes it, updates can be lost. A thread can also read a struct or an optional while another thread is halfway through writing it, and get part of the old value and part of the new one. A narrowed type doesn't protect you if another thread changes the value between the check and the use. Guard shared data with a mutex or an atomic: see [sharing state](/threads#sharing-state).
 - **Stack overflow.** If a function calls itself too deeply, the program ends. You can't catch it on any target.
 - **Pointers and C functions.** On .NET and native, the compiler and the runtime don't check that a pointer is valid, or that a C function's declaration matches the C code. A mistake can crash the program or change memory that belongs to something else. The compiler reports an `unsafe-pointer` warning each time you make a pointer with a cast or use one. WebAssembly doesn't have pointers. See [calling C libraries](/calling-c).
