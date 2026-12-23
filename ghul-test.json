@@ -12,14 +12,14 @@
             }
         },
 
-        // The native examples: each a ghul-cli project for the llvm target,
+        // The native examples: each a ghul-cli project for the native target,
         // built with the ghul-cli the tool manifest pins and run as a native
         // executable, with whatever compiler and libraries the project's
         // manifest names.
         "native": {
             "build": "ghul-cli",
             "ghul": "dotnet ghul",
-            "ghul_target": "llvm"
+            "ghul_target": "native"
         }
     }
 }

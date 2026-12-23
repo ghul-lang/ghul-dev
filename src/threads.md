@@ -1,7 +1,7 @@
 # threads
 
 ::: tip native and .NET only
-Threads are supported on the [native target](/native) and on .NET. A WebAssembly program runs on a single thread, so you can't run the examples on this page in the browser: build them with `ghul build --target llvm`, or read the output shown beside each one.
+Threads are supported on the [native target](/native) and on .NET. A WebAssembly program runs on a single thread, so you can't run the examples on this page in the browser: build them with `ghul build --target native`, or read the output shown beside each one.
 :::
 
 `start(body)` runs `body` on a new thread and returns at once with the thread: a `Thread[T]` for a body that returns a `T`, or a `Thread` for one that returns nothing. `join()` waits for the thread to finish and returns what its body returned. If the body threw, `join()` throws the same exception, every time it is called:

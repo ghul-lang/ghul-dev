@@ -1,5 +1,5 @@
 // An example is native exactly when its directory holds a ghul-project.json,
-// the ghul-cli project the example tool builds it with for the llvm target.
+// the ghul-cli project the example tool builds it with for the native target.
 // The embedded editor never opens a native example, so one is never also
 // marked as running on WebAssembly.
 
