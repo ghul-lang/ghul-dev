@@ -82,6 +82,31 @@ gdb out/native-debug/hello
 
 `--optimise <0-3>`{:sh} sets the optimization level, which is otherwise 2, or 0 for a debug build. `ghul`{:sh} puts a build at another level in a separate directory, such as `out/native-O3/`{:text}, or `out/native-debug-O2/`{:text} for an optimized build with debug information. You can set a default level in the manifest's `options`{:text}, as `"optimise": 3`{:text}.
 
+## the experimental garbage collector
+
+A native program uses the Boehm collector by default. You can build it with a collector written in ghūl instead. This collector is experimental. It is part of ghul-runtime and is compiled with your program. To turn it on, set `collector` in the `native` section of `ghul-project.json`{:text}:
+
+```json
+"native": { "collector": "ghul" }
+```
+
+You need `ghul`{:sh} 13.4 or later, and compiler 97.14 or later. To go back to the default collector, remove the setting or set it to `default`.
+
+The collector has these limits:
+
+- The program runs on one thread. Starting a thread throws `NotSupportedException`. If C code calls the program from a second thread, the program reports the error and ends.
+- You can only build a statically linked executable with it. `ghul`{:sh} reports an error if you combine it with `"link-mode": "dynamic"`{:text}, an object file for a C program, or `--code-generator ghul`{:sh}. The REPL always uses the default collector.
+- The build can fail on some functions, such as one that uses values of a union like `Result`. The error names the function and says that the collector can't follow a reference in it. Rewrite the function, or build with the default collector.
+- If the only reference to an object is an address that you keep as a number, in another object or in a global, the collector frees the object. Keep a reference to the object as well.
+
+To test a program with it, set `COLLECT_EVERY`{:sh} when you run the program. With `COLLECT_EVERY=100`{:sh}, the program collects at every hundredth allocation and overwrites each object it frees, so a mistake shows up soon after it happens:
+
+```sh
+COLLECT_EVERY=100 ghul run
+```
+
+See [garbage collection](/how-programs-run#garbage-collection) for a comparison of the default collectors of the three targets.
+
 ## differences from .NET
 
 The compiler supports the whole language on the native target except `decimal`.
