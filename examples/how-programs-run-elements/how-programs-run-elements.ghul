@@ -1,6 +1,6 @@
 use default
 
-struct Point(x: int field public, y: int field public);
+struct Point(x: int field public, y: int field public)
 
 let points = [Point(1, 1), Point(2, 2)] |> LIST()
 

@@ -1,8 +1,8 @@
 use IO.Std.write_line
 
-struct Point(x: int field public, y: int field public);
+struct Point(x: int field public, y: int field public)
 
-class Marker(x: int public, y: int public);
+class Marker(x: int public, y: int public)
 
 move_point(p: Point) is
     // a parameter can't be changed, so copy it first
