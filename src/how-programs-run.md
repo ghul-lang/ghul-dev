@@ -234,7 +234,7 @@ The compiler and the runtime don't protect you from these mistakes:
 | --- | --- |
 | a constructor calls a method, or passes `self` to other code, before it has assigned every field | the other code reads null from a field whose type isn't optional |
 | a function declared `pure`, or a property declared `stable`, isn't | the program uses an object as the wrong type: it throws an exception, crashes, or gives a wrong value |
-| your own `to_string` or `get_hash_code` assigns to a field | the program uses an object as the wrong type, because the library assumes that calling these members doesn't change anything |
+| your own `to_string` or `get_hash_code` assigns to a field | the program uses an object as the wrong type, because the library assumes that calling these members doesn't change anything. The compiler gives a `store-in-trusted-override` warning for the assignment ([narrowing](/type-narrowing)) |
 | two threads change one variable | an update is lost |
 | one thread reads a struct or an optional while another assigns it | the reader gets part of the old value and part of the new one |
 | one thread changes a value after another has tested it | the [narrowed type](/type-narrowing) is wrong |
