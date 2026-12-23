@@ -205,12 +205,10 @@ You can catch the exceptions that these operations throw:
 
 | operation | result |
 | --- | --- |
-| an index outside an array, a `LIST` or a `VECTOR` | throws an exception |
-| an index outside a string | throws an exception on .NET and native, [ends the program on WebAssembly](https://github.com/ghul-lang/ghul/issues/4582) |
+| an index outside an array, a `LIST`, a `VECTOR` or a string | throws an exception |
 | `!` on an absent value | throws an exception |
 | using a member of a null reference | throws `NullReferenceException` |
 | a failed cast to a class or a trait | throws `InvalidCastException` |
-| a failed cast from `object` to a value type | throws `InvalidCastException` on native, [gives the type's default value on .NET and WebAssembly](https://github.com/ghul-lang/ghul/issues/4583) |
 | integer division by zero | throws `DivideByZeroException` |
 
 These operations always give a value:
@@ -222,6 +220,7 @@ These operations always give a value:
 | converting a floating point number to `int` or `long` | drops the fraction |
 | ... if the number is out of range | gives the type's smallest or largest value |
 | ... if the number is a NaN | gives 0 |
+| a failed cast from `object` to a value type | gives the type's default value |
 | reading a field that hasn't been assigned | gives zero, `false` or null |
 
 <GhulExample name="how-programs-run-checks" />
