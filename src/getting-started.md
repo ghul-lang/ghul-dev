@@ -85,7 +85,7 @@ On Linux, `ghul new`{:sh} makes a project that builds a [native executable](/nat
 
 ### with the .NET SDK
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and an editor, and get some ghūl code to start from: clone the scratchpad or the examples repository above, or start a project of your own from the [repository template](https://github.com/ghul-lang/ghul-repository-template). Each repository pins the compiler as a local .NET tool; run `dotnet tool restore`{:sh} to fetch it. A ghūl .NET SDK project is a `.ghulproj`{:text} file, and you build it with `dotnet build`{:sh}.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and an editor, and get some ghūl code to start from: clone the scratchpad or the examples repository above. Each repository pins the compiler as a local .NET tool; run `dotnet tool restore`{:sh} to fetch it. A ghūl .NET SDK project is a `.ghulproj`{:text} file, and you build it with `dotnet build`{:sh}.
 
 With the SDK installed, you can install the `ghul`{:sh} command as a .NET tool instead. It runs a single `.ghul`{:text} file directly, or starts an interactive session, as [scripts, the REPL and notebooks](/scripts-and-repl) describes:
 
@@ -122,4 +122,4 @@ dotnet pack
 
 A ghūl project can reference NuGet packages and produce libraries or executables, and you can pack and publish it exactly like a C# project.
 
-To set up a project from scratch, or for more on the template, see [creating a project](/tooling.html#creating-a-project) on the tooling page.
+To set up a project from scratch, or from a template, see [creating a project](/tooling.html#creating-a-project) on the tooling page.

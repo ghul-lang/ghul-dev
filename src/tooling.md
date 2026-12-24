@@ -70,6 +70,8 @@ The [ghūl language extension](https://marketplace.visualstudio.com/items?itemNa
 - signature help
 - source code formatting
 
+If you open a `ghul-project.json`{:text} project and the `ghul`{:sh} command isn't installed, the extension asks whether to install it.
+
 Behind the scenes the extension runs the ghūl compiler in its analysis mode. When you open a project, the extension starts the compiler - for a `.ghulproj`{:text} project, after restoring its NuGet packages and building it - and the compiler reads every source file and builds its analysis of the project; even for a small project this takes a few seconds. The compiler then stays resident and updates that analysis incrementally as you edit, reporting diagnostics back into the editor, so hover and completion typically respond in a few milliseconds regardless of project size.
 
 On large projects the extension updates this analysis in two stages: a quick partial pass over the file you are editing, followed by a full pass once you pause. This is usually invisible, though it does mean a diagnostic can occasionally appear or disappear a moment after an edit.
@@ -88,11 +90,17 @@ The package installs the command `ghul-language-server`{:text}; point your edito
 
 ## dev containers
 
-The ghūl repository template and the examples repo both include a `.devcontainer` configured to use a standard .NET 10 dev container image - for example [`mcr.microsoft.com/devcontainers/dotnet:10.0`](https://hub.docker.com/r/microsoft/devcontainers-dotnet). Open the project in VS Code with the Dev Containers extension, or in a GitHub Codespace, and `dotnet tool restore`{:sh} will install the compiler from the local tool manifest. Any image with the .NET 10 SDK and `dotnet`{:text} on the PATH will work.
+If you build a project with the `ghul`{:sh} command and it doesn't target .NET, you don't need the .NET SDK. The [ghūl repository template](https://github.com/ghul-lang/ghul-repository-template) includes a `.devcontainer`{:text} that uses a plain Debian image. Open the project in VS Code with the Dev Containers extension, or in a GitHub Codespace, and the ghūl language extension installs `ghul`{:sh}.
+
+For a `.ghulproj`{:text} project, use an image with the .NET 10 SDK, as the examples repository does. Run `dotnet tool restore`{:sh} to install the compiler from the local tool manifest.
 
 ## creating a project
 
-`ghul new hello`{:sh} creates a `ghul-project.json`{:text} project, as [getting started](/getting-started#with-the-ghul-command) shows, and its `--target`{:sh} option chooses the targets `ghul`{:sh} builds the project for. The methods below create a `.ghulproj`{:text} project.
+`ghul new hello`{:sh} creates a `ghul-project.json`{:text} project, as [getting started](/getting-started#with-the-ghul-command) shows. Use its `--target`{:sh} option to choose the targets `ghul`{:sh} builds the project for.
+
+To start a project in a new GitHub repository, use the [ghūl repository template](https://github.com/ghul-lang/ghul-repository-template). It has a `ghul-project.json`{:text} project that builds a native Linux program, with a test, a dev container and a GitHub Actions workflow.
+
+The methods below create a `.ghulproj`{:text} project.
 
 ### from a project template
 
@@ -103,10 +111,6 @@ dotnet new install ghul.templates
 ```
 
 Once you have installed the package, you can use `dotnet new`{:sh} to scaffold a ghūl project pre-configured with a `.ghulproj`{:text}, the compiler pinned as a local tool, and a starting source file.
-
-### from the repository template
-
-If you create a new GitHub repo from the [ghūl repository template](https://github.com/ghul-lang/ghul-repository-template), the compiler is already configured as a local .NET tool in your project folder - run `dotnet tool restore`{:sh} to restore it.
 
 ### from scratch
 
