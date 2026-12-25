@@ -13,7 +13,9 @@
             "version": ">=64.0.0"
         },
         "ghul-os-sdk": {
-            "path": "/home/degory/src/ghul-language/worktrees/ghul-os/two-programs/sdk"
+            "git": "https://github.com/ghul-lang/ghul-os",
+            "version": "0.1.0",
+            "directory": "sdk"
         }
     },
     "diagnostics": {
