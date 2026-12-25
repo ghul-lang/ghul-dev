@@ -1,4 +1,4 @@
-// A service that counts the words in a text.
+// a service that counts the words in a text
 use default
 use Concurrency.Future
 use Connections.Error
@@ -19,6 +19,6 @@ entry() -> Future is
 
     operations.operation[string, Counts]("count", count)
 
-    // The last argument is for text that a program sends without connecting.
+    // the last argument is for text sent without connecting
     await Connections.SERVER(Program.port("port"), operations, text => write_line("ignored some text")).serve()
 si
