@@ -11,18 +11,18 @@ The source is at [ghul-lang/ghul-os](https://github.com/ghul-lang/ghul-os). You 
 You type ghūl at the shell's prompt. The compiler compiles each line, and the shell runs it and shows the result:
 
 ```plaintext
-> 6 * 7
+1> 6 * 7
 int: 42
-> struct POINT(x: int public, y: int public)
-> double(n: int) -> int => n * 2
-> let points = [POINT(1, 2)] |> LIST(), count mut = double(20)
-> points.add(POINT(count, 4)); count = count + 1
-> "{points} {count}"
+2> struct POINT(x: int public, y: int public)
+3> double(n: int) -> int => n * 2
+4> let points = [POINT(1, 2)] |> LIST(), count mut = double(20)
+5> points.add(POINT(count, 4)); count = count + 1
+6> "{points} {count}"
 string: [POINT(x = 1, y = 2), POINT(x = 40, y = 4)] 41
-> points.clear(); while true do od
+7> points.clear(); while true do od
 ^C
 the line was interrupted, and what it did was undone
-> points.count
+8> points.count
 int: 2
 ```
 
