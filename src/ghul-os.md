@@ -28,6 +28,13 @@ int: 2
 
 `points.clear(); while true do od`{:ghul} clears the list and then never ends. Pressing Ctrl-C stops it, and the list has its two points again. One program runs all your lines, and it marks its state before each one. If a line crashes, or you interrupt it, the kernel puts the program's memory back to how it was at the mark.
 
+You can also draw a picture with [ghul-raster](https://github.com/ghul-lang/ghul-raster), and show it below the prompt. It scrolls with the text:
+
+```ghul
+let image = Raster.IMAGE(200, 100); image.clear(255ub, 255ub, 255ub); image.line(10.0, 90.0, 190.0, 10.0)
+show(image)
+```
+
 ## programs and services
 
 Each program has its own memory and its own garbage collector, and can't reach the memory of another unless the two agree to share some. If a program crashes, the kernel stops it and the others carry on.
@@ -56,6 +63,10 @@ hat: 1
 ```
 
 A call returns a future, so a program can carry on with other work while it waits for the answer. When a program ends, the kernel stops the programs that it started, so the service stops when its caller ends.
+
+## windows
+
+A program that is given the display service can open windows with [ghul-gui](https://github.com/ghul-lang/ghul-gui), which draws buttons, text fields and other widgets. One window is in front at a time, in the middle of the screen, and it gets the keys and the mouse. [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md#windows) says what to add to a program that opens one.
 
 ## trying it
 
