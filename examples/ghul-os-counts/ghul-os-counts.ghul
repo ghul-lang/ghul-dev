@@ -2,7 +2,7 @@
 use Collections.LIST
 
 @reflected()
-struct Count(word: string public, times: int public);
+struct Count(word: string public, times: int public)
 
 @reflected()
-struct Counts(words: LIST[Count] public);
+struct Counts(words: LIST[Count] public)
