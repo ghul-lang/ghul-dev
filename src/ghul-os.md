@@ -66,7 +66,7 @@ A call returns a future, so a program can carry on with other work while it wait
 
 ## windows
 
-A program that is given the display service can open windows with [ghul-gui](https://github.com/ghul-lang/ghul-gui), which draws buttons, text fields and other widgets. One window is in front at a time, in the middle of the screen, and it gets the keys and the mouse. [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md#windows) says what to add to a program that opens one.
+If you give a program the display service, it can open windows with [ghul-gui](https://github.com/ghul-lang/ghul-gui), which draws buttons, text fields and other widgets. One window is in front at a time, in the middle of the screen, and it gets the keys and the mouse. [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md#windows) describes what you add to a program to use it.
 
 ## trying it
 
