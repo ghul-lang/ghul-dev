@@ -7,6 +7,7 @@ namespace Analysis.Protocol is
     use System.Text.Json.JsonSerializer
     use System.Text.Json.JsonSerializerOptions
     use Ghul
+    use Ghul.Pipes.map
 
     use Collections.LIST
 
@@ -138,10 +139,8 @@ namespace Analysis.Protocol is
             _process.standard_input.flush()
         si
 
-        send_edit(path: string, source: string) is
-            let files = LIST[EDIT_FILE]()
-            files.add(EDIT_FILE(path, source))
-            write_request(Request.EDIT(files))
+        send_edit(sources: Collections.Iterable[(path: string, source: string)]) is
+            write_request(Request.EDIT(sources |> map(s => EDIT_FILE(s.path, s.source)) |> LIST()))
         si
 
         // Fire-and-forget: no response frame. Declares `path` open so the

@@ -103,6 +103,12 @@ native-example-tests/calling-c-1/
 dotnet ghul-test --config native native-example-tests
 ```
 
+A native example whose manifest's `kind` is `library` is compiled and not run.
+The ghūl OS examples are like this: they only run on ghūl OS, so they are
+compiled here against its library, and ghul-os's own `calls` test runs the same
+programs. If you change one, change the other. Such a directory doesn't have a
+`run.expected`.
+
 The build uses the compiler and libraries the manifest names, the newest
 releases unless it says otherwise, and ghul-cli fetches them, with ghul-llvm,
 on first use. A native example is compiled and run only by the example tool and

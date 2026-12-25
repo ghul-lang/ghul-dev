@@ -9,7 +9,8 @@ import { EXAMPLES_SECTION } from './examples'
 // (the overview and how to install), "tour" shows what the language can
 // express - one page per paradigm, read in order or dipped into - "guides"
 // are practical how-tos, "reference" is for looking things up, "examples"
-// are whole programs from ghul-examples, one per page, and "about"
+// are whole programs from ghul-examples, one per page, "ghūl OS" is about an
+// operating system written in the language, and "about"
 // is the project itself: its story, and how the site treats its readers.
 export const SECTIONS = [
   {
@@ -68,6 +69,12 @@ export const SECTIONS = [
     text: 'rosetta code',
     items: [
       { text: 'tasks', link: '/rosetta/' },
+    ],
+  },
+  {
+    text: 'ghūl OS',
+    items: [
+      { text: 'overview', link: '/ghul-os' },
     ],
   },
   {

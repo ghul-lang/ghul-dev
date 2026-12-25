@@ -1,0 +1,27 @@
+{
+    "name": "ghul-os-counter",
+    "kind": "library",
+    "targets": [
+        "native"
+    ],
+    "sources": [
+        "ghul-os-counter.ghul",
+        "../ghul-os-counts/ghul-os-counts.ghul"
+    ],
+    "dependencies": {
+        "ghul-runtime": {
+            "version": ">=64.0.0"
+        },
+        "ghul-os-sdk": {
+            "path": "/home/degory/src/ghul-language/worktrees/ghul-os/two-programs/sdk"
+        }
+    },
+    "diagnostics": {
+        "suppress": [
+            "cast-may-throw",
+            "dead-case-else",
+            "non-pascal-case-name",
+            "synthesized-equality-fallback"
+        ]
+    }
+}

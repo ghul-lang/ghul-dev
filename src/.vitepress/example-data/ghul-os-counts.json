@@ -1,0 +1,43 @@
+{
+  "name": "ghul-os-counts",
+  "snippet": false,
+  "wasm": false,
+  "native": true,
+  "code": "// What the service answers with.\nuse Collections.LIST\n\n@reflected()\nstruct Count(word: string public, times: int public);\n\n@reflected()\nstruct Counts(words: LIST[Count] public);",
+  "fullSource": "// What the service answers with.\nuse Collections.LIST\n\n@reflected()\nstruct Count(word: string public, times: int public);\n\n@reflected()\nstruct Counts(words: LIST[Count] public);\n",
+  "hiddenBefore": false,
+  "hiddenAfter": false,
+  "hiddenGapsAfterLine": [],
+  "output": "",
+  "diagnostics": [],
+  "hovers": [
+    { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 12, "text": "struct Count(word: string, times: int)", "signature": "struct Count(word: string, times: int)", "kindLabel": "struct" },
+    { "startLine": 5, "startColumn": 14, "endLine": 5, "endColumn": 17, "text": "Count.word: string", "signature": "Count.word: string", "kindLabel": "pure instance property" },
+    { "startLine": 5, "startColumn": 35, "endLine": 5, "endColumn": 39, "text": "Count.times: int", "signature": "Count.times: int", "kindLabel": "pure instance property" },
+    { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 51, "text": "Count.init(word: string, times: int)", "signature": "Count.init(word: string, times: int)", "kindLabel": "constructor" },
+    { "startLine": 5, "startColumn": 14, "endLine": 5, "endColumn": 32, "text": "string.=~(other: string) -> bool", "signature": "string.=~(other: string) -> bool", "kindLabel": "pure method" },
+    { "startLine": 5, "startColumn": 35, "endLine": 5, "endColumn": 51, "text": "int.=~(other: int) -> bool", "signature": "int.=~(other: int) -> bool", "kindLabel": "pure method" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 25, "text": "class string", "signature": "class string", "kindLabel": "class" },
+    { "startLine": 5, "startColumn": 42, "endLine": 5, "endColumn": 44, "text": "struct int", "signature": "struct int", "kindLabel": "struct" },
+    { "startLine": 8, "startColumn": 8, "endLine": 8, "endColumn": 13, "text": "struct Counts(words: LIST[Count])", "signature": "struct Counts(words: LIST[Count])", "kindLabel": "struct" },
+    { "startLine": 8, "startColumn": 15, "endLine": 8, "endColumn": 19, "text": "Counts.words: LIST[Count]", "signature": "Counts.words: LIST[Count]", "kindLabel": "pure instance property" },
+    { "startLine": 8, "startColumn": 8, "endLine": 8, "endColumn": 39, "text": "Counts.init(words: LIST[Count])", "signature": "Counts.init(words: LIST[Count])", "kindLabel": "constructor" },
+    { "startLine": 8, "startColumn": 15, "endLine": 8, "endColumn": 39, "text": "LIST[Count].get_Item(index: int) -> Count", "signature": "LIST[Count].get_Item(index: int) -> Count", "kindLabel": "pure method" },
+    { "startLine": 8, "startColumn": 27, "endLine": 8, "endColumn": 31, "text": "struct Count(word: string, times: int)", "signature": "struct Count(word: string, times: int)", "kindLabel": "struct" },
+    { "startLine": 8, "startColumn": 22, "endLine": 8, "endColumn": 25, "text": "class LIST[T]", "signature": "class LIST[T]", "kindLabel": "class" },
+    { "startLine": 2, "startColumn": 17, "endLine": 2, "endColumn": 20, "text": "class LIST[T]", "signature": "class LIST[T]", "kindLabel": "class" }
+  ],
+  "inlayHints": [],
+  "semanticTokens": [
+    { "startLine": 2, "startColumn": 17, "endLine": 2, "endColumn": 20, "tokenType": "class" },
+    { "startLine": 5, "startColumn": 8, "endLine": 5, "endColumn": 12, "tokenType": "struct" },
+    { "startLine": 5, "startColumn": 14, "endLine": 5, "endColumn": 17, "tokenType": "property" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 25, "tokenType": "class" },
+    { "startLine": 5, "startColumn": 35, "endLine": 5, "endColumn": 39, "tokenType": "property" },
+    { "startLine": 5, "startColumn": 42, "endLine": 5, "endColumn": 44, "tokenType": "struct" },
+    { "startLine": 8, "startColumn": 8, "endLine": 8, "endColumn": 13, "tokenType": "struct" },
+    { "startLine": 8, "startColumn": 15, "endLine": 8, "endColumn": 19, "tokenType": "property" },
+    { "startLine": 8, "startColumn": 22, "endLine": 8, "endColumn": 25, "tokenType": "class" },
+    { "startLine": 8, "startColumn": 27, "endLine": 8, "endColumn": 31, "tokenType": "struct" }
+  ]
+}
