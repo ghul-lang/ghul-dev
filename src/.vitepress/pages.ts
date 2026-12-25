@@ -77,6 +77,7 @@ export const SECTIONS = [
       { text: 'history', link: '/history' },
       { text: 'resources', link: '/resources' },
       { text: 'privacy', link: '/privacy' },
+      { text: 'license', link: '/license' },
     ],
   },
 ]

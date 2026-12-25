@@ -173,3 +173,14 @@ body.ghul-example-expanded-open {
   font-weight: 500;
   color: var(--vp-c-brand-1);
 }
+
+/* The license line at the foot of each page. */
+.page-license {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.page-license a {
+  text-decoration: underline;
+}
