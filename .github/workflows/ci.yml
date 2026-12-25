@@ -5,6 +5,12 @@ on:
     types: [opened, synchronize, reopened]
     branches: [ main ]
 
+# A newer push to a pull request makes the run in flight useless, so it is
+# cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CI: true
 
