@@ -28,12 +28,16 @@ int: 2
 
 `points.clear(); while true do od`{:ghul} clears the list and then never ends. Pressing Ctrl-C stops it, and the list has its two points again. One program runs all your lines, and it marks its state before each one. If a line crashes, or you interrupt it, the kernel puts the program's memory back to how it was at the mark.
 
-You can also draw a picture with [ghul-raster](https://github.com/ghul-lang/ghul-raster), and show it below the prompt. It scrolls with the text:
+You can also draw a picture with [ghul-raster](https://github.com/ghul-lang/ghul-raster), and show it below the prompt:
 
 ```ghul
-let image = Raster.IMAGE(200, 100); image.clear(255ub, 255ub, 255ub); image.line(10.0, 90.0, 190.0, 10.0)
+let image = Raster.IMAGE(200, 100)
+image.clear(255ub, 255ub, 255ub)
+image.line(10.0, 90.0, 190.0, 10.0)
 show(image)
 ```
+
+You can keep a program in a file too. `edit("hello.ghul")`{:ghul} opens the file in a text editor, and `run("hello.ghul")`{:ghul} compiles the program and runs it. The program can read what you type.
 
 ## programs and services
 
