@@ -10,5 +10,10 @@ const { Layout } = DefaultTheme
     <template #aside-outline-before>
       <RosettaAside />
     </template>
+    <template #doc-after>
+      <p class="page-license">
+        Text and images: <a href="/license">CC BY-SA 4.0</a>. Example programs: <a href="/license">MIT</a>.
+      </p>
+    </template>
   </Layout>
 </template>
