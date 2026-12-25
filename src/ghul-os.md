@@ -91,7 +91,7 @@ To build the two programs above, run them on the system and check what they writ
 ./test.sh calls
 ```
 
-[The README](https://github.com/ghul-lang/ghul-os#starting-it) has the commands that build a disk with the shell and the compiler, and start it. That takes several minutes the first time, and about 5 GB of memory.
+[The README](https://github.com/ghul-lang/ghul-os#starting-it) has the commands that build a disk with the shell and the compiler, and start it. The first build takes several minutes, and it needs about 5 GB of memory.
 
 ## what it can't do
 
