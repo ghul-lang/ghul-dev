@@ -147,6 +147,8 @@ export function renderPage(markdown: string, dataDir: string) {
     },
   )
 
+  text = text.replace(/<GhulOsDiagram\s+description="([^"]*)"\s*\/>/g, '$1')
+
   text = renderContainers(text)
 
   // `` `x`{:xml} `` picks a highlighting language for one inline span; the

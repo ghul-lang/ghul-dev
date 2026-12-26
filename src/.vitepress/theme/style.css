@@ -184,3 +184,10 @@ body.ghul-example-expanded-open {
 .page-license a {
   text-decoration: underline;
 }
+
+/* The draw.io diagrams are black on white. In the dark theme, invert them and
+   let the page's background show through the black. */
+.dark .vp-doc img[src$='.drawio.svg'] {
+  filter: invert(1);
+  mix-blend-mode: lighten;
+}
