@@ -76,10 +76,31 @@ If you give a program the display service, it can open windows with [ghul-gui](h
 
 ## trying it
 
-You need a Linux computer with an x86-64 processor, the [`ghul`{:sh} command](/getting-started), GNU binutils, QEMU and the OVMF firmware. On Debian or Ubuntu, install the last three with:
+You need a Linux computer with an x86-64 processor. Each [release](https://github.com/ghul-lang/ghul-os/releases) has the kernel, a disk image and a script that starts them in QEMU. On Debian or Ubuntu, run:
 
 ```sh
-sudo apt-get install binutils ovmf qemu-system-x86
+sudo apt-get install ovmf qemu-system-x86
+curl -fLO https://github.com/ghul-lang/ghul-os/releases/latest/download/ghul-os-x86-64.tar.xz
+tar -xf ghul-os-x86-64.tar.xz
+ghul-os/start.sh
+```
+
+The virtual machine has 3 GB of memory. If you don't have access to `/dev/kvm`, the system still runs, but much more slowly.
+
+The disk has the shell, the compiler and about 1,700 programs from [Rosetta Code](https://rosettacode.org). To run one of them, type:
+
+```ghul
+run("rosetta/fizzbuzz")
+```
+
+`exit()`{:ghul} shuts the system down.
+
+### building it
+
+To build the system from its source, you also need the [`ghul`{:sh} command](/getting-started) and GNU binutils:
+
+```sh
+sudo apt-get install binutils
 ```
 
 To build a small kernel that writes a line and halts, and boot it in QEMU:
