@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+  <rect width="720" height="332" rx="10" fill="#ffffff"/>
+  <g fill="#0f172a">
+    <g fill="#dbeafe" stroke="#3b82f6"><rect x="150" y="20" width="120" height="44" rx="6"/><rect x="290" y="20" width="120" height="44" rx="6"/><rect x="430" y="20" width="270" height="44" rx="6"/></g>
+    <text x="210" y="47">shell</text><text x="350" y="47">compiler</text><text x="565" y="47">your programs</text>
+    <g fill="#dcfce7" stroke="#22c55e"><rect x="150" y="124" width="120" height="44" rx="6"/><rect x="290" y="124" width="120" height="44" rx="6"/><rect x="430" y="124" width="120" height="44" rx="6"/><rect x="580" y="124" width="120" height="44" rx="6"/></g>
+    <text x="210" y="151">display</text><text x="350" y="151">console</text><text x="490" y="151">files</text><text x="640" y="151">disk driver</text>
+    <rect x="150" y="196" width="550" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b"/><text x="425" y="223">memory, taking turns, passing on calls, lending devices</text>
+    <rect x="150" y="268" width="550" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="425" y="295">processor, memory, screen, keyboard, mouse, disk</text>
+    <g text-anchor="start" fill="#334155" font-weight="600"><text x="20" y="47">programs</text><text x="20" y="143">services</text><text x="20" y="223">kernel</text><text x="20" y="295">machine</text></g>
+    <text x="20" y="161" text-anchor="start" fill="#64748b" font-size="13">also programs</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none"><path d="M150 70V76H700V70M150 118V112H550V118"/><g marker-end="url(#a)"><path d="M350 76V110"/><path d="M550 146H578"/><path d="M290 146H272"/></g></g>
+  <text x="362" y="99" text-anchor="start" fill="#475569" font-size="13">call</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+    "name": "ghul-os-counts",
+    "kind": "library",
+    "targets": ["native"],
+    "sources": ["ghul-os-counts.ghul"],
+    "dependencies": {
+        "ghul-runtime": { "version": ">=64.0.0" }
+    }
+}

@@ -259,6 +259,7 @@ namespace ExampleTool is
         let output: string mut
         let analyser_program mut = "dotnet"
         let analyser_arguments mut = ""
+        let other_sources mut = LIST[string]()
         let native = File.exists(Path.combine(example_dir, "ghul-project.json"))
 
         if native then
@@ -273,13 +274,17 @@ namespace ExampleTool is
             let executable = Path.combine(example_dir, "out", "native", _manifest_name(example_dir))
 
             raw_diagnostics = _parse_diagnostics(full_output, source_path)
-            compiled = build.exit_code == 0 /\ File.exists(executable)
+            // ghul-cli builds a library without linking it, so it has nothing to run.
+            let library = _manifest_text(example_dir, "kind") =~ "library"
+
+            compiled = build.exit_code == 0 /\ (library \/ File.exists(executable))
             reference_arguments = ""
             error_output = full_output
-            output = if compiled then run_process(executable, "", example_dir).standard_output else "" fi
+            output = if compiled /\ !library then run_process(executable, "", example_dir).standard_output else "" fi
 
             let response_file = Path.combine(Path.get_temp_path(), "example-tool-{name}-{System.Environment.process_id}.rsp")
-            let written = run_process("dotnet", "ghul project response-file --target native --output \"{response_file}\"", example_dir)
+            let globs_file = "{response_file}.sources"
+            let written = run_process("dotnet", "ghul project response-file --target native --output \"{response_file}\" --source-globs \"{globs_file}\"", example_dir)
             let compiler = run_process("dotnet", "ghul project compiler --target native", example_dir)
 
             if written.exit_code != 0 \/ compiler.exit_code != 0 then
@@ -288,6 +293,7 @@ namespace ExampleTool is
                 return false
             fi
 
+            other_sources = _other_sources(example_dir, source_file, globs_file)
             analyser_program = compiler.standard_output.trim()
             analyser_arguments = "--analyse @\"{response_file}\""
         elif project? then
@@ -396,7 +402,7 @@ namespace ExampleTool is
             return false
         fi
 
-        let collected = _collect_hovers_and_tokens(example_dir, source_file, source, analyser_program, analyser_arguments)
+        let collected = _collect_hovers_and_tokens(example_dir, source_file, source, other_sources, analyser_program, analyser_arguments)
 
         let diagnostics = LIST[DIAGNOSTIC]()
         for diagnostic in raw_diagnostics do
@@ -431,7 +437,8 @@ namespace ExampleTool is
     // the edit so the analyser records this file's editor-only inlay hints
     // during compile-expressions.
     _collect_hovers_and_tokens(
-        example_dir: string, source_file: string, source: string, analyser_program: string, analyser_arguments: string
+        example_dir: string, source_file: string, source: string, other_sources: LIST[string],
+        analyser_program: string, analyser_arguments: string
     ) -> (
         region: VISIBLE_REGION,
         hovers: LIST[HOVER],
@@ -442,7 +449,10 @@ namespace ExampleTool is
 
         analyser.send_set_open_files(source_file)
 
-        analyser.send_edit(source_file, source)
+        analyser.send_edit(
+            [(path = source_file, source = source)] ++
+                (other_sources |> map(path => (path = path, source = File.read_all_text(Path.combine(example_dir, path)))))
+        )
         analyser.read_response()   // diagnostics
 
         analyser.send_hover_map(source_file)
@@ -541,18 +551,37 @@ namespace ExampleTool is
         return flags.to_string()
     si
 
+    // The sources that a native example's manifest names besides its own, such
+    // as types that it shares with another example, relative to the example.
+    _other_sources(example_dir: string, source_file: string, globs_file: string) -> LIST[string] is
+        let result = LIST[string]()
+
+        for glob in File.read_all_lines(globs_file) |> filter(line => line.length > 0) do
+            let directory = Path.get_directory_name(glob) ?? ""
+
+            for file in Directory.get_files(Path.combine(example_dir, directory), Path.get_file_name(glob)!) do
+                let path = Path.combine(directory, Path.get_file_name(file)!)
+
+                if !(path =~ source_file) then
+                    result.add(path)
+                fi
+            od
+        od
+
+        return result
+    si
+
     // The name a native example's manifest gives its program, which names
     // the executable ghul-cli writes to out/native/.
-    _manifest_name(example_dir: string) -> string is
+    _manifest_name(example_dir: string) -> string =>
+        _manifest_text(example_dir, "name") ?? Path.get_file_name(example_dir)!
+
+    _manifest_text(example_dir: string, key: string) -> string? is
         let text = File.read_all_text(Path.combine(example_dir, "ghul-project.json"))
         let use document = System.Text.Json.JsonDocument.parse(text, _)
         let element: System.Text.Json.JsonElement mut
 
-        if document.root_element.try_get_property("name", element ref) then
-            return element.get_string() ?? Path.get_file_name(example_dir)!
-        fi
-
-        return Path.get_file_name(example_dir)!
+        return if document.root_element.try_get_property(key, element ref) then element.get_string() else null fi
     si
 
     // The .ghulproj in an example directory, or null for a bare-source

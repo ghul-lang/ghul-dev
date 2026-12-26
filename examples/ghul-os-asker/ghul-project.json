@@ -1,0 +1,29 @@
+{
+    "name": "ghul-os-asker",
+    "kind": "library",
+    "targets": [
+        "native"
+    ],
+    "sources": [
+        "ghul-os-asker.ghul",
+        "../ghul-os-counts/ghul-os-counts.ghul"
+    ],
+    "dependencies": {
+        "ghul-runtime": {
+            "version": ">=64.0.0"
+        },
+        "ghul-os-sdk": {
+            "git": "https://github.com/ghul-lang/ghul-os",
+            "version": "0.1.0",
+            "directory": "sdk"
+        }
+    },
+    "diagnostics": {
+        "suppress": [
+            "cast-may-throw",
+            "dead-case-else",
+            "non-pascal-case-name",
+            "synthesized-equality-fallback"
+        ]
+    }
+}

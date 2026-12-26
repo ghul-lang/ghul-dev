@@ -47,12 +47,16 @@ test('the C and the manifests on the page are the ones the examples build', () =
   }
 })
 
+// A library is compiled for its test and never run, so it has no output to expect.
 test('every native example is tested', () => {
   const tests = new URL('../native-example-tests/', import.meta.url)
 
   for (const name of readdirSync(examples)) {
     if (isNative(name)) {
-      assert.ok(existsSync(new URL(`${name}/run.expected`, tests)), `${name} has no native-example-tests/${name}/run.expected`)
+      const manifest = JSON.parse(readFileSync(new URL(`${name}/ghul-project.json`, examples), 'utf8'))
+      const needed = manifest.kind === 'library' ? 'ghul-project.json' : 'run.expected'
+
+      assert.ok(existsSync(new URL(`${name}/${needed}`, tests)), `${name} has no native-example-tests/${name}/${needed}`)
     }
   }
 })
