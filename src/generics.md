@@ -104,7 +104,7 @@ The `init` constraint requires a type argument that you can construct without ar
 
 These types satisfy it:
 
-- a class that has an accessible `init()`{:ghul}, unless the class is abstract
+- a class that declares an accessible `init()`{:ghul}, unless the class is abstract. A class doesn't inherit `init()`{:ghul}, so it has to declare its own
 - any value type, such as `int`{:ghul} or a struct
 
 ### constructing a type parameter
