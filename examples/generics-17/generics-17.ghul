@@ -1,0 +1,39 @@
+use default
+
+// >>>
+class Counter is
+    count: int
+    init() is si
+    add() is count = count + 1 si
+    to_string() -> string => "counted {count}"
+si
+
+// get the value for a key, and make it first if it isn't there
+get_or_make[V: init](values: MAP[string, V], key: string) -> V is
+    if !values.contains_key(key) then
+        values[key] = V()
+    fi
+
+    values[key]
+si
+
+let counters = MAP[string, Counter]()
+
+for word in ["the", "cat", "and", "the", "hat"] do
+    get_or_make(counters, word).add()
+od
+
+write_line("{counters["the"]}, {counters["cat"]}")
+
+// V is LIST[string] here, so V() makes an empty list
+let friends = MAP[string, LIST[string]]()
+get_or_make(friends, "alice").add("bob")
+get_or_make(friends, "alice").add("carol")
+
+write_line("{friends["alice"]}")
+
+// make returns a T, so _() makes one
+make[T: struct]() -> T => _()
+
+write_line("{make[int]()} {make[bool]()}")
+// <<<
