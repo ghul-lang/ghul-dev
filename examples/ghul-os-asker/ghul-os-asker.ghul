@@ -8,8 +8,8 @@ entry() -> Concurrency.Future is
     let service = port.service(1w)
 
     // 16 MB of memory, the console and the port, and nothing else
-    Programs.start(
-        file, [], Programs.LIMITS(0x100_0000w, 0w),
+    Processes.start(
+        file, [], Processes.LIMITS(0x100_0000w, 0w),
         [(name = "console", service = Program.service("console"))],
         [(name = "port", port = port)]
     )!

@@ -14,7 +14,7 @@
         },
         "ghul-os-sdk": {
             "git": "https://github.com/ghul-lang/ghul-os",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "directory": "sdk"
         }
     },
