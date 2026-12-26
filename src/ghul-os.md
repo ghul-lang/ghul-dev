@@ -1,8 +1,8 @@
 # ghūl OS
 
-ghūl OS is a small operating system for x86-64 PCs, written in ghūl with a little assembly. It has a microkernel, which does the scheduling, virtual memory and inter-process communication (IPC). The disk driver, the file system, the console and the shell run in user mode. All of them, the kernel included, are ghūl programs, with classes, closures, exceptions and garbage collection. The ghūl compiler runs on it too.
+ghūl OS is a small operating system for x86-64 PCs, written in ghūl with a little assembly. It has a microkernel, which does the scheduling, virtual memory and inter-process communication (IPC). The disk driver, the file system, the display, the console and the shell run in user mode. All of them, the kernel included, are ghūl programs, with classes, closures, exceptions and garbage collection. The ghūl compiler runs on it too.
 
-The source is at [ghul-lang/ghul-os](https://github.com/ghul-lang/ghul-os). You run the system in QEMU, a virtual machine. It hasn't been tried on a real PC yet.
+The source is at [ghul-lang/ghul-os](https://github.com/ghul-lang/ghul-os). You run the system in QEMU, a virtual machine. A development build has also run on one real PC, which loaded it over the network.
 
 <GhulOsDiagram description="In user mode, the shell, the compiler and your own programs make IPC calls to the services: display, console, file system and disk driver. Below them, the kernel has the scheduler, virtual memory, IPC and device access. Below that is the hardware." />
 
@@ -39,6 +39,8 @@ show(image)
 
 You can keep a program in a file too. `edit("hello.ghul")`{:ghul} opens the file in a text editor, and `run("hello.ghul")`{:ghul} compiles the program and runs it. The program can read what you type.
 
+If a program has several files, put them in a directory and give `run` its name. The compiler process stays running and has already compiled the libraries, so a program such as the clock [below](#windows) starts in a second or two.
+
 ## processes and services
 
 Each program runs as a process, with its own address space and its own garbage collector. A process can't access another's memory, unless the two set up shared memory. If a process crashes, the kernel terminates it and the others carry on.
@@ -72,7 +74,23 @@ A call returns a future, so calls are asynchronous: a process can carry on with 
 
 ## windows
 
-If you give a program the display service, it can open windows with [ghul-gui](https://github.com/ghul-lang/ghul-gui), which draws buttons, text fields and other widgets. Only one window is in the foreground at a time, in the middle of the screen, and it has the keyboard and mouse focus. [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md#windows) describes what you add to a program to use it.
+A program can open windows with [ghul-gui](https://github.com/ghul-lang/ghul-gui), which draws buttons, text fields and other widgets. The same source also runs on Linux with an X11 display.
+
+![The ghūl OS screen, with a clock and some pendulums in two windows. The shell's prompt is behind them.](/ghul-os-windows.png)
+
+The disk has four examples: a clock, pendulums, an order form, and a monitor that shows how busy the processor is and how much memory is in use. `run`{:ghul} waits until a program ends, and `start`{:ghul} gives you the prompt back while the program runs:
+
+```ghul
+run("examples/monitor")
+start("examples/clock")
+start("examples/pendulums")
+```
+
+`started()`{:ghul} lists the programs that are running, with their numbers, and `stop(1)`{:ghul} ends the first one.
+
+To move a window, drag its title bar. To close it, click the button at the right of the title bar or press Alt-F4. Alt-Tab goes to the next window. The window with the blue title bar gets what you type. To type at the prompt again, click the console or press Ctrl-Alt-F1.
+
+To see how an example works, open its source, as in `edit("examples/clock/face.ghul")`{:ghul}. You can change it and run it again.
 
 ## trying it
 
@@ -124,7 +142,8 @@ To build the two programs above, run them on the system and check what they writ
 
 - It doesn't support networking.
 - It doesn't support multiprocessing (SMP): it uses only one processor core.
-- It can't use a USB keyboard or mouse.
+- The release doesn't include the driver for USB keyboards and mice. It works in QEMU, because the virtual machine has PS/2 ones. If you build the system yourself, you can [add it](https://github.com/ghul-lang/ghul-os#starting-it). The driver supports xHCI controllers, and hubs.
 - The only disks it has a driver for are virtio disks, which QEMU and other virtual machines provide.
+- It can't play sound.
 
 [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md) describes the system in more detail.
