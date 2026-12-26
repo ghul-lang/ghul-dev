@@ -79,18 +79,18 @@ If you give a program the display service, it can open windows with [ghul-gui](h
 You need a Linux computer with an x86-64 processor. Each [release](https://github.com/ghul-lang/ghul-os/releases) has the kernel, a disk image and a script that starts them in QEMU. On Debian or Ubuntu, run:
 
 ```sh
-sudo apt-get install ovmf qemu-system-x86
+sudo apt-get install ovmf qemu-system-gui qemu-system-x86
 curl -fLO https://github.com/ghul-lang/ghul-os/releases/latest/download/ghul-os-x86-64.tar.xz
 tar -xf ghul-os-x86-64.tar.xz
 ghul-os/start.sh
 ```
 
-The virtual machine has 3 GB of memory. If you don't have access to `/dev/kvm`, the system still runs, but much more slowly.
+The system's screen is in a window, and you can type there or in the terminal. The virtual machine has 3 GB of memory. If you don't have access to `/dev/kvm`, the system still runs, but much more slowly.
 
-The disk has the shell, the compiler and about 1,700 programs from [Rosetta Code](https://rosettacode.org). To run one of them, type:
+The disk has the shell, the compiler and about 1,700 programs from [Rosetta Code](https://rosettacode.org). For example, this one draws a fern:
 
 ```ghul
-run("rosetta/fizzbuzz")
+run("rosetta/barnsley-fern")
 ```
 
 `exit()`{:ghul} shuts the system down.
