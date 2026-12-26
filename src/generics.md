@@ -85,7 +85,7 @@ A kind constraint requires the type argument to be a particular kind of type. Fo
 - `class`: a reference type
 - `struct`: a value type
 - `optional`: an optional (nullable) type
-- `init`: a type exposing an accessible parameterless constructor
+- `init`: a type that you can construct without arguments
 
 ```ghul
 class CELL[T: struct] is
@@ -98,9 +98,22 @@ You can combine kinds with each other and with type bounds by separating them wi
 
 ### constructor constraint
 
-The `init` constraint requires the type argument to expose an accessible parameterless constructor:
+The `init` constraint requires a type argument that you can construct without arguments:
 
 <GhulExample name="generics-9" />
+
+These types satisfy it:
+
+- a class that declares an accessible `init()`{:ghul}, unless the class is abstract. A class doesn't inherit `init()`{:ghul}, so it has to declare its own
+- any value type, such as `int`{:ghul} or a struct
+
+### constructing a type parameter
+
+If a type parameter has the `init` or `struct` constraint, the generic body can construct a value of it, with `T()`{:ghul}. If the context expects a `T`, you can also write `_()`{:ghul}:
+
+<GhulExample name="generics-17" />
+
+`T()`{:ghul} calls the `init()`{:ghul} that the type argument declares. If the type argument is a value type that doesn't declare one, `T()`{:ghul} gives its default value, such as `0`{:ghul} for `int`{:ghul}. You can't pass arguments: `T(1)`{:ghul} is an error.
 
 ## variance
 

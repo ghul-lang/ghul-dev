@@ -138,12 +138,28 @@ To build the two programs above, run them on the system and check what they writ
 
 [The README](https://github.com/ghul-lang/ghul-os#starting-it) has the commands that build a disk image with the shell and the compiler, and boot it. The first build takes several minutes, and it needs about 5 GB of memory.
 
+### keeping your files
+
+What you save stays on the disk image, so it is still there when you start the system again. When you build a new disk image, you lose the files on the old one. To keep files between builds, make a second disk. This one has room for 64 MB:
+
+```sh
+files/image.sh out/saved.img make 16384
+```
+
+Then add `DISK2=out/saved.img`{:sh} to the command that boots the system. The files on that disk are in the directory `saved`:
+
+```ghul
+IO.File.write_all_text("saved/notes.txt", "remember this")
+```
+
+The system can also keep `saved` in a file on a USB stick. [The README](https://github.com/ghul-lang/ghul-os#keeping-your-files-on-a-usb-stick) explains how to set that up.
+
 ## what it can't do
 
 - It doesn't support networking.
 - It doesn't support multiprocessing (SMP): it uses only one processor core.
-- The release doesn't include the driver for USB keyboards and mice. It works in QEMU, because the virtual machine has PS/2 ones. If you build the system yourself, you can [add it](https://github.com/ghul-lang/ghul-os#starting-it). The driver supports xHCI controllers, and hubs.
-- The only disks it has a driver for are virtio disks, which QEMU and other virtual machines provide.
+- The release doesn't include the driver for USB keyboards, mice and sticks. You can type in QEMU without it, because the virtual machine has a PS/2 keyboard and mouse. If you build the system yourself, you can [add it](https://github.com/ghul-lang/ghul-os#starting-it). The driver supports xHCI controllers, and hubs.
+- It doesn't have a driver for a PC's own disks. It can use virtio disks, which QEMU and other virtual machines provide, and one file on a FAT32 USB stick.
 - It can't play sound.
 
 [How ghul-os works](https://github.com/ghul-lang/ghul-os/blob/main/docs/how-it-works.md) describes the system in more detail.
