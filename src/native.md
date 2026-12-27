@@ -61,7 +61,7 @@ If a program ends with an unhandled exception, it writes the exception and a bac
 
 ```plaintext
 Unhandled exception. Ghul.ArgumentOutOfRangeException: index
-   at Collections.LIST.get_Item[int] in ghul-runtime/ghul-core/src/list.ghul:line 76
+   at Collections.LIST[int][...] in ghul-runtime/ghul-core/src/list.ghul:line 76
    at outer in src/main.ghul:line 9
 ```
 
