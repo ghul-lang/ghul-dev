@@ -39,6 +39,8 @@ show(image)
 
 You can keep a program in a file too. `edit("hello.ghul")`{:ghul} opens the file in a text editor, and `run("hello.ghul")`{:ghul} compiles the program and runs it. The program can read what you type.
 
+The editor marks the errors in a program as you type. When you type a `.`{:ghul}, or press Ctrl-Space, it lists the names that you can write there. Press Ctrl-E to see the declaration of the name at the cursor, and Ctrl-P to go to the next error.
+
 If a program has several files, put them in a directory and give `run` its name. The compiler process stays running and has already compiled the libraries, so a program such as the clock [below](#windows) starts in a second or two.
 
 ## processes and services
