@@ -68,6 +68,8 @@ A narrowing is a fact about a value at a point in the program, and values change
 
 A narrowing lasts at most to the end of the code the test covers - the then or else arm of the `if`, the loop body, or the rest of the block after a guard. It can end earlier, because the value can change before the block ends: by an explicit reassignment, or because a call to a function or method changes it, directly or indirectly.
 
+An assignment to another field or property doesn't end the narrowing of a property, unless the property's getter can read what you assigned.
+
 The compiler tracks the calls that might do that, conservatively: it builds a call graph and works out which fields each call might write. A narrowing lasts from the test to the first call that the compiler cannot prove leaves the value unchanged. After that call, the value has its declared type again, so a use that depends on the narrowing - reading a member through it, or passing it where only the non-optional or narrower type is accepted - is an ordinary type error. The `◄` marks where the narrowing ended:
 
 <GhulExample name="type-inference-22" />

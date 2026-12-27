@@ -16,7 +16,7 @@
     { "startLine": 26, "startColumn": 26, "endLine": 26, "endColumn": 31, "text": "Net.Tcp.listen(\n    endpoint: Endpoint\n) -> Concurrency.Future[Result[Net.Tcp.Listener,Error]]", "signature": "Net.Tcp.listen(\n    endpoint: Endpoint\n) -> Concurrency.Future[Result[Net.Tcp.Listener,Error]]", "kindLabel": "global function" },
     { "startLine": 26, "startColumn": 33, "endLine": 26, "endColumn": 40, "text": "Endpoint.init(address: Address, port: int)", "signature": "Endpoint.init(address: Address, port: int)", "kindLabel": "constructor" },
     { "startLine": 26, "startColumn": 42, "endLine": 26, "endColumn": 48, "text": "struct Address", "signature": "struct Address", "kindLabel": "struct" },
-    { "startLine": 26, "startColumn": 50, "endLine": 26, "endColumn": 57, "text": "Address.LOOPBACK: Address", "signature": "Address.LOOPBACK: Address", "kindLabel": "pure class property" },
+    { "startLine": 26, "startColumn": 50, "endLine": 26, "endColumn": 57, "text": "Address.LOOPBACK: Address", "signature": "Address.LOOPBACK: Address", "kindLabel": "class property" },
     { "startLine": 27, "startColumn": 5, "endLine": 27, "endColumn": 11, "text": "serving: Concurrency.Future", "signature": "serving: Concurrency.Future", "kindLabel": "global variable" },
     { "startLine": 27, "startColumn": 15, "endLine": 27, "endColumn": 19, "text": "serve(listener: Net.Tcp.Listener) -> Concurrency.Future", "signature": "serve(listener: Net.Tcp.Listener) -> Concurrency.Future", "kindLabel": "global async" },
     { "startLine": 27, "startColumn": 21, "endLine": 27, "endColumn": 28, "text": "listener: Net.Tcp.Listener", "signature": "listener: Net.Tcp.Listener", "kindLabel": "global variable" },

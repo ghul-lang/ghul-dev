@@ -71,7 +71,7 @@
     { "startLine": 27, "startColumn": 5, "endLine": 27, "endColumn": 11, "text": "class Average", "signature": "class Average", "kindLabel": "class" },
     { "startLine": 27, "startColumn": 13, "endLine": 27, "endColumn": 15, "text": "Average.all: MAP[int,Average]", "signature": "Average.all: MAP[int,Average]", "kindLabel": "pure class property" },
     { "startLine": 27, "startColumn": 17, "endLine": 27, "endColumn": 18, "text": "id: int", "signature": "id: int", "kindLabel": "local value" },
-    { "startLine": 27, "startColumn": 16, "endLine": 27, "endColumn": 21, "text": "MAP[int,Average].set_Item(key: int, value: Average) -> void", "signature": "MAP[int,Average].set_Item(key: int, value: Average) -> void", "kindLabel": "pure method" },
+    { "startLine": 27, "startColumn": 16, "endLine": 27, "endColumn": 21, "text": "MAP[int,Average].set_Item(key: int, value: Average) -> void", "signature": "MAP[int,Average].set_Item(key: int, value: Average) -> void", "kindLabel": "method" },
     { "startLine": 29, "startColumn": 5, "endLine": 29, "endColumn": 6, "text": "id: int", "signature": "id: int", "kindLabel": "local value" },
     { "startLine": 36, "startColumn": 9, "endLine": 36, "endColumn": 15, "text": "class Average", "signature": "class Average", "kindLabel": "class" },
     { "startLine": 36, "startColumn": 17, "endLine": 36, "endColumn": 19, "text": "Average.all: MAP[int,Average]", "signature": "Average.all: MAP[int,Average]", "kindLabel": "pure class property" },

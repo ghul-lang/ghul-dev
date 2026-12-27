@@ -203,7 +203,7 @@ An `impl Trait for Type` block also makes the target implement a trait, so a typ
 
 The target can be a qualified name, including a single union variant (`impl Printer for List.NIL`). The interface must be a trait, and the target a type declared in the same assembly; you can't reopen an imported type.
 
-Every method or property accessor that a `partial` or `impl` block adds to a union must be pure. Either the compiler must be able to prove from the body that the member does not write to the heap, or the member must be declared `pure`. The compiler reports an `impure-union-method` warning for a member that writes and is not declared `pure`.
+Every method or property accessor that a `partial` or `impl` block adds to a union must be pure. Either the compiler must be able to prove from the body that the member does not write to the heap, or the member must be declared `pure`. The compiler reports an `impure-union-method` warning for a member that writes and is not declared `pure`. You can't declare an assign accessor `pure`: on a property, `pure` applies only to the getter.
 
 ## properties
 
@@ -230,6 +230,8 @@ Methods are syntactically the same as functions, except they are defined within 
 A method or function can take a postfix `pure` modifier. It declares that the function does not write to the heap: it doesn't assign any field, property, or array element of any object. The compiler works this out from the body for most functions without the modifier. The declaration matters to [type narrowing](/type-narrowing.html#calls-purity-and-stable): a call can invalidate a narrowing, because the callee might assign the member the narrowing depends on, but a call to a pure function cannot, so the compiler keeps narrowings across it. Use the modifier for functions whose purity the compiler can't work out from the body. The compiler relies on the declaration without checking it, and every override of a pure member must itself be pure:
 
 <GhulExample name="definitions-45" />
+
+You can also declare a property or an indexer `pure`. The modifier applies only to its getter, not to its assign accessor.
 
 The compiler relies on a `pure` declaration and doesn't check it. You can declare a function `pure` if its writes are not observable to callers, such as a function that fills a cache or interns a value. The compiler does not track what a declared-pure function writes. If a write does turn out to be observable, narrowings are unsound across calls to the function: code can rely on a value being present, or having a type, after the write has changed it, and the compiler doesn't report an error or warning. A property getter that fills a cache is a different case, because it writes to the state its result comes from, so declare it `stable`, described under [properties](#properties), rather than `pure`.
 
