@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.833
+ghūl OS is a small experimental operating system, written almost entirely in ghūl to see how far the language stretches.
+
+00:00:09.833 --> 00:00:17.033
+The shell is a ghūl REPL.
+
+00:00:17.033 --> 00:00:29.050
+Programs run in their own windows.
+
+00:01:00.433 --> 00:01:13.850
+The editor uses the same compiler for checking and completion.
+
+00:01:14.567 --> 00:01:21.233
+The compiler runs on the system: this program is compiled here.
+
+00:01:32.783 --> 00:01:35.117
+ghul.dev

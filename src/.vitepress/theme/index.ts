@@ -4,6 +4,7 @@ import { nextTick, onMounted, watch } from 'vue'
 import GhulExample from './components/GhulExample.vue'
 import GhulExampleSwitcher from './components/GhulExampleSwitcher.vue'
 import GhulOsDiagram from './components/GhulOsDiagram.vue'
+import GhulOsVideo from './components/GhulOsVideo.vue'
 import RosettaExplorer from './components/RosettaExplorer.vue'
 import PlaygroundFrame from './components/PlaygroundFrame.vue'
 import Layout from './Layout.vue'
@@ -59,6 +60,7 @@ export default {
     app.component('GhulExample', GhulExample)
     app.component('GhulExampleSwitcher', GhulExampleSwitcher)
     app.component('GhulOsDiagram', GhulOsDiagram)
+    app.component('GhulOsVideo', GhulOsVideo)
     app.component('RosettaExplorer', RosettaExplorer)
     app.component('PlaygroundFrame', PlaygroundFrame)
   },

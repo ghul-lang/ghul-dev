@@ -4,6 +4,10 @@ ghūl OS is a small operating system for x86-64 PCs, written in ghūl with a lit
 
 The source is at [ghul-lang/ghul-os](https://github.com/ghul-lang/ghul-os). You run the system in QEMU, a virtual machine. A development build has also run on one real PC, which loaded it over the network.
 
+<GhulOsVideo description="A video of ghūl OS: the shell, programs in windows, the file explorer and the text editor." />
+
+The preview is sped up. The full video shows each scene at real speed and labels each fast-forward. It pauses while the system starts, so that you can read the messages.
+
 <GhulOsDiagram description="In user mode, the shell, the compiler and your own programs make IPC calls to the services: display, console, file system and disk driver. Below them, the kernel has the scheduler, virtual memory, IPC and device access. Below that is the hardware." />
 
 ## at the shell

@@ -63,9 +63,20 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           install -m 644 deploy/known_hosts ~/.ssh/known_hosts
 
+      # The videos aren't in the repository or the build: they are copied to the
+      # server by hand. This records whether they were there before the deploy, so
+      # that the check afterwards can tell a deploy that lost them from a server
+      # that doesn't have them yet.
+      - name: Look for the videos
+        id: videos
+        run: |
+          code=$(curl -s -r 0-0 -o /dev/null -w '%{http_code}' "https://$SITE/video/ghul-os-1.mp4" || true)
+          echo "before=$code" >> "$GITHUB_OUTPUT"
+
+      # Excluding /video/ also stops --delete from removing it from the server.
       - name: Deploy the site
         run: |
-          rsync -az --delete \
+          rsync -az --delete --exclude=/video/ \
             -e "ssh -i ~/.ssh/deploy_key" \
             ./src/.vitepress/dist/ \
             "$DEPLOY_USER@$SSH_HOST:/var/www/ghul-dev/"
@@ -82,3 +93,19 @@ jobs:
 
           curl -sI "https://$SITE/" | grep -qi '^cross-origin-embedder-policy: require-corp'
           curl -sI "https://$SITE/" | grep -qi '^cross-origin-opener-policy: same-origin'
+
+      # The answer to a request for part of a file is 206. The page needs that
+      # for skipping through the video.
+      - name: Check the videos are still there
+        env:
+          BEFORE: ${{ steps.videos.outputs.before }}
+        run: |
+          code=$(curl -s -r 0-0 -o /dev/null -w '%{http_code}' "https://$SITE/video/ghul-os-1.mp4")
+          echo "video -> $code, before the deploy -> $BEFORE"
+          if [ "$code" != 206 ]; then
+            if [ "$BEFORE" = 206 ]; then
+              echo "::error::The deploy removed the ghūl OS videos from the server"
+              exit 1
+            fi
+            echo "::warning::The server doesn't have the ghūl OS videos in /video/"
+          fi
