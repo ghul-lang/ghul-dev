@@ -69,7 +69,7 @@
     { "startLine": 11, "startColumn": 83, "endLine": 11, "endColumn": 83, "text": "int.+(a: int, b: int) -> int", "signature": "int.+(a: int, b: int) -> int", "kindLabel": "innate function arithmetic.add" },
     { "startLine": 11, "startColumn": 9, "endLine": 11, "endColumn": 14, "text": "counts: MAP[string,int]", "signature": "counts: MAP[string,int]", "kindLabel": "local value" },
     { "startLine": 11, "startColumn": 16, "endLine": 11, "endColumn": 19, "text": "word: string", "signature": "word: string", "kindLabel": "local value" },
-    { "startLine": 11, "startColumn": 15, "endLine": 11, "endColumn": 22, "text": "MAP[string,int].set_Item(key: string, value: int) -> void", "signature": "MAP[string,int].set_Item(key: string, value: int) -> void", "kindLabel": "pure method" }
+    { "startLine": 11, "startColumn": 15, "endLine": 11, "endColumn": 22, "text": "MAP[string,int].set_Item(key: string, value: int) -> void", "signature": "MAP[string,int].set_Item(key: string, value: int) -> void", "kindLabel": "method" }
   ],
   "inlayHints": [],
   "semanticTokens": [

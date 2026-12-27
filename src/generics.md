@@ -107,6 +107,8 @@ These types satisfy it:
 - a class that declares an accessible `init()`{:ghul}, unless the class is abstract. A class doesn't inherit `init()`{:ghul}, so it has to declare its own
 - any value type, such as `int`{:ghul} or a struct
 
+The compiler reports an error for any other type argument, such as an array, a function type, a trait or a union.
+
 ### constructing a type parameter
 
 If a type parameter has the `init` or `struct` constraint, the generic body can construct a value of it, with `T()`{:ghul}. If the context expects a `T`, you can also write `_()`{:ghul}:
