@@ -225,7 +225,17 @@ The .NET session doesn't keep earlier states, so `:replay`{:text} is for the nat
 
 At a terminal you edit the whole cell in place, however many lines it has. Enter on the last line submits the cell or waits for more, as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines, and past the first or last line they bring back earlier cells, including those of earlier sessions. The session indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
 
-Tab completes the name being typed from everything the session has defined. If more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what you typed. Shift-Tab shows what the name at the cursor is. Home and End, or Ctrl-A and Ctrl-E, go to either end of a line. Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word. Ctrl-U and Ctrl-K delete to either end of the line, and Ctrl-W deletes the word before the cursor. Ctrl-L clears the screen.
+Tab completes the name being typed from everything the session has defined. If more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what you typed. Shift-Tab shows what the name at the cursor is.
+
+Tab also helps you write a call:
+
+- After a function's name, it types the `(`{:ghul}. If the first argument has to be a string, it types the opening quote too.
+- At the start of an argument, it shows the function's parameters.
+- In a string, it completes the path of a file or directory.
+
+If a call on one line is only missing its closing quote and brackets, you can press Enter without typing them: the session adds them and runs the cell. For example, you can type `IO.File.read_all_text("notes.txt`{:text} and press Enter.
+
+Home and End, or Ctrl-A and Ctrl-E, go to either end of a line. Ctrl-Left and Ctrl-Right, or Alt-B and Alt-F, move by a word. Ctrl-U and Ctrl-K delete to either end of the line, and Ctrl-W deletes the word before the cursor. Ctrl-L clears the screen.
 
 At the prompt, Ctrl-C sets aside what you have typed: it stays on the screen marked `^C`{:text}, a new prompt with the same number takes its place, and Up brings it back from history. Ctrl-D in an empty cell exits the REPL.
 

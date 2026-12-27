@@ -86,7 +86,9 @@ start("examples/clock")
 start("examples/pendulums")
 ```
 
-`started()`{:ghul} lists the programs that are running, with their numbers, and `stop(1)`{:ghul} ends the first one.
+`started()`{:ghul} lists the programs that are running, with their numbers, and `stop(1)`{:ghul} ends the first one. If a program that you start writes text or reads a line, it gets a terminal window for that.
+
+`explore()`{:ghul} opens a window that lists the files on the disk. Double-click a directory to open it, or a text file to edit it. To run a program, select its directory or its source file and click Run.
 
 To move a window, drag its title bar. To close it, click the button at the right of the title bar or press Alt-F4. Alt-Tab goes to the next window. The window with the blue title bar gets what you type. To type at the prompt again, click the console or press Ctrl-Alt-F1.
 
