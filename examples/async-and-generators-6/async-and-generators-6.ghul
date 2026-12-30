@@ -1,0 +1,22 @@
+use default
+
+work() -> Concurrency.Future is
+    try
+        do
+            write_line("working")
+            await Concurrency.sleep(1000)
+        od
+    finally
+        write_line("tidying up")
+    yrt
+si
+
+let scope = Concurrency.Scope()
+let running = scope.run(() => work())
+
+await Concurrency.sleep(100)
+scope.cancel()
+
+if !(await running)? then
+    write_line("cancelled")
+fi
