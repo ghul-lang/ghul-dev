@@ -14,7 +14,9 @@ You can open connections with `Net` on the [native target](/native), on .NET, an
 
 ## failures
 
-A failure that a program should handle is an `IO.Error`, the same type every `IO`, `Net` and `Process` operation fails with: `NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `BROKEN`, `CLOSED`, `LINE_TOO_LONG`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. If the program has a bug, such as starting a second receive on a connection while one is waiting, the operation throws.
+A failure that a program should handle is an `IO.Error`, the same type every `IO`, `Net` and `Process` operation fails with: `NOT_FOUND`, `REFUSED`, `UNREACHABLE`, `TIMED_OUT`, `ADDRESS_IN_USE`, `PERMISSION_DENIED`, `BROKEN`, `CLOSED`, `LINE_TOO_LONG`, `TIME_LIMIT`, `UNSUPPORTED` or `OTHER`. A [`!`](/unions-and-pattern-matching#option-shaped-unions) on a failed result throws. To handle a failure where it happens, test the result with `if let`, as the servers below do. If the program has a bug, such as starting a second receive on a connection while one is waiting, the operation throws.
+
+To limit how long an operation can wait, give it a [time limit](/async-and-generators#time-limits-and-cancellation), as in `Concurrency.timeout(5000, () => listener.accept())`.
 
 ## servers
 

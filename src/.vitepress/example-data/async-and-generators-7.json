@@ -1,0 +1,48 @@
+{
+  "name": "async-and-generators-7",
+  "snippet": false,
+  "wasm": false,
+  "native": false,
+  "code": "use default\n\nlet answer = Concurrency.Completer[string]()\n\nlet result = await Concurrency.timeout(100, () => Concurrency.cancellable(answer.task))\n\nwrite_line(if result? then result! else \"no answer\" fi)",
+  "fullSource": "use default\n\nlet answer = Concurrency.Completer[string]()\n\nlet result = await Concurrency.timeout(100, () => Concurrency.cancellable(answer.task))\n\nwrite_line(if result? then result! else \"no answer\" fi)\n",
+  "hiddenBefore": false,
+  "hiddenAfter": false,
+  "hiddenGapsAfterLine": [],
+  "output": "no answer\n",
+  "diagnostics": [],
+  "hovers": [
+    { "startLine": 3, "startColumn": 5, "endLine": 3, "endColumn": 10, "text": "answer: Concurrency.Completer[string]", "signature": "answer: Concurrency.Completer[string]", "kindLabel": "global variable" },
+    { "startLine": 3, "startColumn": 36, "endLine": 3, "endColumn": 41, "text": "class string", "signature": "class string", "kindLabel": "class" },
+    { "startLine": 3, "startColumn": 14, "endLine": 3, "endColumn": 24, "text": "namespace Concurrency", "signature": "namespace Concurrency", "kindLabel": "" },
+    { "startLine": 3, "startColumn": 26, "endLine": 3, "endColumn": 34, "text": "Concurrency.Completer[string].init()", "signature": "Concurrency.Completer[string].init()", "kindLabel": "constructor" },
+    { "startLine": 5, "startColumn": 5, "endLine": 5, "endColumn": 10, "text": "result: Ghul.Result[string,Concurrency.TimedOut]", "signature": "result: Ghul.Result[string,Concurrency.TimedOut]", "kindLabel": "global variable" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 30, "text": "namespace Concurrency", "signature": "namespace Concurrency", "kindLabel": "" },
+    { "startLine": 5, "startColumn": 32, "endLine": 5, "endColumn": 38, "text": "Concurrency.timeout[string](\n    milliseconds: int,\n    body: () -> Concurrency.Future[string]\n) -> Concurrency.Future[Ghul.Result[string,Concurrency.TimedOut]]", "signature": "Concurrency.timeout[string](\n    milliseconds: int,\n    body: () -> Concurrency.Future[string]\n) -> Concurrency.Future[Ghul.Result[string,Concurrency.TimedOut]]", "kindLabel": "global function" },
+    { "startLine": 5, "startColumn": 51, "endLine": 5, "endColumn": 61, "text": "namespace Concurrency", "signature": "namespace Concurrency", "kindLabel": "" },
+    { "startLine": 5, "startColumn": 63, "endLine": 5, "endColumn": 73, "text": "Concurrency.cancellable[string](\n    future: Concurrency.Future[string]\n) -> Concurrency.Future[string]", "signature": "Concurrency.cancellable[string](\n    future: Concurrency.Future[string]\n) -> Concurrency.Future[string]", "kindLabel": "pure global function" },
+    { "startLine": 5, "startColumn": 75, "endLine": 5, "endColumn": 80, "text": "answer: Concurrency.Completer[string]", "signature": "answer: Concurrency.Completer[string]", "kindLabel": "global variable" },
+    { "startLine": 5, "startColumn": 82, "endLine": 5, "endColumn": 85, "text": "Concurrency.Completer[string].task: Concurrency.Future[string]", "signature": "Concurrency.Completer[string].task: Concurrency.Future[string]", "kindLabel": "instance property" },
+    { "startLine": 7, "startColumn": 1, "endLine": 7, "endColumn": 10, "text": "IO.Std.write_line(value: string?) -> void", "signature": "IO.Std.write_line(value: string?) -> void", "kindLabel": "pure class method" },
+    { "startLine": 7, "startColumn": 15, "endLine": 7, "endColumn": 20, "text": "result: Ghul.Result[string,Concurrency.TimedOut]", "signature": "result: Ghul.Result[string,Concurrency.TimedOut]", "kindLabel": "global variable" },
+    { "startLine": 7, "startColumn": 28, "endLine": 7, "endColumn": 33, "text": "result: Ghul.Result[string,Concurrency.TimedOut]\n    ► Ghul.Result.OK[string,Concurrency.TimedOut]", "signature": "result: Ghul.Result[string,Concurrency.TimedOut]\n    ► Ghul.Result.OK[string,Concurrency.TimedOut]", "kindLabel": "global variable" }
+  ],
+  "inlayHints": [
+    { "line": 7, "column": 15, "label": "►", "detail": "► Ghul.Result.OK[string,Concurrency.TimedOut]\n> Ghul.Result.ERROR[string,Concurrency.TimedOut]", "code": "narrowing-default-variant" }
+  ],
+  "semanticTokens": [
+    { "startLine": 3, "startColumn": 5, "endLine": 3, "endColumn": 10, "tokenType": "property" },
+    { "startLine": 3, "startColumn": 14, "endLine": 3, "endColumn": 24, "tokenType": "namespace" },
+    { "startLine": 3, "startColumn": 26, "endLine": 3, "endColumn": 34, "tokenType": "method" },
+    { "startLine": 3, "startColumn": 36, "endLine": 3, "endColumn": 41, "tokenType": "class" },
+    { "startLine": 5, "startColumn": 5, "endLine": 5, "endColumn": 10, "tokenType": "property" },
+    { "startLine": 5, "startColumn": 20, "endLine": 5, "endColumn": 30, "tokenType": "namespace" },
+    { "startLine": 5, "startColumn": 32, "endLine": 5, "endColumn": 38, "tokenType": "function" },
+    { "startLine": 5, "startColumn": 51, "endLine": 5, "endColumn": 61, "tokenType": "namespace" },
+    { "startLine": 5, "startColumn": 63, "endLine": 5, "endColumn": 73, "tokenType": "function" },
+    { "startLine": 5, "startColumn": 75, "endLine": 5, "endColumn": 80, "tokenType": "property" },
+    { "startLine": 5, "startColumn": 82, "endLine": 5, "endColumn": 85, "tokenType": "property" },
+    { "startLine": 7, "startColumn": 1, "endLine": 7, "endColumn": 10, "tokenType": "method", "modifiers": "static" },
+    { "startLine": 7, "startColumn": 15, "endLine": 7, "endColumn": 20, "tokenType": "property" },
+    { "startLine": 7, "startColumn": 28, "endLine": 7, "endColumn": 33, "tokenType": "property" }
+  ]
+}

@@ -53,6 +53,31 @@ passed. Use `Channel[T]` to pass values between futures on the same
 thread, and `Mutex` and `Semaphore` to guard what those futures share.
 [Threads](/threads) describes running work on other threads.
 
+## time limits and cancellation
+
+`Concurrency.timeout` runs asynchronous code with a time limit in milliseconds, and cancels it if the time runs out. Pass the code as a function that returns a future. You get a `Result` that has either the code's own result or a `TimedOut`:
+
+<GhulExample name="async-and-generators-5" />
+
+The operations in `Net` and `Process` already return a `Result` with an `IO.Error`. If you give one of those a time limit, you get the same `Result` type back, and the error is `IO.Error.TIME_LIMIT` if the time ran out.
+
+To cancel code yourself, run it in a `Concurrency.Scope` and call the scope's `cancel()`, from any thread. `run` then returns a `Result` with a `Cancelled`:
+
+<GhulExample name="async-and-generators-6" />
+
+Time limits and scopes cancel code in the same way:
+
+- Every wait in the code throws a `CancelledException`, so the `finally` clauses run and the `use` variables are disposed. If you catch the exception and carry on, the next wait throws again.
+- Code that computes without waiting carries on until its next wait.
+- `timeout` and `run` don't complete until the code has ended.
+- Cancelling a scope also cancels the scopes and time limits inside it.
+
+A scope can't cancel a wait for a future that your own code completes, such as a `Completer`'s. Pass that future to `Concurrency.cancellable` to make a wait that it can cancel:
+
+<GhulExample name="async-and-generators-7" />
+
+Cancelling a scope also cancels the futures that you gave to `Concurrency.detach` inside it. To start something that outlives the scope, pass `detach` a function that returns the future, as in `Concurrency.detach(() => save(document))`.
+
 ## other task types
 
 An asynchronous function can return a task type other than

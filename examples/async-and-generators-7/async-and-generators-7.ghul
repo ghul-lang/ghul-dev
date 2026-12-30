@@ -1,0 +1,7 @@
+use default
+
+let answer = Concurrency.Completer[string]()
+
+let result = await Concurrency.timeout(100, () => Concurrency.cancellable(answer.task))
+
+write_line(if result? then result! else "no answer" fi)

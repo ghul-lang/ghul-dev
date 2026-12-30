@@ -1,0 +1,13 @@
+use default
+
+slow() -> Concurrency.Future[int] is
+    await Concurrency.sleep(5000)
+    return 42
+si
+
+let result = await Concurrency.timeout(100, () => slow())
+
+case result
+when ok: Ghul.Result.OK[int, Concurrency.TimedOut] then write_line("{ok.value}")
+when failed: Ghul.Result.ERROR[int, Concurrency.TimedOut] then write_line("{failed.error}")
+esac

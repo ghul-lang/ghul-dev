@@ -30,11 +30,11 @@ The compiler reports a `discarded-must-use` warning for a discarded `Result`, be
 
 ## returning an error with !
 
-Inside a function that returns a `Result`, `!` on a `Result` with the same error type returns the `ERROR` from the function, instead of throwing. The rest of the function runs only with values that succeeded, so a sequence of steps that can each fail reads as straight-line code. This works only when the error type implements `Ghul.Error`. A union of the failures a part of the program can produce is the usual choice:
+Inside a function that returns a `Result`, `!` on a `Result` with the same error type returns the `ERROR` from the function, instead of throwing. The rest of the function runs only with values that succeeded, so a sequence of steps that can each fail reads as straight-line code. The error can have any type. The usual choice is a union of the failures that a part of the program can produce, and the union implements `Ghul.Error`:
 
 <GhulExample name="error-handling-2" />
 
-`Ghul.Error` has one member, `message`, which gives the error's text unless the type declares its own. Anywhere else, a failed `!` throws: a `Ghul.ErrorException` holding the error when its type implements `Ghul.Error`, and a `Ghul.UnwrapFailedException` otherwise. `string` doesn't implement `Ghul.Error`, so `!` on a `Result[int, string]` throws wherever it is written.
+`Ghul.Error` has one member, `message`, which gives the error's text unless the type declares its own. Anywhere else, a failed `!` throws: a `Ghul.ErrorException` holding the error when its type implements `Ghul.Error`, and a `Ghul.UnwrapFailedException` otherwise. If a `Result`'s error doesn't fit the error type that the function returns, the program doesn't compile. [Convert the error with `||>`](#converting-an-error-with) first.
 
 ## keeping a result with &|>
 

@@ -480,7 +480,7 @@ union Result[T, E] is
 si
 ```
 
-`Ghul.Error` is the trait an error type implements. Its one member, `message`, gives the error's text for a person to read. By default it is the error written into a string by interpolation, and an error type can declare its own. Inside a function that returns a `Result`, a failed `!` on a `Result` whose error type implements `Error` returns the error from the function. Elsewhere it throws a `Ghul.ErrorException`, whose `error` is the error and whose message is the error's `message`:
+`Ghul.Error` is the trait an error type implements. Its one member, `message`, gives the error's text for a person to read. By default it is the error written into a string by interpolation, and an error type can declare its own. Inside a function that returns a `Result`, a failed `!` on a `Result` returns the error from the function, whatever the error's type. Elsewhere, for an error type that implements `Error`, it throws a `Ghul.ErrorException`, whose `error` is the error and whose message is the error's `message`:
 
 ```ghul
 trait Error open is
