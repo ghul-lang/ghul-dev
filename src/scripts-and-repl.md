@@ -174,17 +174,17 @@ A cell that doesn't compile still takes a number, and it doesn't change the sess
 
 The session keeps every cell you submit, numbered, like a notebook. When you run a cell again or edit it, it keeps its number. `:cells`{:text} lists the cells, each with how it last ended, and `:cells 3`{:text} shows the whole of cell 3.
 
-`:edit 3`{:text} puts the text of cell 3 at the prompt for you to change. When you submit it, it replaces cell 3 and runs on the session as it is, and the cells after it aren't run again. `:run 3`{:text} runs cell 3 again as it now stands. `:run 3..`{:text} runs cell 3, then every later cell whose last run went to the end, and stops at the first cell that doesn't. Use it after you change something that later cells used:
+`:change 3`{:text} puts the text of cell 3 at the prompt for you to change. When you submit it, it replaces cell 3 and runs on the session as it is, and the cells after it aren't run again. `:redo 3`{:text} runs cell 3 again as it now stands. `:redo 3..`{:text} runs cell 3, then every later cell whose last run went to the end, and stops at the first cell that doesn't. Use it after you change something that later cells used:
 
 ```plaintext
 1> let rate = 2; rate
 int: 2
 2> rate * 10
 int: 20
-3> :edit 1
+3> :change 1
 1> let rate = 3; rate
 int: 3
-3> :run 2..
+3> :redo 2..
 2> rate * 10
 int: 30
 3> :cells
@@ -203,7 +203,21 @@ When a cell ends on a value, later cells can use the value as `` `N ``. N is the
 int: 31
 ```
 
-`` `N `` is the value cell N ended on the last time it ran, so after `:edit`{:text}, `:run`{:text} or `:replay`{:text} it's the value from that run. A cell that ends on a statement doesn't have a value, so `` `N `` isn't defined for it. If you define `` `N `` yourself, the session uses your definition. The session holds each value until you use `:reset`{:text}, as it holds the variables a cell defines.
+`` `N `` is the value cell N ended on the last time it ran, so after `:change`{:text}, `:redo`{:text} or `:replay`{:text} it's the value from that run. A cell that ends on a statement doesn't have a value, so `` `N `` isn't defined for it. If you define `` `N `` yourself, the session uses your definition. The session holds each value until you use `:reset`{:text}, as it holds the variables a cell defines.
+
+### calling a function with words
+
+In the native session, you can call a function that a cell defined by typing `:`{:text}, its name and then its arguments as words. This needs version 98.6.0 or later of the compiler:
+
+```plaintext
+1> greet(name: string, times: int) -> string => repeat("hello {name}", times) |> join(", ")
+2> :greet "Ada Lovelace" 2
+string: hello Ada Lovelace, hello Ada Lovelace
+```
+
+Spaces separate the words, and quotes keep a word with spaces together. The session reads each word by the type of its parameter, which can be a string, a number or a `bool`{:ghul}. If the last parameter is a sequence of these, it takes all the words that are left. A word is never an expression: for anything else, write the call in ghūl.
+
+Tab completes the function's name. In a word for a string, it completes the path of a file. F1 shows the function's signatures and its `///`{:ghul} comment.
 
 ### going back, in the native session
 
@@ -211,7 +225,7 @@ The native session keeps its state after each of the last 20 cells, and can go b
 
 - When a cell crashes, the session tells you, goes back to how it was before that cell, and carries on with everything the earlier cells defined.
 - Ctrl-C while a cell is running ends the cell and goes back to how it was before the cell ran, so the session doesn't keep anything the interrupted cell did.
-- `:replay 3`{:text} goes back to how the session was before cell 3, then runs cell 3 and the later cells as `:run 3..`{:text} does. If the session doesn't have the state from before cell 3, it goes back to the latest state it has from before that cell and names the cells that run again first.
+- `:replay 3`{:text} goes back to how the session was before cell 3, then runs cell 3 and the later cells as `:redo 3..`{:text} does. If the session doesn't have the state from before cell 3, it goes back to the latest state it has from before that cell and names the cells that run again first.
 
 A cell that calls `exit` ends the session with the status it gave, as it would end a program.
 
@@ -225,7 +239,7 @@ The .NET session doesn't keep earlier states, so `:replay`{:text} is for the nat
 
 At a terminal you edit the whole cell in place, however many lines it has. Enter on the last line submits the cell or waits for more, as described above, and Enter on an earlier line starts a new line there. Up and Down move between lines, and past the first or last line they bring back earlier cells, including those of earlier sessions. The session indents each line that follows a line opening a block, and removes the indent again as you type a closing word such as `fi`{:text}.
 
-Tab completes the name being typed from everything the session has defined. If more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what you typed. Shift-Tab shows what the name at the cursor is.
+Tab completes the name being typed from everything the session has defined. If more than one name fits, it fills in as much as they share and lists them. Pressing Tab again shows them as a menu: Tab and the arrow keys move through it, Enter keeps the name chosen, and Escape puts back what you typed. F1 or Shift-Tab shows what the name at the cursor is.
 
 Tab also helps you write a call:
 
@@ -249,9 +263,9 @@ A line starting with `:`{:text} is a command:
 | --- | --- |
 | `:cells`{:text} | lists the cells, each with how it last ended |
 | `:cells 3`{:text} | shows the whole of cell 3 |
-| `:run 3`{:text} | runs cell 3 again, as it now stands |
-| `:run 3..`{:text} | runs cell 3, then every later cell that ran to the end |
-| `:edit 3`{:text} | changes the text of cell 3, then runs it |
+| `:redo 3`{:text} | runs cell 3 again, as it now stands |
+| `:redo 3..`{:text} | runs cell 3, then every later cell that ran to the end |
+| `:change 3`{:text} | changes the text of cell 3, then runs it |
 | `:replay 3`{:text} | goes back to before cell 3, then runs it and the later cells (native session) |
 | `:type EXPRESSION`{:text} | shows the type of an expression without running it |
 | `:types off`{:text}, `:types on`{:text} | shows values without or with their types |
@@ -259,6 +273,7 @@ A line starting with `:`{:text} is a command:
 | `:hover TEXT`{:text} | shows what the end of some text refers to |
 | `:ref FILE`{:text} | references an assembly in every later cell (.NET session) |
 | `:nuget PACKAGE [VERSION]`{:text} | references a NuGet package and what it depends on, the latest stable release without a version (.NET session) |
+| `:NAME WORDS`{:text} | calls the function `NAME` with words as its arguments (native session) |
 | `:save FILE`{:text} | writes every cell to a file |
 | `:load FILE`{:text} | submits each cell in a file, in order |
 | `:reset`{:text} | starts a new session |
