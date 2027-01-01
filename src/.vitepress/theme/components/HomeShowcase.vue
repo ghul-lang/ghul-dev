@@ -168,8 +168,6 @@ onBeforeUnmount(() => observer?.disconnect())
         :src="`${entry.video}.mp4`"
         :poster="`${entry.video}.webp`"
         :aria-label="entry.description"
-        width="1040"
-        height="650"
         muted
         playsinline
         disablepictureinpicture
@@ -222,7 +220,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <style scoped>
 .showcase {
   display: grid;
-  grid-template-columns: minmax(0, 740fr) minmax(0, 388fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 24px;
   margin: 0 0 40px;
 }
@@ -230,7 +228,10 @@ onBeforeUnmount(() => observer?.disconnect())
 .stage {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1040 / 650;
+  box-sizing: content-box;
+  /* Half of 1440 x 900, so that a video of that size is sharp on every screen. The border is outside. */
+  width: 720px;
+  height: 450px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background: #000;
@@ -356,6 +357,19 @@ video.is-current {
 
   .details .text {
     display: inline;
+  }
+}
+
+@media (max-width: 1099px) {
+  .showcase {
+    grid-template-columns: minmax(0, 740fr) minmax(0, 388fr);
+  }
+
+  .stage {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    aspect-ratio: 8 / 5;
   }
 }
 
