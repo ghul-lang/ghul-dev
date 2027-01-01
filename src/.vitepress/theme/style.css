@@ -242,10 +242,10 @@ body.ghul-example-expanded-open {
     height: 180px;
   }
 
-  /* The white of the skull starts level with the title's letters, and the black line around it is above them. The offsets
+  /* The drawing starts a little above the title's letters, because it looks too low when it's level with them. The offsets
      allow for the empty margin in the picture, which differs between the two files. */
   .VPHome .VPHero .image-src {
-    top: -13px;
+    top: -19px;
     right: 0;
     left: auto;
     max-width: 180px;
