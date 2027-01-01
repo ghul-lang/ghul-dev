@@ -230,8 +230,11 @@ body.ghul-example-expanded-open {
 
 /* The drawing's outer line is black, so it needs a white edge on a dark page. */
 .dark .VPHome .VPHero .image-src {
-  --edge: 1px;
+  /* Half of its width. In two steps, its corners are smoother. */
+  --edge: 0.5px;
   filter: drop-shadow(var(--edge) 0 0 #fff) drop-shadow(calc(-1 * var(--edge)) 0 0 #fff)
+    drop-shadow(0 var(--edge) 0 #fff) drop-shadow(0 calc(-1 * var(--edge)) 0 #fff)
+    drop-shadow(var(--edge) 0 0 #fff) drop-shadow(calc(-1 * var(--edge)) 0 0 #fff)
     drop-shadow(0 var(--edge) 0 #fff) drop-shadow(0 calc(-1 * var(--edge)) 0 #fff);
 }
 
@@ -255,7 +258,7 @@ body.ghul-example-expanded-open {
   }
 
   .dark .VPHome .VPHero .image-src {
-    --edge: 1.5px;
+    --edge: 0.75px;
   }
 
   .VPHome .VPHero .tagline {
