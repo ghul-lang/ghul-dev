@@ -10,7 +10,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 const ENTRIES = [
   {
     title: 'ghūl OS',
-    text: 'An operating system written in ghūl, with a shell, windows and the ghūl compiler.',
+    text: 'An operating system written in ghūl. Here, it compiles and runs a program, then runs it again after a change in its editor.',
     link: '/ghul-os',
     video: '/home-ghul-os',
     description: "The ghūl OS screen: a program draws a fractal at the shell's prompt, an editor window opens to change its colors, and the program draws the fractal again in green"
