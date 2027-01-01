@@ -3,21 +3,21 @@
   "isRoot": true,
   "tools": {
     "ghul.compiler": {
-      "version": "98.5.0",
+      "version": "98.6.0",
       "commands": [
         "ghul-compiler"
       ],
       "rollForward": false
     },
     "ghul.test": {
-      "version": "13.0.2",
+      "version": "13.0.3",
       "commands": [
         "ghul-test"
       ],
       "rollForward": false
     },
     "ghul.cli": {
-      "version": "13.15.1",
+      "version": "14.0.1",
       "commands": [
         "ghul"
       ],
