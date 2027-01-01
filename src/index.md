@@ -30,8 +30,6 @@ The language has classes and traits, unions with pattern matching, type inferenc
   labels="areas of shapes: unions + a pipeline,drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: unions + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
 />
 
-Use the arrows and dots to see five more programs. Press **edit & run** to change one and run it here.
-
 <HomeTiles>
 
 ```ghul
