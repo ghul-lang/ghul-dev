@@ -207,10 +207,11 @@ body.ghul-example-expanded-open {
   min-height: 0;
 }
 
+/* Moved right, because the drawing looks too far left when its edges are centered: the round head is left of its middle. */
 .VPHome .VPHero .image-container {
   width: 96px;
   height: 96px;
-  transform: none;
+  transform: translateX(8px);
 }
 
 .VPHome .VPHero .image-src {
@@ -240,6 +241,7 @@ body.ghul-example-expanded-open {
   .VPHome .VPHero .image-container {
     width: 100%;
     height: 180px;
+    transform: none;
   }
 
   /* The drawing starts a little above the title's letters, because it looks too low when it's level with them. The offsets
