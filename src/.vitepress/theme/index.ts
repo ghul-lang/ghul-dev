@@ -5,7 +5,8 @@ import GhulExample from './components/GhulExample.vue'
 import GhulExampleSwitcher from './components/GhulExampleSwitcher.vue'
 import GhulOsDiagram from './components/GhulOsDiagram.vue'
 import GhulOsVideo from './components/GhulOsVideo.vue'
-import HomeTiles from './components/HomeTiles.vue'
+import HomePlaces from './components/HomePlaces.vue'
+import HomeShowcase from './components/HomeShowcase.vue'
 import RosettaExplorer from './components/RosettaExplorer.vue'
 import PlaygroundFrame from './components/PlaygroundFrame.vue'
 import Layout from './Layout.vue'
@@ -62,7 +63,8 @@ export default {
     app.component('GhulExampleSwitcher', GhulExampleSwitcher)
     app.component('GhulOsDiagram', GhulOsDiagram)
     app.component('GhulOsVideo', GhulOsVideo)
-    app.component('HomeTiles', HomeTiles)
+    app.component('HomePlaces', HomePlaces)
+    app.component('HomeShowcase', HomeShowcase)
     app.component('RosettaExplorer', RosettaExplorer)
     app.component('PlaygroundFrame', PlaygroundFrame)
   },
