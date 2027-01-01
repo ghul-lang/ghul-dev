@@ -233,40 +233,21 @@ body.ghul-example-expanded-open {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 16px);
   }
 
-  .VPHome .VPHero .image-container {
-    width: 100%;
-    height: 232px;
-  }
-
-  .VPHome .VPHero .image-src {
-    right: 0;
-    left: auto;
-    max-width: 232px;
-    max-height: 232px;
-    /* The picture has an empty margin. This lines up the drawing's edge. */
-    transform: translate(9.9%, -50%);
-  }
-
-  .VPHome .VPHero .tagline {
-    padding-top: 8px;
-    font-size: 22px;
-    line-height: 32px;
-  }
-}
-
-/* Beside the title and the tagline, the drawing starts level with the title's letters and ends level with the tagline's
-   last line. The sizes and offsets allow for the empty margin in the picture, which differs between the two files. */
-@media (min-width: 1100px) {
   .VPHome .VPHero .container {
     align-items: flex-start;
   }
 
   .VPHome .VPHero .image-container {
+    width: 100%;
     height: 180px;
   }
 
+  /* The drawing starts level with the title's letters and ends level with the tagline's last line. The offsets allow for
+     the empty margin in the picture, which differs between the two files. */
   .VPHome .VPHero .image-src {
     top: -7px;
+    right: 0;
+    left: auto;
     max-width: 180px;
     max-height: 180px;
     transform: translateX(9.9%);
@@ -274,5 +255,11 @@ body.ghul-example-expanded-open {
 
   .VPHome .VPHero .image-src.dark {
     transform: translateX(9%);
+  }
+
+  .VPHome .VPHero .tagline {
+    padding-top: 8px;
+    font-size: 22px;
+    line-height: 32px;
   }
 }
