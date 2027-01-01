@@ -8,7 +8,8 @@ hero:
   name: ghūl
   tagline: a general-purpose, statically typed language that targets native executables, WebAssembly and .NET. The same program can be built for all three.
   image:
-    src: /ghul-logo-draft.png
+    light: /ghul-logo.png
+    dark: /ghul-logo-white-edge.png
     alt: ghūl programming language logo
   actions:
     - theme: brand
@@ -16,37 +17,34 @@ hero:
       link: https://ghul.dev/playground/
       target: _self
     - theme: alt
-      text: install
-      link: /getting-started#install
-    - theme: alt
       text: get started
       link: /getting-started
 ---
 
-The language has classes and traits, unions with pattern matching, type inference, pipelines over lazy sequences, async and generators. The compiler is written in ghūl and builds itself on all three targets.
+<HomeShowcase />
+
+<HomePlaces>
+
+<GhulExample name="julia-set" run-to-see />
+
+<template #caption>
+
+**One program, four places to run it.** With the `ghul`{:sh} command, you can build the same project as a native executable, as WebAssembly or for .NET, and ghūl OS can compile and run it too. The program draws the same fractal in each place, pixel for pixel. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
+
+</template>
+
+</HomePlaces>
+
+The language has classes and traits, unions with pattern matching, type inference, pipelines over lazy sequences, async and generators.
 
 <GhulExampleSwitcher
   names="shapes-area,fractal-tree,optionals-narrowing,expression-functional,fibonacci-generators,word-frequency"
   labels="areas of shapes: unions + a pipeline,drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: unions + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
 />
 
-<HomeTiles>
+The first sample, areas of shapes, uses [unions and pattern matching](/unions-and-pattern-matching), type inference and [pipelines over lazy sequences](/functional-programming#sequences). The compiler checks that the `case` covers every variant, and each arm can use its variant's fields. The compiler infers the list's type and the pipeline's types, and the pipeline doesn't compute anything until something reads it.
 
-<GhulExample name="julia-set" run-to-see />
-
-</HomeTiles>
-
-## in brief
-
-- **one program, three targets** - with the `ghul`{:sh} command, you can build the same project as a native executable, a WebAssembly module or a .NET assembly. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
-
-- **everything runs in your browser** - you can change and run every example on this site, and nearly all the [Rosetta Code solutions](/rosetta/), in an editor in your browser, without installing anything. The [REPL](https://ghul.dev/repl/) runs ghūl a line at a time.
-
-- **[unions and pattern matching](/unions-and-pattern-matching), type inference, [pipelines over lazy sequences](/functional-programming#sequences)** - the first program above, areas of shapes, uses all three. The compiler checks that the `case` covers every variant, and each arm can use its variant's fields. The compiler infers the list's type and the pipeline's types, and the pipeline doesn't compute anything until something reads it.
-
-- **[built with ghūl](#built-with-ghul)** - the compiler is about 200,000 lines of ghūl and builds itself on all three targets, and about 1,700 Rosetta Code solutions each have a test that runs against every compiler release.
-
-Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `fi`, `do` ... `od`. On .NET a program can use any .NET library. On the native and WebAssembly targets it uses ghūl's own library, which is smaller: it includes collections, regular expressions, files, processes and TCP networking, but not an HTTP client.
+A block opens with a keyword and closes with the same keyword reversed: `is` and `si`, `if` and `fi`, `do` and `od`. On .NET a program can use any .NET library. On the native and WebAssembly targets it uses ghūl's own library, which is smaller: it includes collections, regular expressions, files, processes and TCP networking, but doesn't include an HTTP client. For that, add [ghul-net](https://github.com/ghul-lang/ghul-net), a separate library with an HTTP client for native programs on Linux and for WebAssembly.
 
 ## built with ghūl
 
