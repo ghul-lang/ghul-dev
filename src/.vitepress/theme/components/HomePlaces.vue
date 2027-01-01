@@ -1,11 +1,11 @@
 <script setup>
-// One program, with the picture that it draws in each place where it runs. The program and the caption are slots, so that
-// the Markdown file has them.
+// One program, run in four places. Each picture is a capture of the place, with the command and what the program drew. The
+// program and the caption are slots, so that the Markdown file has them.
 const PLACES = [
-  { name: 'Linux', command: 'ghul run --target native' },
-  { name: 'WebAssembly', command: 'ghul run --target wasm' },
-  { name: '.NET', command: 'dotnet run' },
-  { name: 'ghūl OS', command: 'run("julia.ghul")' }
+  { name: 'Linux', file: 'native', alt: 'A terminal with the command ghul run --target native, and the fractal that the program drew' },
+  { name: 'WebAssembly', file: 'wasm', alt: 'The ghūl playground in a browser, with the program and the fractal that it drew' },
+  { name: '.NET', file: 'dotnet', alt: 'A terminal with the command dotnet run, and the fractal that the program drew' },
+  { name: 'ghūl OS', file: 'ghul-os', alt: "ghūl OS's console with the command run(\"julia.ghul\"), and the fractal that the program drew" }
 ]
 </script>
 
@@ -14,17 +14,8 @@ const PLACES = [
     <div class="source"><slot /></div>
     <div class="places">
       <figure v-for="place in PLACES" :key="place.name">
-        <figcaption>
-          <span class="title">{{ place.name }}</span>
-          <code>{{ place.command }}</code>
-        </figcaption>
-        <img
-          src="/home-julia.webp"
-          :alt="`The fractal that the program draws on ${place.name}`"
-          width="480"
-          height="300"
-          loading="lazy"
-        />
+        <figcaption>{{ place.name }}</figcaption>
+        <img :src="`/home-julia-${place.file}.webp`" :alt="place.alt" width="796" height="680" loading="lazy" />
       </figure>
     </div>
     <div class="caption"><slot name="caption" /></div>
@@ -53,11 +44,6 @@ img {
   height: auto;
 }
 
-.title {
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
 .source :deep(.ghul-example) {
   height: 100%;
   margin: 0;
@@ -68,10 +54,6 @@ img {
 
 .source :deep(.ghul-example-code) {
   font-size: 13px;
-}
-
-figcaption code {
-  font-family: 'Fira Code', var(--vp-font-family-mono);
 }
 
 .places {
@@ -87,22 +69,16 @@ figure {
 }
 
 figure img {
+  border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
 }
 
 figcaption {
-  display: flex;
-  flex-direction: column;
   margin-bottom: 6px;
   font-size: 14px;
+  font-weight: 600;
   line-height: 1.5;
-}
-
-figcaption code {
-  padding: 0;
-  background: none;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-1);
 }
 
 .caption {

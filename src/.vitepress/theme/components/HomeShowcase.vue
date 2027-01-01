@@ -17,10 +17,10 @@ const ENTRIES = [
   },
   {
     title: 'VS Code',
-    text: "See the compiler's errors as you type. Here, a case is missing a variant.",
+    text: "The compiler's errors, completion and hover as you type.",
     link: '/tooling#the-visual-studio-code-extension',
     video: '/home-vscode',
-    description: "ghūl source in VS Code, with the compiler's message: case is not exhaustive: missing RECTANGLE"
+    description: "ghūl source in VS Code: the compiler's message that a case is not exhaustive, completion for the missing case, and a function's type on hover"
   },
   {
     title: 'playground',
