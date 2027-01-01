@@ -239,8 +239,16 @@ body.ghul-example-expanded-open {
   }
 
   .VPHome .VPHero .image-src {
+    right: 0;
+    left: auto;
     max-width: 232px;
     max-height: 232px;
+    transform: translateY(-50%);
+  }
+
+  /* On a light page, the picture's white margin can't be seen, so this lines up the drawing's edge instead. */
+  html:not(.dark) .VPHome .VPHero .image-src {
+    transform: translate(9.9%, -50%);
   }
 
   .VPHome .VPHero .tagline {
