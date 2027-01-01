@@ -228,6 +228,13 @@ body.ghul-example-expanded-open {
   padding-top: 20px;
 }
 
+/* The drawing's outer line is black, so it needs a white edge on a dark page. */
+.dark .VPHome .VPHero .image-src {
+  --edge: 1px;
+  filter: drop-shadow(var(--edge) 0 0 #fff) drop-shadow(calc(-1 * var(--edge)) 0 0 #fff)
+    drop-shadow(0 var(--edge) 0 #fff) drop-shadow(0 calc(-1 * var(--edge)) 0 #fff);
+}
+
 @media (min-width: 960px) {
   .VPHome .VPHero {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 16px);
@@ -243,12 +250,12 @@ body.ghul-example-expanded-open {
     left: auto;
     max-width: 232px;
     max-height: 232px;
-    transform: translateY(-50%);
+    /* The picture has an empty margin. This lines up the drawing's edge. */
+    transform: translate(9.9%, -50%);
   }
 
-  /* On a light page, the picture's white margin can't be seen, so this lines up the drawing's edge instead. */
-  html:not(.dark) .VPHome .VPHero .image-src {
-    transform: translate(9.9%, -50%);
+  .dark .VPHome .VPHero .image-src {
+    --edge: 1.5px;
   }
 
   .VPHome .VPHero .tagline {

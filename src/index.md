@@ -8,7 +8,7 @@ hero:
   name: ghūl
   tagline: a general-purpose, statically typed language that targets native executables, WebAssembly and .NET. The same program can be built for all three.
   image:
-    src: /ghul-logo-draft.png
+    src: /ghul-logo.png
     alt: ghūl programming language logo
   actions:
     - theme: brand
@@ -43,7 +43,7 @@ The language has classes and traits, unions with pattern matching, type inferenc
 
 The first sample, areas of shapes, uses [unions and pattern matching](/unions-and-pattern-matching), type inference and [pipelines over lazy sequences](/functional-programming#sequences). The compiler checks that the `case` covers every variant, and each arm can use its variant's fields. The compiler infers the list's type and the pipeline's types, and the pipeline doesn't compute anything until something reads it.
 
-Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `fi`, `do` ... `od`. On .NET a program can use any .NET library. On the native and WebAssembly targets it uses ghūl's own library, which is smaller: it includes collections, regular expressions, files, processes and TCP networking, but not an HTTP client.
+Blocks open with a keyword and close with its mirror: `is` ... `si`, `if` ... `fi`, `do` ... `od`. On .NET a program can use any .NET library. On the native and WebAssembly targets it uses ghūl's own library, which is smaller: it includes collections, regular expressions, files, processes and TCP networking, but not an HTTP client. For that, add [ghul-net](https://github.com/ghul-lang/ghul-net), a separate library with an HTTP client for native programs on Linux and for WebAssembly.
 
 ## built with ghūl
 
