@@ -13,7 +13,7 @@ const ENTRIES = [
     text: 'An operating system written in ghūl, with a shell, windows and the ghūl compiler.',
     link: '/ghul-os',
     video: '/home-ghul-os',
-    description: "The ghūl OS screen: a shell's prompt, a round clock, a window with swinging pendulums, and a game of falling blocks"
+    description: "The ghūl OS screen: a program draws a fractal at the shell's prompt, an editor window opens to change its colors, and the program draws the fractal again in green"
   },
   {
     title: 'VS Code',
