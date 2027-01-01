@@ -2,7 +2,7 @@
 // The pictures on the home page: three short, silent videos that link to a page each, and below them one program with the
 // picture that it draws in each place where it runs. The program's source is the slot, so that the Markdown file holds it.
 //
-// The videos are 9, 7 and 5 seconds long. These numbers have no common factor, so the videos don't all start again at the
+// The videos are 9, 7 and 5 seconds long. Those lengths are coprime, so the videos don't all start again at the
 // same time. Each one only plays while it is on the screen, and waits for its button if the reader prefers reduced motion.
 import { onBeforeUnmount, onMounted, reactive } from 'vue'
 
