@@ -242,10 +242,10 @@ body.ghul-example-expanded-open {
     height: 180px;
   }
 
-  /* The drawing starts level with the title's letters and ends level with the tagline's last line. The offsets allow for
-     the empty margin in the picture, which differs between the two files. */
+  /* The white of the skull starts level with the title's letters, and the black line around it is above them. The offsets
+     allow for the empty margin in the picture, which differs between the two files. */
   .VPHome .VPHero .image-src {
-    top: -7px;
+    top: -13px;
     right: 0;
     left: auto;
     max-width: 180px;
@@ -261,5 +261,28 @@ body.ghul-example-expanded-open {
     padding-top: 8px;
     font-size: 22px;
     line-height: 32px;
+  }
+}
+
+/* The theme shows the whole menu from 768px, but this site's menu only fits from 960px. Below that, show the menu button. */
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNavBar .content .VPNavBarMenu,
+  .VPNavBar .content .VPNavBarExtra {
+    display: none;
+  }
+
+  .VPNavBar .content .VPNavBarHamburger {
+    display: flex;
+  }
+
+  header.VPNav .VPNavScreen {
+    display: block;
+  }
+}
+
+/* Beside the sidebar, the menu is a little too wide until 1024px. Without the search button's shortcut keys, it fits. */
+@media (min-width: 960px) and (max-width: 1023px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
   }
 }
