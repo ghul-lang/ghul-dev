@@ -29,7 +29,7 @@ hero:
 
 <template #caption>
 
-**One program, four places to run it.** With the `ghul`{:sh} command, you can build the same project as a native executable, as WebAssembly or for .NET, and ghūl OS can compile and run it too. Each picture is the same, pixel for pixel. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
+**One program, four places to run it.** With the `ghul`{:sh} command, you can build the same project as a native executable, as WebAssembly or for .NET, and ghūl OS can compile and run it too. The program draws the same fractal in each place, pixel for pixel. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
 
 </template>
 
