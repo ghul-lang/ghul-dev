@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:12.500
+The shell is a ghūl REPL. Tab completes a name, and F1 shows what a function takes.
+
+00:00:18.000 --> 00:00:29.000
+The shell lists the Markdown files, and the reader opens the first one.
+
+00:00:41.000 --> 00:00:49.000
+In the editor, you can ask a coding agent for a change. The model runs on a server.
+
+00:01:17.500 --> 00:01:24.500
+The monitor shows how busy each processor is, and how much memory each program uses.
+
+00:01:38.500 --> 00:01:45.000
+A loop in the shell starts four programs.

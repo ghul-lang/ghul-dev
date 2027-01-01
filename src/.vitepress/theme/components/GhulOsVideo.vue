@@ -2,22 +2,17 @@
 // The video of ghūl OS: a silent preview that loops, and the full video when the reader asks for it. The preview only
 // plays while it is on the screen, and it waits for the button if the reader prefers reduced motion.
 //
-// The videos in /video/ aren't in the repository or the build. They are copied to the server by hand, and the deploy leaves
-// that directory alone. A build without them shows the picture that the preview starts with.
+// The preview is the last part of the full video. The home page uses it too.
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 defineProps({
   description: { type: String, required: true }
 })
 
-// Bound in the template rather than written there, because the build would look for a file that's written there.
-const VIDEO = '/video/ghul-os-1'
-
 const preview = ref(null)
 const full = ref(null)
 const show_full = ref(false)
 const playing = ref(false)
-const missing = ref(false)
 
 let wanted = false
 let on_screen = false
@@ -68,39 +63,37 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
   <div class="ghul-os-video">
     <video
-      v-if="show_full && !missing"
+      v-if="show_full"
       ref="full"
       controls
       playsinline
       preload="metadata"
-      width="1920"
-      height="1080"
-      poster="/ghul-os-video-poster.webp"
+      width="1440"
+      height="900"
+      src="/ghul-os-tour.mp4"
+      poster="/home-ghul-os.webp"
       :aria-label="description"
     >
-      <source :src="`${VIDEO}-av1.mp4`" type="video/mp4; codecs=av01.0.09M.08" />
-      <source :src="`${VIDEO}.mp4`" type="video/mp4" @error="missing = true" />
-      <track kind="captions" src="/ghul-os-video.vtt" srclang="en" label="English" default />
+      <track kind="captions" src="/ghul-os-tour.vtt" srclang="en" label="English" default />
     </video>
     <template v-else>
       <video
         ref="preview"
-        :src="`${VIDEO}-preview.mp4`"
+        src="/home-ghul-os.mp4"
         muted
         loop
         playsinline
         preload="none"
-        width="1280"
-        height="720"
-        poster="/ghul-os-preview-poster.webp"
+        width="1440"
+        height="900"
+        poster="/home-ghul-os.webp"
         :aria-label="description"
         @play="playing = true"
         @pause="playing = false"
-        @error="missing = true"
       />
-      <div v-if="!missing" class="buttons">
+      <div class="buttons">
         <button type="button" @click="toggle">{{ playing ? 'Pause' : 'Play' }}</button>
-        <button type="button" class="full" @click="watch_full">Watch the full video (1:35)</button>
+        <button type="button" class="full" @click="watch_full">Watch the full video (2:03)</button>
       </div>
     </template>
   </div>
