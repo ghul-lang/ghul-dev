@@ -8,7 +8,8 @@ hero:
   name: ghūl
   tagline: a general-purpose, statically typed language that targets native executables, WebAssembly and .NET. The same program can be built for all three.
   image:
-    src: /ghul-logo.png
+    light: /ghul-logo.png
+    dark: /ghul-logo-white-edge.png
     alt: ghūl programming language logo
   actions:
     - theme: brand
