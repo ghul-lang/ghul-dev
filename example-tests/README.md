@@ -67,7 +67,9 @@ variation itself.
 ## what is not covered
 
 The three `dotnet-integration-*` examples build against ASP.NET through a
-`.ghulproj` and are never run, so they are left out. The native examples are
+`.ghulproj` and are never run, so they are left out. `fractal-tree` and
+`julia-set` are left out too, because they use the `ghul.raster` package, which
+only their projects name. The native examples are
 tested in `native-example-tests/` instead (see "native examples"). `snippets/` is illustrative
 and is not compiled at all.
 

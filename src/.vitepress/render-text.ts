@@ -147,6 +147,7 @@ export function renderPage(markdown: string, dataDir: string) {
     },
   )
 
+  text = text.replace(/<\/?HomeTiles>\n*/g, '')
   text = text.replace(/<GhulOsDiagram\s+description="([^"]*)"\s*\/>/g, '$1')
   text = text.replace(/<GhulOsVideo\s+description="([^"]*)"\s*\/>/g, '[$1](/video/ghul-os-1.mp4)')
 
