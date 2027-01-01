@@ -253,3 +253,26 @@ body.ghul-example-expanded-open {
     line-height: 32px;
   }
 }
+
+/* Beside the title and the tagline, the drawing starts level with the title's letters and ends level with the tagline's
+   last line. The sizes and offsets allow for the empty margin in the picture, which differs between the two files. */
+@media (min-width: 1100px) {
+  .VPHome .VPHero .container {
+    align-items: flex-start;
+  }
+
+  .VPHome .VPHero .image-container {
+    height: 180px;
+  }
+
+  .VPHome .VPHero .image-src {
+    top: -7px;
+    max-width: 180px;
+    max-height: 180px;
+    transform: translateX(9.9%);
+  }
+
+  .VPHome .VPHero .image-src.dark {
+    transform: translateX(9%);
+  }
+}
