@@ -30,7 +30,37 @@ The language has classes and traits, unions with pattern matching, type inferenc
   labels="areas of shapes: unions + a pipeline,drawing: a fractal tree,optionals: `T?` + narrowing,expression trees: unions + pattern matching,fibonacci: generators + pipelines,word frequency: maps + pipelines"
 />
 
-Use the arrows and dots to see five more programs. Press **edit & run** to change one and run it here.
+<HomeTiles>
+
+```ghul
+use Raster.IMAGE
+
+// counts the steps until a point escapes
+escape(x: double, y: double, steps: int) -> int =>
+    if steps == 255 \/ x * x + y * y > 4.0 then
+        steps
+    else
+        escape(x * x - y * y - 0.8, 2.0 * x * y + 0.156, steps + 1)
+    fi
+
+level(n: int) -> ubyte => ubyte(if n > 255 then 255 else n fi)
+
+let image = IMAGE(480, 300)
+
+for y in 0..300 do
+    for x in 0..480 do
+        let n = escape((x - 240) / 150.0, (y - 150) / 150.0, 0)
+
+        image.color(level(n * 5), level(n * 2), level(40 + n))
+        image.set_pixel(x, y)
+    od
+od
+
+image.write("julia.png")
+image.show("julia.png")
+```
+
+</HomeTiles>
 
 ## in brief
 
