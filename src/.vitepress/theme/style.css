@@ -207,10 +207,11 @@ body.ghul-example-expanded-open {
   min-height: 0;
 }
 
+/* Moved right, because the drawing looks too far left when its edges are centered: the round head is left of its middle. */
 .VPHome .VPHero .image-container {
   width: 96px;
   height: 96px;
-  transform: none;
+  transform: translateX(8px);
 }
 
 .VPHome .VPHero .image-src {
@@ -235,29 +236,52 @@ body.ghul-example-expanded-open {
 
   .VPHome .VPHero .container {
     align-items: flex-start;
+    gap: 32px;
+  }
+
+  .VPHome .VPHero.has-image .main {
+    order: 2;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* The size of the drawing itself, as tall as the title, a tagline of two lines and the buttons. It starts a little above
+     the title's letters, because it looks too low when it's level with them. */
+  .VPHome .VPHero .image {
+    order: 1;
+    flex: none;
   }
 
   .VPHome .VPHero .image-container {
-    width: 100%;
-    height: 180px;
+    top: 7px;
+    width: 179px;
+    height: 185px;
+    transform: none;
   }
 
-  /* The drawing starts a little above the title's letters, because it looks too low when it's level with them. The offsets
-     allow for the empty margin in the picture, which differs between the two files. */
+  /* The pictures are larger than the drawing, and moved up and left, by their empty margins, which differ between the two
+     files. */
   .VPHome .VPHero .image-src {
-    top: -19px;
-    right: 0;
-    left: auto;
-    max-width: 180px;
-    max-height: 180px;
-    transform: translateX(9.9%);
+    top: -21px;
+    left: -19.3px;
+    width: 220px;
+    max-width: none;
+    height: 220px;
+    max-height: none;
+    transform: none;
   }
 
   .VPHome .VPHero .image-src.dark {
-    transform: translateX(9%);
+    top: -18.4px;
+    left: -16.8px;
+    width: 214.6px;
+    height: 214.6px;
   }
 
-  .VPHome .VPHero .tagline {
+  .VPHome .VPHero.has-image .tagline {
+    max-width: 36em;
     padding-top: 8px;
     font-size: 22px;
     line-height: 32px;

@@ -2,11 +2,11 @@
 layout: home
 title: ghūl programming language
 titleTemplate: false
-description: ghūl is a general-purpose, statically typed programming language that targets native executables, WebAssembly and .NET. Every example on this site runs in your browser.
+description: ghūl is a general-purpose, statically typed programming language. You can build the same program as a native executable, for WebAssembly and for .NET, and run hundreds of examples on this site in your browser.
 
 hero:
   name: ghūl
-  tagline: a general-purpose, statically typed language that targets native executables, WebAssembly and .NET. The same program can be built for all three.
+  tagline: a general-purpose, statically typed language. You can build the same program as a native executable, for WebAssembly and for .NET.
   image:
     light: /ghul-logo.png
     dark: /ghul-logo-white-edge.png
