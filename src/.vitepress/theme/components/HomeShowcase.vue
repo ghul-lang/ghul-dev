@@ -52,6 +52,10 @@ const videos = []
 const tabs = []
 let observer = null
 
+// The green line on the current entry, which fills as the video plays.
+const line = ref([])
+let frame = 0
+
 const is_held = () => (pointed_at || focused) && !started
 
 function update() {
@@ -71,6 +75,20 @@ function update() {
   }
 }
 
+function fill(played) {
+  if (!reduced) line.value[0]?.style.setProperty('--played', played)
+}
+
+function follow() {
+  cancelAnimationFrame(frame)
+
+  const video = videos[index.value]
+  if (!video) return
+
+  fill(video.currentTime / video.duration || 0)
+  if (!video.paused) frame = requestAnimationFrame(follow)
+}
+
 async function show(i) {
   index.value = (i + ENTRIES.length) % ENTRIES.length
   playing.value = false
@@ -78,6 +96,7 @@ async function show(i) {
 
   const video = videos[index.value]
   if (video && video.currentTime > 0) video.currentTime = 0
+  if (wanted) fill(0)
   update()
 }
 
@@ -147,7 +166,10 @@ onMounted(() => {
   observer.observe(root.value.querySelector('.stage'))
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  cancelAnimationFrame(frame)
+})
 </script>
 
 <template>
@@ -172,7 +194,7 @@ onBeforeUnmount(() => observer?.disconnect())
         playsinline
         disablepictureinpicture
         preload="none"
-        @play="i === index && (playing = true)"
+        @play="i === index && (playing = true, follow())"
         @pause="i === index && (playing = false)"
         @ended="i === index && ended()"
       />
@@ -203,6 +225,7 @@ onBeforeUnmount(() => observer?.disconnect())
         >
           <span class="title">{{ entry.title }}</span>
           <span class="text">{{ entry.text }}</span>
+          <span v-if="i === index" ref="line" class="line" aria-hidden="true" />
         </button>
       </div>
       <!-- All of them are in the same place, so the page keeps its height when the entry changes. -->
@@ -287,6 +310,7 @@ video.is-current {
 
 .entries button {
   padding: 12px 16px;
+  position: relative;
   border-left: 3px solid var(--vp-c-divider);
   border-radius: 0 8px 8px 0;
   text-align: left;
@@ -296,9 +320,22 @@ video.is-current {
   border-color: var(--vp-c-brand-1);
 }
 
-.entries [aria-selected='true'] {
-  border-color: var(--vp-c-brand-1);
+.entries [aria-selected='true'],
+.entries [aria-selected='true']:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 30%, transparent);
   background: var(--vp-c-bg-soft);
+}
+
+/* Over the entry's border. It's full until a video starts. */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  background: var(--vp-c-brand-1);
+  transform: scaleY(var(--played, 1));
+  transform-origin: top;
 }
 
 .title,
@@ -394,8 +431,20 @@ video.is-current {
     text-align: center;
   }
 
-  .entries [aria-selected='true'] {
+  .entries [aria-selected='true'],
+  .entries [aria-selected='true']:hover {
     background: none;
+  }
+
+  .line {
+    top: auto;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    width: auto;
+    height: 3px;
+    transform: scaleX(var(--played, 1));
+    transform-origin: left;
   }
 
   .title {
