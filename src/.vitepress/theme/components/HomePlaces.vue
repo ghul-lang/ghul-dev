@@ -2,10 +2,31 @@
 // One program, run in four places. Each picture is a capture of the place, with the command and what the program drew. The
 // program and the caption are slots, so that the Markdown file has them.
 const PLACES = [
-  { name: 'Linux', file: 'native', alt: 'A terminal with the command ghul run --target native, and the fractal that the program drew' },
-  { name: 'WebAssembly', file: 'wasm', alt: 'The ghūl playground in a browser, with the program and the fractal that it drew' },
-  { name: '.NET', file: 'dotnet', alt: 'A terminal with the command dotnet run, and the fractal that the program drew' },
-  { name: 'ghūl OS', file: 'ghul-os', alt: "ghūl OS's console with the command run(\"julia.ghul\"), and the fractal that the program drew" }
+  {
+    name: 'Linux',
+    how: 'ghul run --target native',
+    file: 'native',
+    alt: 'A terminal with the command ghul run --target native, and the fractal that the program drew'
+  },
+  {
+    name: 'WebAssembly',
+    how: 'in the playground',
+    text: true,
+    file: 'wasm',
+    alt: 'The ghūl playground in a browser, with the program and the fractal that it drew'
+  },
+  {
+    name: '.NET',
+    how: 'dotnet run',
+    file: 'dotnet',
+    alt: 'A terminal with the command dotnet run, and the fractal that the program drew'
+  },
+  {
+    name: 'ghūl OS',
+    how: 'run("julia.ghul")',
+    file: 'ghul-os',
+    alt: "ghūl OS's console with the command run(\"julia.ghul\"), and the fractal that the program drew"
+  }
 ]
 </script>
 
@@ -14,8 +35,12 @@ const PLACES = [
     <div class="source"><slot /></div>
     <div class="places">
       <figure v-for="place in PLACES" :key="place.name">
-        <figcaption>{{ place.name }}</figcaption>
-        <img :src="`/home-julia-${place.file}.webp`" :alt="place.alt" width="796" height="680" loading="lazy" />
+        <figcaption>
+          <span class="title">{{ place.name }}</span>
+          <span v-if="place.text" class="how">{{ place.how }}</span>
+          <code v-else class="how">{{ place.how }}</code>
+        </figcaption>
+        <img :src="`/home-julia-${place.file}.webp`" :alt="place.alt" width="796" height="712" loading="lazy" />
       </figure>
     </div>
     <div class="caption"><slot name="caption" /></div>
@@ -44,6 +69,10 @@ img {
   height: auto;
 }
 
+.source {
+  background: var(--vp-code-block-bg);
+}
+
 .source :deep(.ghul-example) {
   height: 100%;
   margin: 0;
@@ -64,7 +93,11 @@ img {
   padding: 16px;
 }
 
+/* If a command takes two lines, the pictures beside each other still line up. */
 figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   margin: 0;
 }
 
@@ -74,11 +107,27 @@ figure img {
 }
 
 figcaption {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 6px;
   font-size: 14px;
-  font-weight: 600;
   line-height: 1.5;
+}
+
+.title {
+  font-weight: 600;
   color: var(--vp-c-text-1);
+}
+
+.how {
+  padding: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+code.how {
+  font-family: 'Fira Code', var(--vp-font-family-mono);
 }
 
 .caption {
