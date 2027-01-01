@@ -32,6 +32,38 @@ The language has classes and traits, unions with pattern matching, type inferenc
 
 Use the arrows and dots to see five more programs. Press **edit & run** to change one and run it here.
 
+<HomeTiles>
+
+```ghul
+use Raster.IMAGE
+
+// counts the steps until a point escapes
+escape(x: double, y: double, steps: int) -> int =>
+    if steps == 255 \/ x * x + y * y > 4.0 then
+        steps
+    else
+        escape(x * x - y * y - 0.8, 2.0 * x * y + 0.156, steps + 1)
+    fi
+
+level(n: int) -> ubyte => ubyte(if n > 255 then 255 else n fi)
+
+let image = IMAGE(480, 300)
+
+for y in 0..300 do
+    for x in 0..480 do
+        let n = escape((x - 240) / 150.0, (y - 150) / 150.0, 0)
+
+        image.color(level(n * 5), level(n * 2), level(40 + n))
+        image.set_pixel(x, y)
+    od
+od
+
+image.write("julia.png")
+image.show("julia.png")
+```
+
+</HomeTiles>
+
 ## in brief
 
 - **one program, three targets** - with the `ghul`{:sh} command, you can build the same project as a native executable, a WebAssembly module or a .NET assembly. [native executables](/native#differences-from-net) and [WebAssembly](/webassembly#differences-from-net) list what differs from .NET.
