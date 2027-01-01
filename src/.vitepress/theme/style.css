@@ -233,23 +233,56 @@ body.ghul-example-expanded-open {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 16px);
   }
 
-  .VPHome .VPHero .image-container {
-    width: 100%;
-    height: 232px;
+  .VPHome .VPHero .container {
+    align-items: flex-start;
   }
 
+  .VPHome .VPHero .image-container {
+    width: 100%;
+    height: 180px;
+  }
+
+  /* The drawing starts a little above the title's letters, because it looks too low when it's level with them. The offsets
+     allow for the empty margin in the picture, which differs between the two files. */
   .VPHome .VPHero .image-src {
+    top: -19px;
     right: 0;
     left: auto;
-    max-width: 232px;
-    max-height: 232px;
-    /* The picture has an empty margin. This lines up the drawing's edge. */
-    transform: translate(9.9%, -50%);
+    max-width: 180px;
+    max-height: 180px;
+    transform: translateX(9.9%);
+  }
+
+  .VPHome .VPHero .image-src.dark {
+    transform: translateX(9%);
   }
 
   .VPHome .VPHero .tagline {
     padding-top: 8px;
     font-size: 22px;
     line-height: 32px;
+  }
+}
+
+/* The theme shows the whole menu from 768px, but this site's menu only fits from 960px. Below that, show the menu button. */
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNavBar .content .VPNavBarMenu,
+  .VPNavBar .content .VPNavBarExtra {
+    display: none;
+  }
+
+  .VPNavBar .content .VPNavBarHamburger {
+    display: flex;
+  }
+
+  header.VPNav .VPNavScreen {
+    display: block;
+  }
+}
+
+/* Beside the sidebar, the menu is a little too wide until 1024px. Without the search button's shortcut keys, it fits. */
+@media (min-width: 960px) and (max-width: 1023px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
   }
 }

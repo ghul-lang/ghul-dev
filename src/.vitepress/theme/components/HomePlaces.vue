@@ -23,9 +23,9 @@ const PLACES = [
   },
   {
     name: 'ghūl OS',
-    how: 'run("julia.ghul")',
+    how: ':run julia.ghul',
     file: 'ghul-os',
-    alt: "ghūl OS's console with the command run(\"julia.ghul\"), and the fractal that the program drew"
+    alt: "ghūl OS's console with the command :run julia.ghul, and the fractal that the program drew"
   }
 ]
 </script>

@@ -10,10 +10,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 const ENTRIES = [
   {
     title: 'ghūl OS',
-    text: 'An operating system written in ghūl, with a shell, windows and the ghūl compiler.',
+    text: 'An operating system written in ghūl. Here, it compiles and runs a program, then runs it again after a change in its editor.',
     link: '/ghul-os',
     video: '/home-ghul-os',
-    description: "The ghūl OS screen: a shell's prompt, a round clock, a window with swinging pendulums, and a game of falling blocks"
+    description: "The ghūl OS screen, with a system monitor, a game of falling blocks, a clock and a document open: a program draws a fractal at the shell's prompt, an editor window opens to change its colors, and the program draws the fractal again in green"
   },
   {
     title: 'VS Code',
@@ -34,6 +34,9 @@ const ENTRIES = [
 const index = ref(0)
 const current = computed(() => ENTRIES[index.value])
 
+// The video on top. After a change of entry, it's the previous one until the browser has drawn the new one's first frame.
+const shown = ref(0)
+
 const playing = ref(false)
 
 // Whether videos should play, when nothing below holds them.
@@ -49,8 +52,13 @@ let started = false
 
 const root = ref(null)
 const videos = []
+const rewinding = new Set()
 const tabs = []
 let observer = null
+
+// The green line on the current entry, which fills as the video plays.
+const line = ref([])
+let frame = 0
 
 const is_held = () => (pointed_at || focused) && !started
 
@@ -71,13 +79,59 @@ function update() {
   }
 }
 
+function fill(played) {
+  if (!reduced) line.value[0]?.style.setProperty('--played', played)
+}
+
+function follow() {
+  cancelAnimationFrame(frame)
+
+  const video = videos[index.value]
+  if (!video) return
+
+  fill(video.currentTime / video.duration || 0)
+  if (!video.paused) frame = requestAnimationFrame(follow)
+}
+
+// Takes a video back to its start. It isn't shown until the browser has drawn that frame, because it would show the old one.
+function rewind(i) {
+  const video = videos[i]
+  if (!video || video.currentTime === 0) return
+
+  const done = () => {
+    rewinding.delete(i)
+    if (i === index.value) reveal()
+  }
+
+  const drawn = (_, { mediaTime }) => {
+    if (mediaTime < 1) done()
+    else video.requestVideoFrameCallback(drawn)
+  }
+
+  rewinding.add(i)
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(drawn)
+  else video.addEventListener('seeked', done, { once: true })
+
+  video.currentTime = 0
+}
+
+async function reveal() {
+  const previous = shown.value
+  shown.value = index.value
+  await nextTick()
+
+  if (previous !== shown.value) rewind(previous)
+}
+
 async function show(i) {
   index.value = (i + ENTRIES.length) % ENTRIES.length
   playing.value = false
   await nextTick()
 
-  const video = videos[index.value]
-  if (video && video.currentTime > 0) video.currentTime = 0
+  if (index.value === shown.value) rewind(index.value)
+  else if (!rewinding.has(index.value)) reveal()
+
+  if (wanted) fill(0)
   update()
 }
 
@@ -147,7 +201,10 @@ onMounted(() => {
   observer.observe(root.value.querySelector('.stage'))
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  cancelAnimationFrame(frame)
+})
 </script>
 
 <template>
@@ -164,7 +221,8 @@ onBeforeUnmount(() => observer?.disconnect())
         v-for="(entry, i) in ENTRIES"
         :key="entry.video"
         :ref="video => { videos[i] = video }"
-        :class="{ 'is-current': i === index }"
+        :class="{ 'is-current': i === shown }"
+        :aria-hidden="i !== index"
         :src="`${entry.video}.mp4`"
         :poster="`${entry.video}.webp`"
         :aria-label="entry.description"
@@ -172,7 +230,7 @@ onBeforeUnmount(() => observer?.disconnect())
         playsinline
         disablepictureinpicture
         preload="none"
-        @play="i === index && (playing = true)"
+        @play="i === index && (playing = true, follow())"
         @pause="i === index && (playing = false)"
         @ended="i === index && ended()"
       />
@@ -203,6 +261,7 @@ onBeforeUnmount(() => observer?.disconnect())
         >
           <span class="title">{{ entry.title }}</span>
           <span class="text">{{ entry.text }}</span>
+          <span v-if="i === index" ref="line" class="line" aria-hidden="true" />
         </button>
       </div>
       <!-- All of them are in the same place, so the page keeps its height when the entry changes. -->
@@ -227,6 +286,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 .stage {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   box-sizing: content-box;
   /* Half of 1440 x 900, so that a video of that size is sharp on every screen. The border is outside. */
@@ -242,17 +302,19 @@ video {
   inset: 0;
   width: 100%;
   height: 100%;
-  visibility: hidden;
+  background: #000;
 }
 
+/* The others are behind it, not hidden, because a browser doesn't draw a hidden video's new frame until it's shown. */
 video.is-current {
-  visibility: visible;
+  z-index: 1;
 }
 
 .stage button {
   position: absolute;
   right: 12px;
   bottom: 12px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -287,6 +349,7 @@ video.is-current {
 
 .entries button {
   padding: 12px 16px;
+  position: relative;
   border-left: 3px solid var(--vp-c-divider);
   border-radius: 0 8px 8px 0;
   text-align: left;
@@ -296,9 +359,22 @@ video.is-current {
   border-color: var(--vp-c-brand-1);
 }
 
-.entries [aria-selected='true'] {
-  border-color: var(--vp-c-brand-1);
+.entries [aria-selected='true'],
+.entries [aria-selected='true']:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 30%, transparent);
   background: var(--vp-c-bg-soft);
+}
+
+/* Over the entry's border. It's full until a video starts. */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  background: var(--vp-c-brand-1);
+  transform: scaleY(var(--played, 1));
+  transform-origin: top;
 }
 
 .title,
@@ -394,8 +470,20 @@ video.is-current {
     text-align: center;
   }
 
-  .entries [aria-selected='true'] {
+  .entries [aria-selected='true'],
+  .entries [aria-selected='true']:hover {
     background: none;
+  }
+
+  .line {
+    top: auto;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    width: auto;
+    height: 3px;
+    transform: scaleX(var(--played, 1));
+    transform-origin: left;
   }
 
   .title {
