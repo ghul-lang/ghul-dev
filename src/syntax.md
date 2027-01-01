@@ -91,7 +91,7 @@ Every file can use the built-in types, such as `int` and `string`, and the opera
 
 ### `use default`
 
-`use default` imports the names most programs need first: `IO.Std.write_line`, the sequence functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
+`use default` imports the names most programs need first: `IO.Std.write_line` and `IO.Std.read_line`, the sequence functions in `Ghul.Pipes`, the collections in `Collections`, the maths functions in `Ghul.Math`, the number theory functions in `Ghul.NumberTheory` and the function combinators in `Ghul.Functional`:
 
 <GhulExample name="syntax-5" />
 
